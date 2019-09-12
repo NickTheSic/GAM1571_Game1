@@ -17,6 +17,7 @@ project "Game"
 		"Game/Source/**.cpp",
 		"Game/Source/**.h",
 		"premake5.lua",
+		".gitignore",
 	}
 	includedirs
 	{
