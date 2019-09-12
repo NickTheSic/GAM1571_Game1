@@ -1,6 +1,6 @@
 #pragma once
 
-#define pure 
+#define pure
 
 namespace fw
 {

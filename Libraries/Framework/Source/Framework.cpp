@@ -47,6 +47,8 @@ Framework::Framework()
 
     m_WindowIsActive = false;
     m_FullscreenMode = false;
+
+    m_GameCore = nullptr;
 }
 
 void Framework::Init(int width, int height)

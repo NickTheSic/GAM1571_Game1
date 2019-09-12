@@ -8,7 +8,9 @@ int WINAPI WinMain(_In_ HINSTANCE hInstance, _In_opt_ HINSTANCE hPrevInstance, _
 
     fw::GameCore* pGame = new Game();
 
+
     pFramework->Init(1080, 600);
+    pGame->Init();
     pFramework->Run(pGame);
     pFramework->Shutdown();
 

@@ -14,4 +14,7 @@ public:
 
 private:
     double m_Col;
+
+    GLuint m_VBO;
+
 };//End Class
