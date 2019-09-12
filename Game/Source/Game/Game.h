@@ -13,4 +13,5 @@ public:
     void Draw() override;
 
 private:
+    double m_Col;
 };//End Class

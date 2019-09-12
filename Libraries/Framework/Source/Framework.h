@@ -3,6 +3,8 @@
 
 namespace fw {
 
+class GameCore;
+
 class Framework
 {
 protected:
@@ -25,6 +27,8 @@ protected:
     bool m_WindowIsActive;
     bool m_FullscreenMode;
 
+    GameCore* m_GameCore;
+
 protected:
     void ResizeWindow(int width, int height);
     bool CreateGLWindow(char* title, int width, int height, char colorbits, char zbits, char stencilbits, bool fullscreenflag);
@@ -36,7 +40,7 @@ public:
     Framework();
 
     void Init(int width, int height);
-    int Run();
+    int Run(GameCore* game = nullptr);
     void Shutdown();
 
     void SetWindowSize(int width, int height);

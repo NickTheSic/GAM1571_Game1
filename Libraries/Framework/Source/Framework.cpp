@@ -13,6 +13,8 @@
 #include "GL/GLExtensions.h"
 #include "GL/WGLExtensions.h"
 
+#include <chrono>
+
 namespace fw {
 
 // Initialize opengl window on windows, huge chunks taken from nehe
@@ -66,14 +68,25 @@ void Framework::Init(int width, int height)
     WGL_InitExtensions();
 }
 
-int Framework::Run()
+int Framework::Run(GameCore* game)
 {
     // Main loop.
     MSG message;
     bool done = false;
 
+    m_GameCore = game;
+
+    auto tp1 = std::chrono::system_clock::now();
+    auto tp2 = std::chrono::system_clock::now();
+
     while( !done )
     {
+        
+        tp2 = std::chrono::system_clock::now();
+        std::chrono::duration<double> duration = tp2 - tp1;
+        tp1 = tp2;
+        double dElapsedTime = duration.count();
+
         if( PeekMessage( &message, nullptr, 0, 0, PM_REMOVE ) )
         {
             if( message.message == WM_QUIT )
@@ -88,8 +101,16 @@ int Framework::Run()
         }
         else
         {
-            glClearColor(rand() % 100 / 100.0f, rand() % 100 / 100.0f, rand() % 100 / 100.0f, 1.0f);
-            glClear(GL_COLOR_BUFFER_BIT);
+            if (m_GameCore != nullptr)
+            {
+                m_GameCore->Update(dElapsedTime);
+                m_GameCore->Draw();
+            }
+            else 
+            {
+                glClearColor(rand() % 100 / 100.0f, rand() % 100 / 100.0f, rand() % 100 / 100.0f, 1.0f);
+                glClear(GL_COLOR_BUFFER_BIT);
+            }
             SwapBuffers();
         }
     }
