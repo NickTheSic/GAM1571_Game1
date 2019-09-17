@@ -12,6 +12,8 @@ project "Game"
 	location "build/Game"
 	kind "WindowedApp"
 	language "C++"
+	debugdir "Game"
+
 	files
 	{
 		"Game/Source/**.cpp",

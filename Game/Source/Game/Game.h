@@ -16,5 +16,6 @@ private:
     double m_Col;
 
     GLuint m_VBO;
+    fw::ShaderProgram* m_pShaderProgram;
 
 };//End Class

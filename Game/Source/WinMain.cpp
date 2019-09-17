@@ -4,17 +4,19 @@
 
 int WINAPI WinMain(_In_ HINSTANCE hInstance, _In_opt_ HINSTANCE hPrevInstance, _In_ LPSTR lpCmdLine, _In_ int nCmdShow)
 {
+
     fw::Framework* pFramework = new fw::Framework();
 
     fw::GameCore* pGame = new Game();
 
 
-    pFramework->Init(1080, 600);
+    pFramework->Init(1000, 800);
     pGame->Init();
+
     pFramework->Run(pGame);
     pFramework->Shutdown();
 
 
-    delete pGame;
-    delete pFramework;
+    SafeDelete(pGame);
+    SafeDelete(pFramework);
 }

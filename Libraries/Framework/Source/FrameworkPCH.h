@@ -29,4 +29,6 @@
 #include "Utility/Helpers.h"
 #include "Utility/ShaderProgram.h"
 
+#define SafeDelete(p) do { if (p != nullptr) {delete p; p = nullptr;}}while(0)
+
 #endif //__FrameworkPCH_H__
