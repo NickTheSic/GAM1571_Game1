@@ -26,4 +26,7 @@
 #include "Framework.h"
 #include "GameCore/GameCore.h"
 
+#include "Utility/Helpers.h"
+#include "Utility/ShaderProgram.h"
+
 #endif //__FrameworkPCH_H__

@@ -16,6 +16,8 @@ project "Game"
 	{
 		"Game/Source/**.cpp",
 		"Game/Source/**.h",
+		"Game/Data/Shaders/**.vert",
+		"Game/Data/Shaders/**.frag",
 		"premake5.lua",
 		".gitignore",
 	}
