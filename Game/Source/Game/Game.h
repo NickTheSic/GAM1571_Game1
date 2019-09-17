@@ -18,4 +18,6 @@ private:
     GLuint m_VBO;
     fw::ShaderProgram* m_pShaderProgram;
 
+    float m_fXOffset;
+
 };//End Class

@@ -5,6 +5,7 @@ Game::Game()
     m_Col = 0.0;
 
     m_VBO = 1;
+    m_fXOffset = 0.0f;
 
     m_pShaderProgram = nullptr;
 }
@@ -16,9 +17,7 @@ Game::~Game()
 
 void Game::Init()
 {
-    
-
-    m_pShaderProgram = new fw::ShaderProgram("Data/Shaders/basic.vert", "Data/Shaders/basic.frag");
+      m_pShaderProgram = new fw::ShaderProgram("Data/Shaders/basic.vert", "Data/Shaders/basic.frag");
 
     // Generate a buffer for our vertex attributes.
     glGenBuffers(1, &m_VBO);
@@ -37,36 +36,28 @@ void Game::Init()
 
 void Game::Update(double delta)
 {
-    //m_Col += delta;
+    m_fXOffset += delta;
 
-    if (m_Col > 4)
-        m_Col -= 4.0;
+    if (m_fXOffset > 1)
+        m_fXOffset -= 2.0;
 }
 
 void Game::Draw()
 {
     glLineWidth(10);
-    //if (m_Col < 1)
-        glClearColor(m_Col, 0, 0.5f, 1.0f);
 
-    //else if (m_Col > 1 && m_Col < 2)
-    //    glClearColor(1.0f, (m_Col - 1.0), 0.5f, 1.0f);
-    //
-    //else if (m_Col > 2 && m_Col < 3)
-    //    glClearColor(1.0f, (3.0 - m_Col), 0.5f, 1.0f);
-    //
-    //else if (m_Col > 3 && m_Col < 4)
-    //    glClearColor(4.0f - m_Col, 0.0f, 0.5f, 1.0f);
+    glClearColor(m_Col, 0, 0.5f, 1.0f);
 
     glClear(GL_COLOR_BUFFER_BIT);
-
     glBindBuffer(GL_ARRAY_BUFFER, m_VBO);
-
-    GLint loc = 0;
-
+    GLint loc = glGetAttribLocation(m_pShaderProgram->GetProgram(), "a_Position");
     glEnableVertexAttribArray(loc);
-
     glVertexAttribPointer(loc, 2, GL_FLOAT, GL_FALSE, 8, (void*)0);
+
+    glUseProgram(m_pShaderProgram->GetProgram());
+
+    GLint locXOffset = glGetUniformLocation(m_pShaderProgram->GetProgram(), "u_xOffset");
+    glUniform1f(locXOffset, m_fXOffset);
 
     glDrawArrays(GL_LINES, 0, 4);
 

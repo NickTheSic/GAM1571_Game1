@@ -2,7 +2,12 @@
 
 attribute vec2 a_Position;
 
+uniform float u_xOffset;
+
 void main()
 {
-    gl_Position = vec4( a_Position, 0, 1 );
+	vec2 pos;
+	pos.x = a_Position.x - u_xOffset;
+	pos.y = a_Position.y;
+    gl_Position = vec4( pos, 0, 1 );
 }

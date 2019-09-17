@@ -7,6 +7,7 @@ int WINAPI WinMain(_In_ HINSTANCE hInstance, _In_opt_ HINSTANCE hPrevInstance, _
 
     fw::Framework* pFramework = new fw::Framework();
 
+    //TODO Pass in Framework pointer?
     fw::GameCore* pGame = new Game();
 
 
