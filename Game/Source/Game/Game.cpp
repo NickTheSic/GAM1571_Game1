@@ -1,6 +1,6 @@
 #include "Game.h"
 
-Game::Game()
+Game::Game(fw::Framework* fw) : GameCore(fw)
 {
     m_Col = 0.0;
 
@@ -36,17 +36,17 @@ void Game::Init()
 
 void Game::Update(double delta)
 {
-    m_fXOffset += delta;
+    if (m_pFramework->IsKeyDown(VK_LEFT))
+        m_Col += delta;
 
-    if (m_fXOffset > 1)
-        m_fXOffset -= 2.0;
+    m_fXOffset = sinf(m_Col);
 }
 
 void Game::Draw()
 {
     glLineWidth(10);
 
-    glClearColor(m_Col, 0, 0.5f, 1.0f);
+    glClearColor(0.0, 0, 0.5f, 1.0f);
 
     glClear(GL_COLOR_BUFFER_BIT);
     glBindBuffer(GL_ARRAY_BUFFER, m_VBO);

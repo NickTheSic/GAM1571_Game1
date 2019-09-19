@@ -8,7 +8,7 @@ int WINAPI WinMain(_In_ HINSTANCE hInstance, _In_opt_ HINSTANCE hPrevInstance, _
     fw::Framework* pFramework = new fw::Framework();
 
     //TODO Pass in Framework pointer?
-    fw::GameCore* pGame = new Game();
+    fw::GameCore* pGame = new Game(pFramework);
 
 
     pFramework->Init(1000, 800);
@@ -18,6 +18,6 @@ int WINAPI WinMain(_In_ HINSTANCE hInstance, _In_opt_ HINSTANCE hPrevInstance, _
     pFramework->Shutdown();
 
 
-    SafeDelete(pGame);
-    SafeDelete(pFramework);
+    delete pGame;
+    delete pFramework;
 }

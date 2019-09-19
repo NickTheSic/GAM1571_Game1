@@ -1,19 +1,20 @@
 #pragma once
 
-#define pure
-
 namespace fw
 {
+    class Framework;
     class GameCore
     {
     public:
+        GameCore(Framework* framework);
         virtual ~GameCore() {};
 
-        pure virtual void Init() = 0;
-        pure virtual void Update(double delta) = 0;
-        pure virtual void Draw() = 0;
+        virtual void Init() = 0;
+        virtual void Update(double delta) = 0;
+        virtual void Draw() = 0;
 
     protected:
+        Framework* m_pFramework;
     private:
 
     };//End Class

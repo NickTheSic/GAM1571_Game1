@@ -4,7 +4,7 @@
 class Game : public fw::GameCore
 {
 public:
-    Game();
+    Game(fw::Framework* fw);
     ~Game();
 
     void Init() override;
