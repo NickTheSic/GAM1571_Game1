@@ -39,10 +39,10 @@ void Game::Init()
 void Game::Update(double delta)
 {
     if (m_pFramework->IsKeyDown(VK_LEFT))
-        m_fXOffset += 10 * delta;
+        m_fXOffset += 1 * delta;
 
     if (m_pFramework->IsKeyDown(VK_RIGHT))
-        m_fXOffset -= 10 * delta;
+        m_fXOffset -= 1 * delta;
 
     m_Col += delta;
 
