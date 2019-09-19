@@ -7,6 +7,8 @@ Game::Game(fw::Framework* fw) : GameCore(fw)
     m_VBO = 1;
     m_fXOffset = 0.0f;
 
+    m_CBO = 2;
+
     m_pShaderProgram = nullptr;
 }
 
@@ -25,8 +27,8 @@ void Game::Init()
    // Set this VBO to be the currently active one.
     glBindBuffer(GL_ARRAY_BUFFER, m_VBO);
     // Define our positions.
-    float attribs[] = { -0.3f, -0.3f, 
-                        0.f, 0.3f,
+    float attribs[] = { -0.9f, -0.9f, 
+                        0.f, 0.9f,
                         0.3f, -0.3f,
                         -0.2f, -0.7f };
     // Copy our attribute data into the VBO.
@@ -37,18 +39,30 @@ void Game::Init()
 void Game::Update(double delta)
 {
     if (m_pFramework->IsKeyDown(VK_LEFT))
-        m_Col += delta;
+        m_fXOffset += 10 * delta;
 
-    m_fXOffset = sinf(m_Col);
+    if (m_pFramework->IsKeyDown(VK_RIGHT))
+        m_fXOffset -= 10 * delta;
+
+    m_Col += delta;
+
+    float attribs[] = { cosf(m_Col), 0,
+                    0.f, sinf(m_Col),
+                    0.f, -sinf(m_Col),
+                    -cosf(m_Col), -0.0f };
+    // Copy our attribute data into the VBO.
+    glBufferData(GL_ARRAY_BUFFER, sizeof(float) * 8, attribs, GL_STATIC_DRAW);
+
+    //m_fXOffset = sinf(m_Col);
 }
 
 void Game::Draw()
 {
-    glLineWidth(10);
+    glLineWidth(2);
 
-    glClearColor(0.0, 0, 0.5f, 1.0f);
-
+    glClearColor(1.0, 0.8, 0.5f, 1.0f);
     glClear(GL_COLOR_BUFFER_BIT);
+
     glBindBuffer(GL_ARRAY_BUFFER, m_VBO);
     GLint loc = glGetAttribLocation(m_pShaderProgram->GetProgram(), "a_Position");
     glEnableVertexAttribArray(loc);
@@ -59,6 +73,11 @@ void Game::Draw()
     GLint locXOffset = glGetUniformLocation(m_pShaderProgram->GetProgram(), "u_xOffset");
     glUniform1f(locXOffset, m_fXOffset);
 
-    glDrawArrays(GL_LINES, 0, 4);
+    GLfloat color[] = { 0.9f,0.65f,0.5f,1.0f };
+   
+    GLint fragColor = glGetUniformLocation(m_pShaderProgram->GetProgram(), "u_Color");
+    glUniform4fv(fragColor, 1, color);
+    
+    glDrawArrays(GL_TRIANGLE_FAN, 0, 4);
 
 }
