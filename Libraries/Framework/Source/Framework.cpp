@@ -78,15 +78,17 @@ int Framework::Run(GameCore* game)
 
     m_GameCore = game;
 
+    //Variables for delta time
     auto tp1 = std::chrono::system_clock::now();
     auto tp2 = std::chrono::system_clock::now();
 
     while( !done )
     {
-        
+        //Calculates delta
         tp2 = std::chrono::system_clock::now();
         std::chrono::duration<double> duration = tp2 - tp1;
         tp1 = tp2;
+
         double dElapsedTime = duration.count();
 
         if( PeekMessage( &message, nullptr, 0, 0, PM_REMOVE ) )
@@ -103,17 +105,18 @@ int Framework::Run(GameCore* game)
         }
         else
         {
-            if (m_GameCore != nullptr)
-            {
-                m_GameCore->Update(dElapsedTime);
-                m_GameCore->Draw();
-            }
-            else 
-            {
-                glClearColor(rand() % 100 / 100.0f, rand() % 100 / 100.0f, rand() % 100 / 100.0f, 1.0f);
-                glClear(GL_COLOR_BUFFER_BIT);
-            }
             SwapBuffers();
+        }
+
+        if (m_GameCore != nullptr)
+        {
+            m_GameCore->Update(dElapsedTime);
+            m_GameCore->Draw();
+        }
+        else //The GameCore was null and flicker the screen
+        {
+            glClearColor(rand() % 100 / 100.0f, rand() % 100 / 100.0f, rand() % 100 / 100.0f, 1.0f);
+            glClear(GL_COLOR_BUFFER_BIT);
         }
     }
 
