@@ -3,6 +3,7 @@ workspace "Game"
 	location	"build"
 	startproject "Game"
 	configurations { "Debug", "Release"}
+	systemversion "latest"
 	filter "system:windows"
 		platforms { "x64" }
 		characterset"MBCS"
@@ -13,6 +14,7 @@ project "Game"
 	kind "WindowedApp"
 	language "C++"
 	debugdir "Game"
+	toolset "v141"
 
 	files
 	{
@@ -22,6 +24,7 @@ project "Game"
 		"Game/Data/Shaders/**.frag",
 		"premake5.lua",
 		".gitignore",
+		"GenerateProjectFiles.bat",
 	}
 	includedirs
 	{
@@ -38,6 +41,8 @@ project "Framework"
 	location "build/Libraries/Framework"
 	kind "StaticLib"
 	language "C++"
+	toolset "v141"
+
 	files
 	{
 		"Libraries/Framework/Source/**.cpp",

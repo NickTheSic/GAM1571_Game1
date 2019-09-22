@@ -3,18 +3,38 @@
 
 class Vertex
 {
+public:
+	Vertex(const fw::Vector2& positions);
 
+	inline fw::Vector2 GetPos()
+	{
+		return &m_vPositions;
+	}
+
+private:
+	fw::Vector2 m_vPositions;
 };
 
 class Mesh
 {
 public:
-	Mesh();
-	~Mesh();
+	Mesh(Vertex* vertices, unsigned int numVertices, unsigned int* indices, unsigned int numIndices);
+	virtual ~Mesh();
 
+	void Draw();
 private:
-	static int MESH_NUMBER;
-	int m_VBO;
+	
+	enum
+	{
+		POSITION_VB,
+
+		INDEX_VB,
+		NUM_BUFFERS,
+	}; 
+	
+	GLuint m_VertexArrayObject;
+	GLuint m_VertexArrayBuffer[NUM_BUFFERS];
 
 	std::vector<fw::Vector2> m_Positions;
+	std::vector<fw::Vector2> m_Indices;
 };

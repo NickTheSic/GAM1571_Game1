@@ -29,4 +29,6 @@
 #include "Utility/Helpers.h"
 #include "Utility/ShaderProgram.h"
 
+#include "Vector2/Vector2.h"
+
 #endif //__FrameworkPCH_H__

@@ -1,5 +1,6 @@
 #pragma once
 #include "../..//Libraries/Framework/Source/FrameworkPCH.h"
+#include "../Mesh/Mesh.h"
 
 class Game : public fw::GameCore
 {
@@ -13,13 +14,9 @@ public:
     void Draw() override;
 
 private:
-    double m_Col;
-
-    GLuint m_VBO;
     fw::ShaderProgram* m_pShaderProgram;
 
-    GLuint m_CBO;
-
-    float m_fXOffset;
+	Mesh* m_Mesh1;
+	Mesh* m_Mesh2;
 
 };//End Class
