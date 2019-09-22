@@ -8,7 +8,7 @@ public:
 
 	inline fw::Vector2 GetPos()
 	{
-		return &m_vPositions;
+		return m_vPositions;
 	}
 
 private:
@@ -18,11 +18,13 @@ private:
 class Mesh
 {
 public:
-	Mesh(Vertex* vertices, unsigned int numVertices, unsigned int* indices, unsigned int numIndices);
-	virtual ~Mesh();
+	Mesh(Vertex* vertices, unsigned int numVertices, unsigned int* indices, unsigned int numIndices, int meshNumber = 0);
+	~Mesh();
 
-	void Draw();
+	void Draw(fw::ShaderProgram* pShade = nullptr);
 private:
+
+	int m_MeshNumber;
 	
 	enum
 	{

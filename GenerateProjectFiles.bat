@@ -1,2 +1,2 @@
-premake5 vs2019
+premake5 vs2017
 pause

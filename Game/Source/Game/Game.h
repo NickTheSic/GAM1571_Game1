@@ -1,7 +1,7 @@
 #pragma once
 #include "../..//Libraries/Framework/Source/FrameworkPCH.h"
-#include "../Mesh/Mesh.h"
 
+class Mesh;
 class Game : public fw::GameCore
 {
 public:
