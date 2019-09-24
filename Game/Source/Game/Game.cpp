@@ -71,7 +71,7 @@ void Game::Draw()
     glUniform4fv(fragColor, 1, color);
 
 	if (m_Mesh1 != nullptr)
-		m_Mesh1->Draw();
+		m_Mesh1->Draw(m_pShaderProgram);
 
 	if (m_Mesh2 != nullptr)
 		m_Mesh2->Draw(m_pShaderProgram);

@@ -36,7 +36,7 @@ Mesh::Mesh(Vertex* vertices, unsigned int numVertices, unsigned int* indices, un
 	glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, m_VertexArrayBuffer[INDEX_VB]);
 	glBufferData(GL_ELEMENT_ARRAY_BUFFER, numIndices * sizeof(indices[0]), &indices[0], GL_STATIC_DRAW);
 
-	glBindVertexArray(m_MeshNumber);
+	glBindVertexArray(0);
 
 }
 
@@ -52,8 +52,9 @@ void Mesh::Draw(fw::ShaderProgram* pShade)
 		glUseProgram(pShade->GetProgram());
 
 	glBindVertexArray(m_VertexArrayObject);
+	//glBindVertexArray(m_MeshNumber);
 
 	glDrawElements(GL_TRIANGLES, m_Indices.size(), GL_UNSIGNED_INT, 0);
 
-	glBindVertexArray(m_MeshNumber);
+	glBindVertexArray(0);
 }
