@@ -12,6 +12,7 @@ int WINAPI WinMain(_In_ HINSTANCE hInstance, _In_opt_ HINSTANCE hPrevInstance, _
 
 
     pFramework->Init(1000, 800);
+
     pGame->Init();
 
     pFramework->Run(pGame);

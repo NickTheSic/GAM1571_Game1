@@ -3,7 +3,6 @@ workspace "Game"
 	location	"build"
 	startproject "Game"
 	configurations { "Debug", "Release"}
-	systemversion "latest"
 	filter "system:windows"
 		platforms { "x64" }
 		characterset"MBCS"
@@ -14,7 +13,6 @@ project "Game"
 	kind "WindowedApp"
 	language "C++"
 	debugdir "Game"
-	toolset "v141"
 
 	files
 	{
@@ -41,7 +39,6 @@ project "Framework"
 	location "build/Libraries/Framework"
 	kind "StaticLib"
 	language "C++"
-	toolset "v141"
 
 	files
 	{

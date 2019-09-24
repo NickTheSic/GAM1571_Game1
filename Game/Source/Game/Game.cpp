@@ -1,11 +1,16 @@
 #include "Game.h"
-#include "../Mesh/Mesh.h"
 
 Game::Game(fw::Framework* fw) : GameCore(fw)
 {
     m_pShaderProgram = nullptr;
 	m_Mesh1 = nullptr;
 	m_Mesh2 = nullptr;
+    m_VBO = 0;
+
+    m_xPos = 0.0f;
+    m_yPos = 0.0f;
+
+
 }
 
 Game::~Game()
@@ -19,63 +24,82 @@ void Game::Init()
 {
       m_pShaderProgram = new fw::ShaderProgram("Data/Shaders/basic.vert", "Data/Shaders/basic.frag");
 
-	  Vertex attributes1[] = { 
-		  fw::Vector2(0.3f,0.3f), 
-		  fw::Vector2(-0.3f,0.3f), 
-		  fw::Vector2(0.3f,-0.3f), 
-		  fw::Vector2(0.5f,-0.4f)
-	  };
+      glGenBuffers(1, &m_VBO);
+      glBindBuffer(GL_ARRAY_BUFFER, m_VBO);
 
-	  unsigned int Indices1[] = { 0,1,2,2,1,3 };
+      VertexFormat attribs[] =
+      {
+          VertexFormat(-0.5, 0.0, 255, 0, 0, 255),
+          VertexFormat(0.0, 0.5, 0, 255, 0, 255),
+          VertexFormat(0.5, 0.0, 0, 0, 255, 255),
+      };
 
-	  m_Mesh1 = new Mesh(attributes1, 4, &Indices1[0], 6, 0);
+      glBufferData(GL_ARRAY_BUFFER, sizeof(attribs), attribs, GL_STATIC_DRAW);
 
-	  Vertex attributes2[] = {
-		fw::Vector2(-0.9f,-0.9f),
-		fw::Vector2(0.3f,-0.4f),
-		fw::Vector2(0.65f,0.2f),
-		fw::Vector2(-0.5f,-0.4f)
-	  };
+	 /*fw::Vertex attributes1[] = { 
+      fw::Vector2(0.3f,0.3f), 
+      fw::Vector2(-0.3f,0.3f), 
+      fw::Vector2(0.3f,-0.3f), 
+      fw::Vector2(0.5f,-0.4f)
+	 };
 
-	  unsigned int Indices2[] = { 0,1,2,2,1,3 };
+	 unsigned int Indices1[] = { 0,1,2,2,1,3 };
 
-	  m_Mesh2 = new Mesh(attributes2, 4, &Indices2[0], 6, 1);
+	 m_Mesh1 = new fw::Mesh(attributes1, sizeof(attributes1 / sizeof(attributes1[0])), &Indices1[0], sizeof(Indices1 / sizeof(Indices1[0]));
 
+	 fw::Vertex attributes2[] = {
+	 fw::Vector2(-0.9f,-0.9f),
+	 fw::Vector2(0.3f,-0.4f),
+	 fw::Vector2(0.65f,0.2f),
+	 fw::Vector2(-0.5f,-0.4f)
+	 };
+
+	 unsigned int Indices2[] = { 0,1,2,2,1,3 };
+
+	 m_Mesh2 = new fw::Mesh(attributes2, sizeof(attributes2) / sizeof(attributes2[0]), &Indices2[0], sizeof(Indices2) / sizeof(Indices2[0]));
+*/
 }
 
 void Game::Update(double delta)
 {
-
+    if (m_pFramework->IsKeyDown(VK_UP))
+        m_yPos -= SPEED * delta;
+    if (m_pFramework->IsKeyDown(VK_DOWN))
+        m_yPos += SPEED * delta;
+    if (m_pFramework->IsKeyDown(VK_LEFT))
+        m_xPos += SPEED * delta;
+    if (m_pFramework->IsKeyDown(VK_RIGHT))
+        m_xPos -= SPEED * delta;
 }
 
 void Game::Draw()
 {
     glLineWidth(2);
 	
-    glClearColor(1.0, 0.8, 0.5f, 1.0f);
+    glClearColor(0.0, 0.2, 0.2f, 1.0f);
     glClear(GL_COLOR_BUFFER_BIT);
 
-    //glBindBuffer(GL_ARRAY_BUFFER, m_VBO);
-    //GLint loc = glGetAttribLocation(m_pShaderProgram->GetProgram(), "a_Position");
-    //glEnableVertexAttribArray(loc);
-    //glVertexAttribPointer(loc, 2, GL_FLOAT, GL_FALSE, 8, (void*)0);
-	
-    //glUseProgram(m_pShaderProgram->GetProgram());
-	
-    //GLint locXOffset = glGetUniformLocation(m_pShaderProgram->GetProgram(), "u_xOffset");
-    //glUniform1f(locXOffset, m_fXOffset);
-	
-    GLfloat color[] = { 0.9f,0.65f,0.5f,1.0f };
-   	
-    GLint fragColor = glGetUniformLocation(m_pShaderProgram->GetProgram(), "u_Color");
-    glUniform4fv(fragColor, 1, color);
+    glBindBuffer(GL_ARRAY_BUFFER, m_VBO);
 
-	if (m_Mesh1 != nullptr)
-		m_Mesh1->Draw(m_pShaderProgram);
+    GLint loc = glGetAttribLocation(m_pShaderProgram->GetProgram(), "a_Position");
+    glEnableVertexAttribArray(loc);
+    glVertexAttribPointer(loc, 2, GL_FLOAT, GL_FALSE, 12, (void*)0);
+	
+    GLint locCol = glGetAttribLocation(m_pShaderProgram->GetProgram(), "a_Color");
+    if (locCol != -1)
+    {
+        glEnableVertexAttribArray(locCol);
+        glVertexAttribPointer(locCol, 4, GL_UNSIGNED_BYTE, GL_TRUE, 12, (void*)8);
+    }
 
-	if (m_Mesh2 != nullptr)
-		m_Mesh2->Draw(m_pShaderProgram);
+    GLint xOffsetLoc = glGetUniformLocation(m_pShaderProgram->GetProgram(), "u_xOffset");
+    glUniform1f(xOffsetLoc, m_xPos);
+
+    GLint yOffsetLoc = glGetUniformLocation(m_pShaderProgram->GetProgram(), "u_yOffset");
+    glUniform1f(yOffsetLoc, m_yPos);
     
+    glUseProgram(m_pShaderProgram->GetProgram());
+
     glDrawArrays(GL_TRIANGLE_FAN, 0, 4);
 
 }

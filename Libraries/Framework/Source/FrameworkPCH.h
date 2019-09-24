@@ -31,4 +31,6 @@
 
 #include "Vector2/Vector2.h"
 
+#include "Mesh/Mesh.h"
+
 #endif //__FrameworkPCH_H__
