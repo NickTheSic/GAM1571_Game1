@@ -35,7 +35,7 @@ void Game::Init()
 
       int a = sizeof(attribs);
 
-      glBufferData(GL_ARRAY_BUFFER, sizeof(attribs), attribs, GL_STATIC_DRAW);
+      //glBufferData(GL_ARRAY_BUFFER, sizeof(attribs), attribs, GL_STATIC_DRAW);
 
      VertexFormat attribs2[] =
      {
@@ -45,7 +45,7 @@ void Game::Init()
         //VertexFormat(-0.3f,-0.2f, 100,100,250,255),
      };
 
-	 m_Mesh = new Mesh(attribs2, sizeof(attribs2) / sizeof(attribs2[0]));
+	 m_Mesh = new Mesh(attribs, sizeof(attribs) / sizeof(attribs[0]));
 
 }
 
@@ -83,30 +83,30 @@ void Game::Draw()
     glClearColor(0.0, 0.2, 0.2f, 1.0f);
     glClear(GL_COLOR_BUFFER_BIT);
 
-    m_Mesh->Draw(m_pShaderProgram);
+    //glBindBuffer(GL_ARRAY_BUFFER, m_VBO);
+    //
+    //GLint loc = glGetAttribLocation(m_pShaderProgram->GetProgram(), "a_Position");
+    //glEnableVertexAttribArray(loc);
+    //glVertexAttribPointer(loc, 2, GL_FLOAT, GL_FALSE, 12, (void*)0);
+	//
+    //GLint locCol = glGetAttribLocation(m_pShaderProgram->GetProgram(), "a_Color");
+    //if (locCol != -1)
+    //{
+    //    glEnableVertexAttribArray(locCol);
+    //    glVertexAttribPointer(locCol, 4, GL_UNSIGNED_BYTE, GL_TRUE, 12, (void*)8);
+    //}
+    //
+    //GLint xOffsetLoc = glGetUniformLocation(m_pShaderProgram->GetProgram(), "u_xOffset");
+    //glUniform1f(xOffsetLoc, m_xPos);
+    //
+    //GLint yOffsetLoc = glGetUniformLocation(m_pShaderProgram->GetProgram(), "u_yOffset");
+    //glUniform1f(yOffsetLoc, m_yPos);
+    //
+    //glUseProgram(m_pShaderProgram->GetProgram());
+    //
+    //glDrawArrays(GL_LINE_LOOP, 0, 4);
 
-    glBindBuffer(GL_ARRAY_BUFFER, m_VBO);
-    
-    GLint loc = glGetAttribLocation(m_pShaderProgram->GetProgram(), "a_Position");
-    glEnableVertexAttribArray(loc);
-    glVertexAttribPointer(loc, 2, GL_FLOAT, GL_FALSE, 12, (void*)0);
-	
-    GLint locCol = glGetAttribLocation(m_pShaderProgram->GetProgram(), "a_Color");
-    if (locCol != -1)
-    {
-        glEnableVertexAttribArray(locCol);
-        glVertexAttribPointer(locCol, 4, GL_UNSIGNED_BYTE, GL_TRUE, 12, (void*)8);
-    }
-    
-    GLint xOffsetLoc = glGetUniformLocation(m_pShaderProgram->GetProgram(), "u_xOffset");
-    glUniform1f(xOffsetLoc, m_xPos);
-    
-    GLint yOffsetLoc = glGetUniformLocation(m_pShaderProgram->GetProgram(), "u_yOffset");
-    glUniform1f(yOffsetLoc, m_yPos);
-    
-    glUseProgram(m_pShaderProgram->GetProgram());
-    
-    glDrawArrays(GL_LINE_LOOP, 0, 4);
+    m_Mesh->Draw(m_pShaderProgram);
 
 }
 

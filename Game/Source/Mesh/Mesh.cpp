@@ -4,18 +4,22 @@ Mesh::Mesh(VertexFormat* vertexFormat, uint num_vertices)
 {
 	for (uint v = 0; v < num_vertices; v++)
 	{
-        CDT::Vec2 pos = vertexFormat[v].GetPos();
-        CDT::Colour col = vertexFormat[v].GetColor();
+        //CDT::Vec2 pos = vertexFormat[v].GetPos();
+        //CDT::Colour col = vertexFormat[v].GetColor();
 		//m_Positions.push_back(vertexFormat[v].GetPos());
 		//m_Colours.push_back(vertexFormat[v].GetColor());
-		m_VertexFormats.push_back(VertexFormat(pos,col));
+		//m_VertexFormats.push_back(VertexFormat(pos,col));
+        m_VertexFormats.push_back(vertexFormat[v]);
 	}
 
     m_DrawNum = num_vertices;
 
+    int a = sizeof(m_VertexFormats[0]) * m_DrawNum;
+
 	glGenBuffers(1, &m_VBO);
 	glBindBuffer(GL_ARRAY_BUFFER, m_VBO);
-	glBufferData(GL_ARRAY_BUFFER, sizeof(m_VertexFormats[0]) * m_DrawNum, &m_VertexFormats, GL_STATIC_DRAW);
+	//glBufferData(GL_ARRAY_BUFFER, sizeof(m_VertexFormats[0]) * m_DrawNum, &m_VertexFormats, GL_STATIC_DRAW);
+    glBufferData(GL_ARRAY_BUFFER, sizeof(vertexFormat[0]) * m_DrawNum, &vertexFormat, GL_STATIC_DRAW);
 
 }
 
