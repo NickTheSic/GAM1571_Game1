@@ -12,13 +12,13 @@ Mesh::Mesh(VertexFormat* vertexFormat, uint num_vertices)
 	glGenBuffers(1, &m_VBO);
 	glBindBuffer(GL_ARRAY_BUFFER, m_VBO);
 
-	glBufferData(GL_ARRAY_BUFFER, sizeof(m_VertexFormats), &m_VertexFormats, GL_STATIC_DRAW);
+	glBufferData(GL_ARRAY_BUFFER, sizeof(vertexFormat) * num_vertices, &m_VertexFormats, GL_STATIC_DRAW);
 
 }
 
 Mesh::~Mesh()
 {
-
+    glDeleteBuffers(1, &m_VBO);
 }
 
 void Mesh::Draw(fw::ShaderProgram* sp)

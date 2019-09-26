@@ -22,7 +22,6 @@ private:
     float m_xPos, m_yPos;
     const float SPEED = 1;
 
-	Mesh* m_Mesh1;
 	Mesh* m_Mesh2;
 
 };//End Class
