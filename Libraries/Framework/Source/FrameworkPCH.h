@@ -29,4 +29,6 @@
 #include "Utility/Helpers.h"
 #include "Utility/ShaderProgram.h"
 
+#include "EventManager/EventManager.h"
+
 #endif //__FrameworkPCH_H__

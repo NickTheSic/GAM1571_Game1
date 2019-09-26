@@ -3,6 +3,7 @@
 namespace fw
 {
     class Framework;
+    class Event;
     class GameCore
     {
     public:
@@ -10,6 +11,7 @@ namespace fw
         virtual ~GameCore() {};
 
         virtual void Init() = 0;
+        virtual void OnEvent(Event* e) = 0;
         virtual void Update(double delta) = 0;
         virtual void Draw() = 0;
 

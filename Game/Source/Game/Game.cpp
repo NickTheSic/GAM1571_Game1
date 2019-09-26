@@ -4,19 +4,18 @@
 Game::Game(fw::Framework* fw) : GameCore(fw)
 {
     m_pShaderProgram = nullptr;
-	m_Mesh2 = nullptr;
+	m_Mesh = nullptr;
     m_VBO = 0;
 
     m_xPos = 0.0f;
     m_yPos = 0.0f;
-
 
 }
 
 Game::~Game()
 {
 	delete m_pShaderProgram;
-	delete m_Mesh2;
+	delete m_Mesh;
 }
 
 void Game::Init()
@@ -28,22 +27,24 @@ void Game::Init()
 
       VertexFormat attribs[] =
       {
-          VertexFormat(-0.5, 0.0, 255, 0, 0, 255),
-          VertexFormat(0.0, 0.5, 0, 255, 0, 255),
-          VertexFormat(0.5, 0.0, 0, 0, 255, 255),
+          VertexFormat(-0.5f, 0.0f, 255, 0, 0, 255),
+          VertexFormat(0.0f, 0.5f, 0, 255, 0, 255),
+          VertexFormat(0.5f, 0.0f, 0, 0, 255, 255),
       };
+
+      int a = sizeof(attribs);
 
       glBufferData(GL_ARRAY_BUFFER, sizeof(attribs), attribs, GL_STATIC_DRAW);
 
      VertexFormat attribs2[] =
      {
-         VertexFormat(-0.9, -0.9, 255, 0, 0, 255),
-         VertexFormat(-0.2, -0.5, 0, 255, 0, 255),
-         VertexFormat(-0.5, 0.0, 0, 0, 255, 255),
-         VertexFormat(-0.3,-0.2, 100,100,250,255),
+         VertexFormat(-0.9f, -0.9f, 255, 0, 0, 255),
+         VertexFormat(-0.2f, -0.5f, 0, 255, 0, 255),
+         VertexFormat(-0.5f, 0.0f, 0, 0, 255, 255),
+        //VertexFormat(-0.3f,-0.2f, 100,100,250,255),
      };
 
-	 m_Mesh2 = new Mesh(attribs2, sizeof(attribs2) / sizeof(attribs2));
+	 m_Mesh = new Mesh(attribs2, sizeof(attribs2) / sizeof(attribs2[0]));
 
 }
 
@@ -53,7 +54,6 @@ float Clampf(float n, float min, float max)
         return min;
     if (n > max)
         return max;
-
     return n;
 }
 
@@ -70,19 +70,19 @@ void Game::Update(double delta)
     if (m_pFramework->IsKeyDown(VK_RIGHT))
         m_xPos -= SPEED * delta;
 
-    m_xPos = Clampf(m_xPos, -1.0f, 1.0f);
-    m_yPos = Clampf(m_yPos, -1.0f, 1.0f);
+    //m_xPos = Clampf(m_xPos, -1.0f, 1.0f);
+    //m_yPos = Clampf(m_yPos, -1.0f, 1.0f);
 
 }
 
 void Game::Draw()
 {
-    glLineWidth(2);
+    glLineWidth(3);
 	
     glClearColor(0.0, 0.2, 0.2f, 1.0f);
     glClear(GL_COLOR_BUFFER_BIT);
 
-    m_Mesh2->Draw(m_pShaderProgram);
+    m_Mesh->Draw(m_pShaderProgram);
 
     glBindBuffer(GL_ARRAY_BUFFER, m_VBO);
     
@@ -106,5 +106,10 @@ void Game::Draw()
     glUseProgram(m_pShaderProgram->GetProgram());
     
     glDrawArrays(GL_LINE_LOOP, 0, 3);
+
+}
+
+void Game::OnEvent(fw::Event* e)
+{
 
 }

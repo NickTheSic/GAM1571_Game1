@@ -11,6 +11,7 @@ public:
 
     void Init() override;
 
+    void OnEvent(fw::Event* e);
     void Update(double delta) override;
     void Draw() override;
 
@@ -22,6 +23,6 @@ private:
     float m_xPos, m_yPos;
     const float SPEED = 1;
 
-	Mesh* m_Mesh2;
+	Mesh* m_Mesh;
 
 };//End Class

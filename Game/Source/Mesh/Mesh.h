@@ -58,4 +58,5 @@ private:
 	//std::vector<CDT::Vec2> m_Positions;
 	//std::vector<CDT::Colour> m_Colours;
 	std::vector<VertexFormat> m_VertexFormats;
+    int m_DrawNum;
 };
