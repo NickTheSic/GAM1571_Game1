@@ -24,12 +24,6 @@ Mesh::~Mesh()
 void Mesh::Draw(fw::ShaderProgram* sp)
 {
 
-	if (sp == nullptr)
-	{
-		fw::OutputMessage("Shader Program was null");
-		return;
-	}
-
 	glBindBuffer(GL_ARRAY_BUFFER, m_VBO);
 
 	GLint loc = glGetAttribLocation(sp->GetProgram(), "a_Position");
@@ -45,5 +39,5 @@ void Mesh::Draw(fw::ShaderProgram* sp)
 
 	glUseProgram(sp->GetProgram());
 
-	glDrawArrays(GL_TRIANGLE_FAN, 0, m_VertexFormats.size());
+	glDrawArrays(GL_LINE_LOOP, 0, m_VertexFormats.size());
 }

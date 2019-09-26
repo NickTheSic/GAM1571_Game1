@@ -35,21 +35,32 @@ void Game::Init()
 
       glBufferData(GL_ARRAY_BUFFER, sizeof(attribs), attribs, GL_STATIC_DRAW);
 
-	 //unsigned int Indices1[] = { 0,1,2 };
-
      VertexFormat attribs2[] =
      {
          VertexFormat(-0.9, -0.9, 255, 0, 0, 255),
          VertexFormat(-0.2, -0.5, 0, 255, 0, 255),
          VertexFormat(-0.5, 0.0, 0, 0, 255, 255),
+         VertexFormat(-0.3,-0.2, 100,100,250,255),
      };
 
 	 m_Mesh2 = new Mesh(attribs2, sizeof(attribs2) / sizeof(attribs2));
 
 }
 
+float Clampf(float n, float min, float max)
+{
+    if (n < min)
+        return min;
+    if (n > max)
+        return max;
+
+    return n;
+}
+
 void Game::Update(double delta)
 {
+    wglSwapInterval(0);
+
     if (m_pFramework->IsKeyDown(VK_UP))
         m_yPos -= SPEED * delta;
     if (m_pFramework->IsKeyDown(VK_DOWN))
@@ -58,6 +69,10 @@ void Game::Update(double delta)
         m_xPos += SPEED * delta;
     if (m_pFramework->IsKeyDown(VK_RIGHT))
         m_xPos -= SPEED * delta;
+
+    m_xPos = Clampf(m_xPos, -1.0f, 1.0f);
+    m_yPos = Clampf(m_yPos, -1.0f, 1.0f);
+
 }
 
 void Game::Draw()
@@ -90,6 +105,6 @@ void Game::Draw()
     
     glUseProgram(m_pShaderProgram->GetProgram());
     
-    glDrawArrays(GL_TRIANGLE_FAN, 0, 3);
+    glDrawArrays(GL_LINE_LOOP, 0, 3);
 
 }

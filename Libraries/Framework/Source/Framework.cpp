@@ -13,7 +13,6 @@
 #include "GL/GLExtensions.h"
 #include "GL/WGLExtensions.h"
 
-#include <chrono>
 
 namespace fw {
 
@@ -78,18 +77,10 @@ int Framework::Run(GameCore* game)
 
     m_GameCore = game;
 
-    //Variables for delta time
-    auto tp1 = std::chrono::system_clock::now();
-    auto tp2 = std::chrono::system_clock::now();
+    double previousTime = GetSystemTime();
 
     while( !done )
     {
-        //Calculates delta
-        tp2 = std::chrono::system_clock::now();
-        std::chrono::duration<double> duration = tp2 - tp1;
-        tp1 = tp2;
-
-        double dElapsedTime = duration.count();
 
         if( PeekMessage( &message, nullptr, 0, 0, PM_REMOVE ) )
         {
@@ -105,18 +96,14 @@ int Framework::Run(GameCore* game)
         }
         else
         {
-            SwapBuffers();
-        }
 
-        if (m_GameCore != nullptr)
-        {
+            double currentTime = GetSystemTime();
+            double dElapsedTime = currentTime - previousTime;
+            previousTime = currentTime;
+
             m_GameCore->Update(dElapsedTime);
             m_GameCore->Draw();
-        }
-        else //The GameCore was null and flicker the screen
-        {
-            glClearColor(rand() % 100 / 100.0f, rand() % 100 / 100.0f, rand() % 100 / 100.0f, 1.0f);
-            glClear(GL_COLOR_BUFFER_BIT);
+            SwapBuffers();
         }
     }
 
