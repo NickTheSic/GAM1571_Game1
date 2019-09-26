@@ -1,11 +1,8 @@
 #pragma once
-#include <queue>
+#include "FrameworkPCH.h"
 
 namespace fw
 {
-    //Forward Declarations
-    class GameCore;
-    class Event;
 
     enum class EventType
     {
@@ -25,6 +22,14 @@ namespace fw
         Pressed,
         Held,
         Released,
+    };
+
+    enum class ButtonID
+    {
+        UP,
+        DOWN,
+        LEFT,
+        RIGHT,
     };
 
     class EventManager
@@ -52,7 +57,7 @@ namespace fw
     protected:
         EventType m_eType;
 
-    };
+    };//End of Event
 
     class InputEvent : public Event
     {
@@ -65,6 +70,6 @@ namespace fw
     private:
         DeviceType m_eDevice;
         ButtonState m_eState;
-    };
+    };//End of Input Event
 
 }//End Namespace

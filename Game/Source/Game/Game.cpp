@@ -28,7 +28,8 @@ void Game::Init()
       VertexFormat attribs[] =
       {
           VertexFormat(-0.5f, 0.0f, 255, 0, 0, 255),
-          VertexFormat(0.0f, 0.5f, 0, 255, 0, 255),
+          VertexFormat(-0.5f, 0.5f, 0, 255, 0, 255),
+          VertexFormat(0.5f, 0.5f, 100,0,10,255),
           VertexFormat(0.5f, 0.0f, 0, 0, 255, 255),
       };
 
@@ -105,7 +106,7 @@ void Game::Draw()
     
     glUseProgram(m_pShaderProgram->GetProgram());
     
-    glDrawArrays(GL_LINE_LOOP, 0, 3);
+    glDrawArrays(GL_LINE_LOOP, 0, 4);
 
 }
 
