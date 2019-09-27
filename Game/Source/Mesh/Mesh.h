@@ -47,12 +47,16 @@ struct VertexFormat
 class Mesh
 {
 public:
-	Mesh(VertexFormat* vertexFormat, uint num_vertices);
+	Mesh(VertexFormat* vertexFormat, uint num_vertices, uint* indices= nullptr, uint num_indices = 0);
 	virtual ~Mesh();
 
 	void Draw(fw::ShaderProgram* sp = nullptr);
 
     void SetMeshWorldPosition(CDT::Vec2 pos);
+
+    //I set this up so I can draw different objects in a different way
+    //Pass in a GL draw type and hopefully it works
+    void SetGLDrawType(int glType);
 
 private:
 	GLuint m_VBO;
@@ -61,5 +65,7 @@ private:
     int m_DrawNum;
 
     CDT::Vec2 m_OffsetPosition;
+
+    int m_GL_DRAW_TYPE; //
 
 };

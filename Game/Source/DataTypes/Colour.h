@@ -7,7 +7,7 @@ namespace CDT
 	struct Colour
 	{
 		uchar r, g, b, a;
-		Colour(uchar ar = 1, uchar ag = 1, uchar ab = 1, uchar aa = 1)
+		Colour(uchar ar = 255, uchar ag = 255, uchar ab = 255, uchar aa = 255)
 		{
 			r = ar;
 			g = ag;

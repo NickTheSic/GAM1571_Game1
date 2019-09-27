@@ -1,6 +1,6 @@
 #include "Mesh.h"
 
-Mesh::Mesh(VertexFormat* vertexFormat, uint num_vertices)
+Mesh::Mesh(VertexFormat* vertexFormat, uint num_vertices, uint* indices, uint num_indices)
 {
 	for (uint v = 0; v < num_vertices; v++)
 	{
@@ -9,13 +9,18 @@ Mesh::Mesh(VertexFormat* vertexFormat, uint num_vertices)
 
     m_DrawNum = num_vertices;
 
-    m_OffsetPosition = CDT::Vec2(0.0f,0.0f);
-
-    int a = sizeof(m_VertexFormats[0]) * m_DrawNum;
+    SetMeshWorldPosition(CDT::Vec2(0.0f,0.0f));
+    SetGLDrawType(GL_TRIANGLE_FAN);
 
 	glGenBuffers(1, &m_VBO);
 	glBindBuffer(GL_ARRAY_BUFFER, m_VBO);
     glBufferData(GL_ARRAY_BUFFER, sizeof(vertexFormat[0]) * m_DrawNum, m_VertexFormats.data(), GL_STATIC_DRAW);
+
+
+    //glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, m_vertexArrayBuffer[INDEX_VB]);
+    //glBufferData(GL_ELEMENT_ARRAY_BUFFER, numIndices * sizeof(indices[0]), &indices[0], GL_STATIC_DRAW);
+
+    //glBindVertexArray(0);
 
 }
 
@@ -45,10 +50,15 @@ void Mesh::Draw(fw::ShaderProgram* sp)
 
 	glUseProgram(sp->GetProgram());
 
-	glDrawArrays(GL_LINE_LOOP, 0, m_DrawNum);
+	glDrawArrays(m_GL_DRAW_TYPE, 0, m_DrawNum);
 }
 
 void Mesh::SetMeshWorldPosition(CDT::Vec2 pos)
 {
     m_OffsetPosition = pos;
+}
+
+void Mesh::SetGLDrawType(int glType)
+{
+    m_GL_DRAW_TYPE = glType;
 }

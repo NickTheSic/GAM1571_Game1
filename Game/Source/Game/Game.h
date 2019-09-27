@@ -2,7 +2,7 @@
 #include "../..//Libraries/Framework/Source/FrameworkPCH.h"
 
 class Mesh;
-class VertexFormat;
+struct VertexFormat;
 
 class Game : public fw::GameCore
 {
