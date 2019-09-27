@@ -19,7 +19,7 @@ Mesh::Mesh(VertexFormat* vertexFormat, uint num_vertices)
 	glGenBuffers(1, &m_VBO);
 	glBindBuffer(GL_ARRAY_BUFFER, m_VBO);
 	//glBufferData(GL_ARRAY_BUFFER, sizeof(m_VertexFormats[0]) * m_DrawNum, &m_VertexFormats, GL_STATIC_DRAW);
-    glBufferData(GL_ARRAY_BUFFER, sizeof(vertexFormat[0]) * m_DrawNum, &vertexFormat, GL_STATIC_DRAW);
+    glBufferData(GL_ARRAY_BUFFER, sizeof(vertexFormat[0]) * m_DrawNum, m_VertexFormats.data(), GL_STATIC_DRAW);
 
 }
 
