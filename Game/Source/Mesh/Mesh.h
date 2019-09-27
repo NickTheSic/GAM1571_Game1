@@ -52,11 +52,14 @@ public:
 
 	void Draw(fw::ShaderProgram* sp = nullptr);
 
+    void SetMeshWorldPosition(CDT::Vec2 pos);
+
 private:
 	GLuint m_VBO;
 
-	//std::vector<CDT::Vec2> m_Positions;
-	//std::vector<CDT::Colour> m_Colours;
 	std::vector<VertexFormat> m_VertexFormats;
     int m_DrawNum;
+
+    CDT::Vec2 m_OffsetPosition;
+
 };

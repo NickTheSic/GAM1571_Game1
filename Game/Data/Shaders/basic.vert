@@ -3,8 +3,7 @@
 attribute vec2 a_Position;
 attribute vec4 a_Color;
 
-uniform float u_xOffset;
-uniform float u_yOffset;
+uniform vec2 u_Position;
 
 varying vec4 v_Col;
 
@@ -12,8 +11,8 @@ void main()
 {
 	vec2 pos = a_Position;
 
-	pos.x = a_Position.x - u_xOffset;
-	pos.y = a_Position.y - u_yOffset;
+	pos.x = a_Position.x - u_Position.x;
+	pos.y = a_Position.y - u_Position.y;
 
     gl_Position = vec4( pos, 0, 1 );
 

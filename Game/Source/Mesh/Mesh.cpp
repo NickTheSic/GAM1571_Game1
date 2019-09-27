@@ -4,21 +4,17 @@ Mesh::Mesh(VertexFormat* vertexFormat, uint num_vertices)
 {
 	for (uint v = 0; v < num_vertices; v++)
 	{
-        //CDT::Vec2 pos = vertexFormat[v].GetPos();
-        //CDT::Colour col = vertexFormat[v].GetColor();
-		//m_Positions.push_back(vertexFormat[v].GetPos());
-		//m_Colours.push_back(vertexFormat[v].GetColor());
-		//m_VertexFormats.push_back(VertexFormat(pos,col));
         m_VertexFormats.push_back(vertexFormat[v]);
 	}
 
     m_DrawNum = num_vertices;
 
+    m_OffsetPosition = CDT::Vec2(0.0f,0.0f);
+
     int a = sizeof(m_VertexFormats[0]) * m_DrawNum;
 
 	glGenBuffers(1, &m_VBO);
 	glBindBuffer(GL_ARRAY_BUFFER, m_VBO);
-	//glBufferData(GL_ARRAY_BUFFER, sizeof(m_VertexFormats[0]) * m_DrawNum, &m_VertexFormats, GL_STATIC_DRAW);
     glBufferData(GL_ARRAY_BUFFER, sizeof(vertexFormat[0]) * m_DrawNum, m_VertexFormats.data(), GL_STATIC_DRAW);
 
 }
@@ -44,7 +40,15 @@ void Mesh::Draw(fw::ShaderProgram* sp)
         glVertexAttribPointer(locCol, 4, GL_UNSIGNED_BYTE, GL_TRUE, 12, (void*)8);
     }
 
+    GLint PosOffsetLoc = glGetUniformLocation(sp->GetProgram(), "u_Position");
+    glUniform2f(PosOffsetLoc, m_OffsetPosition.x, m_OffsetPosition.y);
+
 	glUseProgram(sp->GetProgram());
 
 	glDrawArrays(GL_LINE_LOOP, 0, m_DrawNum);
+}
+
+void Mesh::SetMeshWorldPosition(CDT::Vec2 pos)
+{
+    m_OffsetPosition = pos;
 }

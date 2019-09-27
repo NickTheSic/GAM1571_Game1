@@ -9,5 +9,13 @@ namespace CDT
 			x = ax;
 			y = ay;
 		}
+
+        inline Vec2 operator=(const Vec2& v)
+        {
+            x = v.x;
+            y = v.y;
+            return *this;
+        }
+
 	};//End struct
 }//End namespace

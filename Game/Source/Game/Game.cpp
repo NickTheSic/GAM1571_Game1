@@ -33,19 +33,15 @@ void Game::Init()
           VertexFormat(0.5f, 0.0f, 0, 0, 255, 255),
       };
 
-      int a = sizeof(attribs);
-
-      //glBufferData(GL_ARRAY_BUFFER, sizeof(attribs), attribs, GL_STATIC_DRAW);
-
      VertexFormat attribs2[] =
      {
          VertexFormat(-0.9f, -0.9f, 255, 0, 0, 255),
          VertexFormat(-0.2f, -0.5f, 0, 255, 0, 255),
          VertexFormat(-0.5f, 0.0f, 0, 0, 255, 255),
-        //VertexFormat(-0.3f,-0.2f, 100,100,250,255),
+        VertexFormat(-0.3f,-0.2f, 100,100,250,255),
      };
 
-	 m_Mesh = new Mesh(attribs, sizeof(attribs) / sizeof(attribs[0]));
+	 m_Mesh = new Mesh(attribs2, sizeof(attribs2) / sizeof(attribs2[0]));
 
 }
 
@@ -106,8 +102,14 @@ void Game::Draw()
     //
     //glDrawArrays(GL_LINE_LOOP, 0, 4);
 
+    m_Mesh->SetMeshWorldPosition(CDT::Vec2(0.5f, 0.5f));
     m_Mesh->Draw(m_pShaderProgram);
 
+    m_Mesh->SetMeshWorldPosition(CDT::Vec2(-0.5f, -0.5f));
+    m_Mesh->Draw(m_pShaderProgram);
+
+    m_Mesh->SetMeshWorldPosition(CDT::Vec2(m_xPos, m_yPos));
+    m_Mesh->Draw(m_pShaderProgram);
 }
 
 void Game::OnEvent(fw::Event* e)
