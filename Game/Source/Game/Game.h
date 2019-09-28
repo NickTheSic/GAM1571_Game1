@@ -19,11 +19,12 @@ public:
 private:
     fw::ShaderProgram* m_pShaderProgram;
 
-    GLuint m_VBO;
-
     float m_xPos, m_yPos;
     const float SPEED = 1;
 
 	Mesh* m_Mesh;
 
+	Mesh* m_Grass;
+	Mesh* m_OutlineGrass;
+	Mesh* m_Star;
 };//End Class

@@ -51,6 +51,8 @@ void Mesh::Draw(fw::ShaderProgram* sp)
 	glUseProgram(sp->GetProgram());
 
 	glDrawArrays(m_GL_DRAW_TYPE, 0, m_DrawNum);
+
+	glBindBuffer(GL_ARRAY_BUFFER, 0);
 }
 
 void Mesh::SetMeshWorldPosition(CDT::Vec2 pos)
