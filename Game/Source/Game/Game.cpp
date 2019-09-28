@@ -121,7 +121,7 @@ void Game::Init()
 		CDT::Vec2(-0.2f, 0.15f),
 		CDT::Vec2(0.2f, 0.15f),
 		CDT::Vec2(0.15f, 0.2f),
-		CDT::Vec2(-0.15f, -0.2f),
+		CDT::Vec2(0.25f, 0.3f),
 	};
 
 	VertexFormat starverts[] =
