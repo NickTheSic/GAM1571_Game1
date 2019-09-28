@@ -57,6 +57,8 @@ void Game::Init()
 		CDT::Colour(0,0,0),
 		//
 		CDT::Colour(250,200,235),
+
+		CDT::Colour(255,255,255),
 	};
 
 	//Create the vertex data
@@ -64,15 +66,17 @@ void Game::Init()
 	{
 		VertexFormat(playerPoints[0], colors[0]),
 		VertexFormat(playerPoints[1], colors[0]),
-		VertexFormat(playerPoints[2], colors[0]),
-		VertexFormat(playerPoints[3], colors[0]),
+		VertexFormat(playerPoints[2], colors[4]),
+		VertexFormat(playerPoints[3], colors[4]),
 		VertexFormat(playerPoints[4], colors[0]),
 		VertexFormat(playerPoints[5], colors[0]),
 		VertexFormat(playerPoints[6], colors[0]),
 		VertexFormat(playerPoints[7], colors[0]),
+		VertexFormat(playerPoints[7], colors[1]),
 		VertexFormat(playerPoints[8], colors[1]),
 		VertexFormat(playerPoints[9], colors[1]),
 		VertexFormat(playerPoints[10], colors[1]),
+		VertexFormat(playerPoints[11], colors[1]),
 		VertexFormat(playerPoints[11], colors[0]),
 		VertexFormat(playerPoints[12], colors[0]),
 	};
@@ -83,7 +87,7 @@ void Game::Init()
 	{
 		CDT::Vec2(-.08f, 0.0f),
 		CDT::Vec2(-0.05f, 0.1f),
-		CDT::Vec2(0.0f, 0.0f),
+		CDT::Vec2(0.0f, 0.04f),
 		CDT::Vec2(0.05f, 0.08f),
 		CDT::Vec2(.07f, 0.0f),
 	};
@@ -114,14 +118,22 @@ void Game::Init()
 		CDT::Vec2(0.05f, 0.05f),
 		CDT::Vec2(-0.1f, 0.1),
 		CDT::Vec2(-0.05f, 0.05f),
+		CDT::Vec2(-0.2f, 0.15f),
+		CDT::Vec2(0.2f, 0.15f),
+		CDT::Vec2(0.15f, 0.2f),
+		CDT::Vec2(-0.15f, -0.2f),
 	};
 
 	VertexFormat starverts[] =
 	{
-		VertexFormat(starpoints[0], colors[4]),
-		VertexFormat(starpoints[1], colors[4]),
-		VertexFormat(starpoints[2], colors[4]),
-		VertexFormat(starpoints[3], colors[4]),
+		VertexFormat(starpoints[0], colors[5]),
+		VertexFormat(starpoints[1], colors[5]),
+		VertexFormat(starpoints[2], colors[5]),
+		VertexFormat(starpoints[3], colors[5]),
+		VertexFormat(starpoints[4], colors[5]),
+		VertexFormat(starpoints[5], colors[5]),
+		VertexFormat(starpoints[6], colors[5]),
+		VertexFormat(starpoints[7], colors[3]),
 	};
 
 	m_Star = new Mesh(starverts, sizeof(starverts) / sizeof(starverts[0]));
@@ -189,7 +201,7 @@ void Game::Draw()
     m_Mesh->Draw(m_pShaderProgram);
 
     m_Mesh->SetMeshWorldPosition(CDT::Vec2(m_xPos, m_yPos));
-    m_Mesh->SetGLDrawType(GL_LINE_LOOP);
+    m_Mesh->SetGLDrawType(GL_TRIANGLE_FAN);
     m_Mesh->Draw(m_pShaderProgram);
 
 	int grassloop = 10;
