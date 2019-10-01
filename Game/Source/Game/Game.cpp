@@ -56,9 +56,9 @@ void Game::Init()
 		//
 		CDT::Colour(0,0,0),
 		//
-		CDT::Colour(250,200,235),
+		CDT::Colour(250,200,220),
 
-		CDT::Colour(255,255,255),
+		CDT::Colour(255,255,0),
 	};
 
 	//Create the vertex data
@@ -114,14 +114,16 @@ void Game::Init()
 
 	CDT::Vec2 starpoints[] =
 	{
-		CDT::Vec2(0.1f,0.1f),
-		CDT::Vec2(0.05f, 0.05f),
-		CDT::Vec2(-0.1f, 0.1),
-		CDT::Vec2(-0.05f, 0.05f),
-		CDT::Vec2(-0.2f, 0.15f),
-		CDT::Vec2(0.2f, 0.15f),
-		CDT::Vec2(0.15f, 0.2f),
-		CDT::Vec2(0.25f, 0.3f),
+		CDT::Vec2(0.0,-0.1f),
+		CDT::Vec2(0.2f, -0.2f),
+		CDT::Vec2(0.1f, -0.1),
+		CDT::Vec2(0.2f, 0.0f),
+		CDT::Vec2(0.1f,0.0f),
+		CDT::Vec2(0.f, 0.1f),
+		CDT::Vec2(-0.1f, 0.0f),
+		CDT::Vec2(-0.2f, 0.0f),
+		CDT::Vec2(-0.1f, -0.1f),
+		CDT::Vec2(-0.2f,-0.2f),
 	};
 
 	VertexFormat starverts[] =
@@ -133,7 +135,9 @@ void Game::Init()
 		VertexFormat(starpoints[4], colors[5]),
 		VertexFormat(starpoints[5], colors[5]),
 		VertexFormat(starpoints[6], colors[5]),
-		VertexFormat(starpoints[7], colors[3]),
+		VertexFormat(starpoints[7], colors[5]),
+		VertexFormat(starpoints[8], colors[5]),
+		VertexFormat(starpoints[9], colors[5]),
 	};
 
 	m_Star = new Mesh(starverts, sizeof(starverts) / sizeof(starverts[0]));
@@ -170,7 +174,7 @@ void Game::Draw()
 {
     glLineWidth(3);
 	
-    glClearColor(0.3, 0.3, 0.8f, 1.0f);
+    glClearColor(0.2, 0.3, 0.5f, 1.0f);
     glClear(GL_COLOR_BUFFER_BIT);
 
     //glBindBuffer(GL_ARRAY_BUFFER, m_VBO);
@@ -226,9 +230,13 @@ void Game::Draw()
 		m_OutlineGrass->Draw(m_pShaderProgram);
 	}
 
-	for (int i = 1; i < 3; i++)
+	for (int i = 1; i < 6; i++)
 	{
-		m_Star->SetMeshWorldPosition(CDT::Vec2(float(i) / 3.0f, -.8f));
+		float x = float(i);
+		x /= (float)6 - 2;
+		x -= 0.6f;
+		x += 0.5f * ((float)i / (float)6);
+		m_Star->SetMeshWorldPosition(CDT::Vec2(x, -.8f));
 		m_Star->SetGLDrawType(GL_TRIANGLE_FAN);
 		m_Star->Draw(m_pShaderProgram);
 	}
