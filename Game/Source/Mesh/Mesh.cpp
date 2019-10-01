@@ -10,7 +10,7 @@ Mesh::Mesh(VertexFormat* vertexFormat, uint num_vertices, uint* indices, uint nu
 
     m_DrawNum = num_vertices;
 
-    SetMeshWorldPosition(CDT::Vec2(0.0f,0.0f));
+    SetMeshWorldPosition(fw::Vec2(0.0f,0.0f));
     SetGLDrawType(GL_TRIANGLE_FAN);
 
 	glGenBuffers(1, &m_VBO);
@@ -18,7 +18,7 @@ Mesh::Mesh(VertexFormat* vertexFormat, uint num_vertices, uint* indices, uint nu
     glBufferData(GL_ARRAY_BUFFER, sizeof(vertexFormat[0]) * m_DrawNum, m_VertexFormats.data(), GL_STATIC_DRAW);
 }
 
-Mesh::Mesh(CDT::Vec2* vec, CDT::Colour col, uint num_vertexs)
+Mesh::Mesh(fw::Vec2* vec, fw::Colour col, uint num_vertexs)
 {
     for (uint v = 0; v < num_vertexs; v++)
     {
@@ -27,7 +27,7 @@ Mesh::Mesh(CDT::Vec2* vec, CDT::Colour col, uint num_vertexs)
 
     m_DrawNum = num_vertexs;
 
-    SetMeshWorldPosition(CDT::Vec2(0.0f, 0.0f));
+    SetMeshWorldPosition(fw::Vec2(0.0f, 0.0f));
     SetGLDrawType(GL_TRIANGLE_FAN);
 
     glGenBuffers(1, &m_VBO);
@@ -66,7 +66,7 @@ void Mesh::Draw(fw::ShaderProgram* sp)
 	glBindBuffer(GL_ARRAY_BUFFER, 0);
 }
 
-void Mesh::SetMeshWorldPosition(CDT::Vec2 pos)
+void Mesh::SetMeshWorldPosition(fw::Vec2 pos)
 {
     m_OffsetPosition = pos;
 }

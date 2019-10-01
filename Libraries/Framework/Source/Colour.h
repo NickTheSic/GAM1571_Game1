@@ -2,7 +2,7 @@
 
 typedef unsigned char uchar;
 
-namespace CDT
+namespace fw
 {
 	struct Colour
 	{

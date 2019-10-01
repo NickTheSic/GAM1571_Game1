@@ -26,44 +26,44 @@ void Game::Init()
 	m_pShaderProgram = new fw::ShaderProgram("Data/Shaders/basic.vert", "Data/Shaders/basic.frag");
 
 	//Set up the player points
-	CDT::Vec2 playerPoints[] =
+	fw::Vec2 playerPoints[] =
 	{
 		//Body
-		CDT::Vec2(-0.3f,0.0f), //First Vertex
-		CDT::Vec2(-0.2f,0.0f),
-		CDT::Vec2(-0.2f,-0.2f),
-		CDT::Vec2(0.2f,-0.2f),
-		CDT::Vec2(0.2f, 0.0f),
-		CDT::Vec2(0.3f,0.0f),
-		CDT::Vec2(0.3f,0.1f),
+		fw::Vec2(-0.3f,0.0f), //First Vertex
+		fw::Vec2(-0.2f,0.0f),
+		fw::Vec2(-0.2f,-0.2f),
+		fw::Vec2(0.2f,-0.2f),
+		fw::Vec2(0.2f, 0.0f),
+		fw::Vec2(0.3f,0.0f),
+		fw::Vec2(0.3f,0.1f),
 
 		//Head
-		CDT::Vec2(0.2f,0.1f),
-		CDT::Vec2(0.25f, 0.2f),
-		CDT::Vec2(0.0, 0.7f),
-		CDT::Vec2(-0.25f,0.2f),
-		CDT::Vec2(-0.2f,.1f),
+		fw::Vec2(0.2f,0.1f),
+		fw::Vec2(0.25f, 0.2f),
+		fw::Vec2(0.0, 0.7f),
+		fw::Vec2(-0.25f,0.2f),
+		fw::Vec2(-0.2f,.1f),
 
-		CDT::Vec2(-0.3f, 0.1f), //Last Vertex
+		fw::Vec2(-0.3f, 0.1f), //Last Vertex
 	};
 
 	//Set up the colours to be used
-	CDT::Colour colors[] =
+	fw::Colour colors[] =
 	{
 		//Shirt Color
-		CDT::Colour(10,150,150,255),
+		fw::Colour(10,150,150,255),
 		//Head Color
-		CDT::Colour(150,235,1),
+		fw::Colour(150,235,1),
 		//BG Object colour,
-		CDT::Colour(0,240,10),
+		fw::Colour(0,240,10),
 		//
-		CDT::Colour(0,0,0),
+		fw::Colour(0,0,0),
 		//
-		CDT::Colour(250,200,220),
+		fw::Colour(250,200,220),
 
-		CDT::Colour(255,255,0),
+		fw::Colour(255,255,0),
 	};
-    CDT::Vec2 ZERO = CDT::Vec2(0.0f, 0.0f);
+    fw::Vec2 ZERO = fw::Vec2(0.0f, 0.0f);
 	//Create the vertex data
 	VertexFormat attribs2[] =
 	{
@@ -88,13 +88,13 @@ void Game::Init()
 	//Creat the mesh with the data above
 	m_Mesh = new Mesh(attribs2, sizeof(attribs2) / sizeof(attribs2[0]));
 
-	CDT::Vec2 grasspos[] =
+	fw::Vec2 grasspos[] =
 	{
-		CDT::Vec2(-.08f, 0.0f),
-		CDT::Vec2(-0.05f, 0.1f),
-		CDT::Vec2(0.0f, 0.04f),
-		CDT::Vec2(0.05f, 0.08f),
-		CDT::Vec2(.07f, 0.0f),
+		fw::Vec2(-.08f, 0.0f),
+		fw::Vec2(-0.05f, 0.1f),
+		fw::Vec2(0.0f, 0.04f),
+		fw::Vec2(0.05f, 0.08f),
+		fw::Vec2(.07f, 0.0f),
 	};
 
 	VertexFormat grassvertex[] =
@@ -116,19 +116,19 @@ void Game::Init()
 		VertexFormat(grasspos[4], colors[3]),
 	};
 	m_OutlineGrass = new Mesh(grassoutlinevertex, sizeof(grassoutlinevertex) / sizeof(grassoutlinevertex[0]));
-
-	CDT::Vec2 starpoints[] =
+    
+    fw::Vec2 starpoints[] =
 	{
-		CDT::Vec2(0.0,-0.1f),
-		CDT::Vec2(0.2f, -0.2f),
-		CDT::Vec2(0.1f, -0.1),
-		CDT::Vec2(0.2f, 0.0f),
-		CDT::Vec2(0.1f,0.0f),
-		CDT::Vec2(0.f, 0.1f),
-		CDT::Vec2(-0.1f, 0.0f),
-		CDT::Vec2(-0.2f, 0.0f),
-		CDT::Vec2(-0.1f, -0.1f),
-		CDT::Vec2(-0.2f,-0.2f),
+		fw::Vec2(0.0,-0.1f),
+		fw::Vec2(0.2f, -0.2f),
+		fw::Vec2(0.1f, -0.1),
+		fw::Vec2(0.2f, 0.0f),
+		fw::Vec2(0.1f,0.0f),
+		fw::Vec2(0.f, 0.1f),
+		fw::Vec2(-0.1f, 0.0f),
+		fw::Vec2(-0.2f, 0.0f),
+		fw::Vec2(-0.1f, -0.1f),
+		fw::Vec2(-0.2f,-0.2f),
 	};
 
 	VertexFormat starverts[] =
@@ -179,15 +179,15 @@ void Game::Draw()
     glClearColor(0.2, 0.3, 0.5f, 1.0f);
     glClear(GL_COLOR_BUFFER_BIT);
 
-    m_Mesh->SetMeshWorldPosition(CDT::Vec2(-0.8f, .8f));
+    m_Mesh->SetMeshWorldPosition(fw::Vec2(-0.8f, .8f));
     m_Mesh->SetGLDrawType(GL_TRIANGLE_STRIP);
     m_Mesh->Draw(m_pShaderProgram);
 
-    m_Mesh->SetMeshWorldPosition(CDT::Vec2(-0.2f, .8f));
+    m_Mesh->SetMeshWorldPosition(fw::Vec2(-0.2f, .8f));
     m_Mesh->SetGLDrawType(GL_LINE_LOOP);
     m_Mesh->Draw(m_pShaderProgram);
 
-    m_Mesh->SetMeshWorldPosition(CDT::Vec2(m_xPos, m_yPos));
+    m_Mesh->SetMeshWorldPosition(fw::Vec2(m_xPos, m_yPos));
     m_Mesh->SetGLDrawType(GL_TRIANGLE_FAN);
     m_Mesh->Draw(m_pShaderProgram);
 
@@ -198,7 +198,7 @@ void Game::Draw()
 		x /= (float)grassloop - 2;
 		x -= 0.6f;
 		x += 0.5f * ((float)i / (float)grassloop);
-		m_Grass->SetMeshWorldPosition(CDT::Vec2(x, 1.0f));
+		m_Grass->SetMeshWorldPosition(fw::Vec2(x, 1.0f));
 		m_Grass->SetGLDrawType(GL_TRIANGLE_FAN);
 		m_Grass->Draw(m_pShaderProgram);
 	}
@@ -208,7 +208,7 @@ void Game::Draw()
 		x /= (float)grassloop - 2;
 		x -= 0.6f;
 		x += 0.5f *((float)i / (float)grassloop);
-		m_OutlineGrass->SetMeshWorldPosition(CDT::Vec2(x, 1.0f));
+		m_OutlineGrass->SetMeshWorldPosition(fw::Vec2(x, 1.0f));
 		m_OutlineGrass->SetGLDrawType(GL_LINE_LOOP);
 		m_OutlineGrass->Draw(m_pShaderProgram);
 	}
@@ -219,7 +219,7 @@ void Game::Draw()
 		x /= (float)6 - 2;
 		x -= 0.6f;
 		x += 0.5f * ((float)i / (float)6);
-		m_Star->SetMeshWorldPosition(CDT::Vec2(x, -.8f));
+		m_Star->SetMeshWorldPosition(fw::Vec2(x, -.8f));
 		m_Star->SetGLDrawType(GL_TRIANGLE_FAN);
 		m_Star->Draw(m_pShaderProgram);
 	}

@@ -28,7 +28,7 @@ project "Game"
 	}
 	includedirs
 	{
-		"Games/Source",
+		"Game/Source",
 	}
 	links
 	{

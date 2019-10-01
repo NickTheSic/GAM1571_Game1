@@ -31,4 +31,7 @@
 
 #include "EventManager/EventManager.h"
 
+#include "Colour.h"
+#include "Math/Vec2.h"
+
 #endif //__FrameworkPCH_H__
