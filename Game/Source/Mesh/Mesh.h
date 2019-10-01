@@ -1,10 +1,5 @@
 #pragma once
 
-#include <vector>
-#include "../../Libraries/Framework/Source/FrameworkPCH.h"
-#include "../DataTypes/Colour.h"
-#include "../DataTypes/Vec2.h"
-
 typedef unsigned char uchar;
 typedef unsigned int uint;
 
@@ -48,6 +43,7 @@ class Mesh
 {
 public:
 	Mesh(VertexFormat* vertexFormat, uint num_vertices, uint* indices= nullptr, uint num_indices = 0);
+    Mesh(CDT::Vec2* vec,CDT::Colour col, uint num_vertexs);
 	virtual ~Mesh();
 
 	void Draw(fw::ShaderProgram* sp = nullptr);

@@ -1,3 +1,4 @@
+#include "GamePCH.h"
 #include "Mesh.h"
 
 Mesh::Mesh(VertexFormat* vertexFormat, uint num_vertices, uint* indices, uint num_indices)
@@ -15,13 +16,23 @@ Mesh::Mesh(VertexFormat* vertexFormat, uint num_vertices, uint* indices, uint nu
 	glGenBuffers(1, &m_VBO);
 	glBindBuffer(GL_ARRAY_BUFFER, m_VBO);
     glBufferData(GL_ARRAY_BUFFER, sizeof(vertexFormat[0]) * m_DrawNum, m_VertexFormats.data(), GL_STATIC_DRAW);
+}
 
+Mesh::Mesh(CDT::Vec2* vec, CDT::Colour col, uint num_vertexs)
+{
+    for (uint v = 0; v < num_vertexs; v++)
+    {
+        m_VertexFormats.push_back(VertexFormat(vec[v], col));
+    }
 
-    //glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, m_vertexArrayBuffer[INDEX_VB]);
-    //glBufferData(GL_ELEMENT_ARRAY_BUFFER, numIndices * sizeof(indices[0]), &indices[0], GL_STATIC_DRAW);
+    m_DrawNum = num_vertexs;
 
-    //glBindVertexArray(0);
+    SetMeshWorldPosition(CDT::Vec2(0.0f, 0.0f));
+    SetGLDrawType(GL_TRIANGLE_FAN);
 
+    glGenBuffers(1, &m_VBO);
+    glBindBuffer(GL_ARRAY_BUFFER, m_VBO);
+    glBufferData(GL_ARRAY_BUFFER, sizeof(m_VertexFormats[0]) * m_DrawNum, m_VertexFormats.data(), GL_STATIC_DRAW);
 }
 
 Mesh::~Mesh()

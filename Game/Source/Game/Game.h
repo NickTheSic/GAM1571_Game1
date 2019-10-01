@@ -1,5 +1,5 @@
 #pragma once
-#include "../..//Libraries/Framework/Source/FrameworkPCH.h"
+#include "..//GamePCH.h"
 
 class Mesh;
 struct VertexFormat;

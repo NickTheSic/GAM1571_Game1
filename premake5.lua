@@ -1,4 +1,4 @@
---Solutions
+---------------Solutions
 workspace "Game"
 	location	"build"
 	startproject "Game"
@@ -7,12 +7,14 @@ workspace "Game"
 		platforms { "x64" }
 		characterset"MBCS"
 	
- -- Game Project
+ ----------------- Game Project
 project "Game"
-	location "build/Game"
+	location "build"
 	kind "WindowedApp"
 	language "C++"
 	debugdir "Game"
+	pchheader "GamePCH.h"
+	pchsource "Game/Source/WinMain.cpp"
 
 	files
 	{
@@ -34,11 +36,13 @@ project "Game"
 		"opengl32",
 	}
 
--- Framework Project=
+------------------------- Framework Project=
 project "Framework"
-	location "build/Libraries/Framework"
+	location "build"
 	kind "StaticLib"
 	language "C++"
+	pchheader "FrameworkPCH.h"
+	pchsource "Libraries/Framework/Source/Framework.cpp"
 
 	files
 	{
