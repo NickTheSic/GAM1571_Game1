@@ -1,8 +1,6 @@
 #pragma once
 #include "GameObject/GameObject.h"
 
-namespace fw
-{
     class Camera : public GameObject
     {
     public:
@@ -14,4 +12,3 @@ namespace fw
     private:
 
     };
-}

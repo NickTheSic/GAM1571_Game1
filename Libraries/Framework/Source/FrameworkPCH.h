@@ -34,8 +34,5 @@
 #include "Colour.h"
 #include "Math/Vec2.h"
 
-#include "GameObject/GameObject.h"
-#include "Camera\Camera.h"
-
 
 #endif //__FrameworkPCH_H__

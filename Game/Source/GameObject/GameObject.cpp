@@ -1,6 +1,7 @@
-#include "FrameworkPCH.h"
+#include "GamePCH.h"
+#include "GameObject.h"
 
-namespace fw
+GameObject::GameObject()
 {
 
 }

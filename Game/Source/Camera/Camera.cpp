@@ -1,7 +1,6 @@
-#include "FrameworkPCH.h"
+#include "GamePCH.h"
+#include "Camera.h"
 
-namespace fw
-{
     Camera::Camera()
     {
         //glViewport(0,0, )
@@ -10,4 +9,3 @@ namespace fw
     {
         //glViewport(x,y,widht,height);
     }
-}
