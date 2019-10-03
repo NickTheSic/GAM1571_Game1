@@ -15,6 +15,7 @@ public:
     void OnEvent(fw::Event* e);
     void Update(double delta) override;
     void Draw() override;
+    void DrawScene();
 
 private:
     fw::ShaderProgram* m_pShaderProgram;

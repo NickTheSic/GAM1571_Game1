@@ -15,6 +15,7 @@ namespace fw
         Keyboard,
         Mouse,
         Joystick,
+        NULLDEVICE,
     };
 
     enum class ButtonState
@@ -22,6 +23,7 @@ namespace fw
         Pressed,
         Held,
         Released,
+        NULLSTATE,
     };
 
     enum class ButtonID
@@ -30,8 +32,11 @@ namespace fw
         DOWN,
         LEFT,
         RIGHT,
+        NULLID,
     };
 
+
+    /*******Start of Event Manager*****/
     class EventManager
     {
     public:
@@ -46,6 +51,8 @@ namespace fw
     };//End Event Manager
 
 
+
+    /*******Start of Event**********/
     class Event
     {
     public:
@@ -59,6 +66,8 @@ namespace fw
 
     };//End of Event
 
+
+    /*****Start of Input Event ********/
     class InputEvent : public Event
     {
     public:
@@ -66,6 +75,7 @@ namespace fw
         ~InputEvent();
 
         EventType GetEventType() override;
+        DeviceType GetDeviceType();
 
     private:
         DeviceType m_eDevice;

@@ -103,6 +103,7 @@ int Framework::Run(GameCore* game)
 
             m_GameCore->Update(dElapsedTime);
             m_GameCore->Draw();
+
             SwapBuffers();
         }
     }
@@ -191,7 +192,7 @@ void Framework::ResizeWindow(int width, int height)
     m_CurrentWindowWidth = width;
     m_CurrentWindowHeight = height;
 
-    glViewport(0, 0, width, height);
+    //glViewport(0, 0,width,height);
 }
 
 bool Framework::CreateGLWindow(char* title, int width, int height, char colorbits, char zbits, char stencilbits, bool fullscreenflag)
