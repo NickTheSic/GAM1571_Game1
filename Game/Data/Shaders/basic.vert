@@ -5,6 +5,10 @@ attribute vec4 a_Color;
 
 uniform vec2 u_Position;
 
+uniform vec2 u_WorldTranslation;
+uniform vec2 u_ViewTranslation;
+uniform float u_ProjectionScale;
+
 varying vec4 v_Col;
 
 void main()
@@ -13,6 +17,8 @@ void main()
 
 	pos.x = a_Position.x - u_Position.x;
 	pos.y = a_Position.y - u_Position.y;
+
+	pos *= 0.3;
 
     gl_Position = vec4( pos, 0, 1 );
 

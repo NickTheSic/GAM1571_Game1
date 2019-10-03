@@ -3,11 +3,6 @@
 
 Mesh::Mesh(VertexFormat* vertexFormat, uint num_vertices, uint* indices, uint num_indices)
 {
-	for (uint v = 0; v < num_vertices; v++)
-	{
-        m_VertexFormats.push_back(vertexFormat[v]);
-	}
-
     m_DrawNum = num_vertices;
 
     SetMeshWorldPosition(fw::Vec2(0.0f,0.0f));
@@ -15,11 +10,12 @@ Mesh::Mesh(VertexFormat* vertexFormat, uint num_vertices, uint* indices, uint nu
 
 	glGenBuffers(1, &m_VBO);
 	glBindBuffer(GL_ARRAY_BUFFER, m_VBO);
-    glBufferData(GL_ARRAY_BUFFER, sizeof(vertexFormat[0]) * m_DrawNum, m_VertexFormats.data(), GL_STATIC_DRAW);
+    glBufferData(GL_ARRAY_BUFFER, sizeof(vertexFormat[0]) * m_DrawNum, vertexFormat, GL_STATIC_DRAW);
 }
 
 Mesh::Mesh(fw::Vec2* vec, fw::Colour col, uint num_vertexs)
 {
+    std::vector<VertexFormat> m_VertexFormats;
     for (uint v = 0; v < num_vertexs; v++)
     {
         m_VertexFormats.push_back(VertexFormat(vec[v], col));

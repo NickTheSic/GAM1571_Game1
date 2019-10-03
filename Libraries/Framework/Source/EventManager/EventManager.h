@@ -76,6 +76,7 @@ namespace fw
 
         EventType GetEventType() override;
         DeviceType GetDeviceType();
+        ButtonState GetButtonState();
 
     private:
         DeviceType m_eDevice;

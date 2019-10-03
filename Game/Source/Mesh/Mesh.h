@@ -6,9 +6,6 @@ typedef unsigned int uint;
 
 struct VertexFormat
 {
-	//float x, y;
-	//unsigned char r, g, b, a;
-
 	fw::Vec2 pos;
 	fw::Colour color;
 
@@ -37,7 +34,6 @@ struct VertexFormat
 	{
 		return color;
 	}
-
 };
 
 class Mesh
@@ -57,12 +53,8 @@ public:
 
 private:
 	GLuint m_VBO;
-
-	std::vector<VertexFormat> m_VertexFormats;
     int m_DrawNum;
-
     fw::Vec2 m_OffsetPosition;
-
     int m_GL_DRAW_TYPE; //
 
 };

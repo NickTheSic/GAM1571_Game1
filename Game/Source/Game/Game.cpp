@@ -182,11 +182,14 @@ void Game::Draw()
     uint width = m_pFramework->GetWindowWidth();
     uint height = m_pFramework->GetWindowHeight();
 
-    glViewport(0, 0, width, height);
+    glViewport(-0.5, 0, width, height);
     DrawScene();
 
-    glViewport(width - (width / 8), height - height /8, width / 8, height / 8);
-    DrawScene();
+    for (int i = 0; i < 10; i++)
+    {
+        glViewport(width - (width / (i / 1.2)), 0, width, height);
+        DrawScene();
+    }
 
 }
 

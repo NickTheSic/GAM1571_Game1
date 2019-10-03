@@ -43,4 +43,14 @@ namespace fw
         return m_eType;
     }
 
+    DeviceType InputEvent::GetDeviceType()
+    {
+        return DeviceType();
+    }
+
+    ButtonState InputEvent::GetButtonState()
+    {
+        return ButtonState();
+    }
+
 }
