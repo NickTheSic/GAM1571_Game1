@@ -1,7 +1,19 @@
 #include "GamePCH.h"
 #include "GameObject.h"
+#include "Mesh/Mesh.h"
 
 GameObject::GameObject()
 {
+	m_Position = fw::Vec2(0.0f, 0.0f);
+}
 
+GameObject::~GameObject()
+{
+	if (m_pMesh != nullptr)
+		delete m_pMesh;
+}
+
+void GameObject::Draw(fw::ShaderProgram* sp)
+{
+	m_pMesh->Draw(sp);
 }

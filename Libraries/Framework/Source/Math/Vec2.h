@@ -2,7 +2,7 @@
 
 namespace fw
 {
-	class Vec2
+	struct Vec2
 	{
     public:
 		float x, y;
@@ -21,19 +21,19 @@ namespace fw
             y = ay;
         }
 
-        inline Vec2 operator+(const Vec2& v) const
+        Vec2 operator+(const Vec2& v) const
         {
             return Vec2(x + v.x, y + v.y);
         }
 
-        inline Vec2 operator+=(const Vec2& v)
+        Vec2 operator+=(const Vec2& v)
         {
             x += v.x;
             y += v.y;
             return *this;
         }
 
-        inline Vec2 operator=(const Vec2& v)
+        Vec2 operator=(const Vec2& v)
         {
             x = v.x;
             y = v.y;

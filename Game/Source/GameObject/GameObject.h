@@ -1,14 +1,23 @@
 #pragma once
 
-class Vec2;
+struct fw::Vec2;
+class fw::ShaderProgram;
+class Mesh;
+
     class GameObject
     {
     public:
 		GameObject();
+		virtual ~GameObject();
+
+		void Draw(fw::ShaderProgram* sp);
+		virtual void Update(double delta) = 0;
+
     protected:
         fw::Vec2 m_Position;
-        fw::Vec2 m_Size; //Keeps the width and height of the object
-        float m_Radius; //For the 2D collision detection
+
+		Mesh* m_pMesh;
+
     private:
         static int NumberOfGameObjects;
     };
