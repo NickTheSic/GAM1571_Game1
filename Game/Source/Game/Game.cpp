@@ -188,50 +188,50 @@ void Game::Draw()
 
 void Game::DrawScene()
 {
-    m_Mesh->SetMeshWorldPosition(fw::Vec2(-0.8f, .8f));
-    m_Mesh->SetGLDrawType(GL_TRIANGLE_STRIP);
-    m_Mesh->Draw(m_pShaderProgram);
+    //m_Mesh->SetMeshWorldPosition(fw::Vec2(-0.8f, .8f));
+    //m_Mesh->SetGLDrawType(GL_TRIANGLE_STRIP);
+    //m_Mesh->Draw(m_pShaderProgram);
 
-    m_Mesh->SetMeshWorldPosition(fw::Vec2(-0.2f, .8f));
-    m_Mesh->SetGLDrawType(GL_LINE_LOOP);
-    m_Mesh->Draw(m_pShaderProgram);
+    //m_Mesh->SetMeshWorldPosition(fw::Vec2(-0.2f, .8f));
+    //m_Mesh->SetGLDrawType(GL_LINE_LOOP);
+    //m_Mesh->Draw(m_pShaderProgram);
 
-    m_Mesh->SetMeshWorldPosition(fw::Vec2(m_xPos, m_yPos));
-    m_Mesh->SetGLDrawType(GL_TRIANGLE_FAN);
-    m_Mesh->Draw(m_pShaderProgram);
+    //m_Mesh->SetMeshWorldPosition(fw::Vec2(m_xPos, m_yPos));
+    //m_Mesh->SetGLDrawType(GL_TRIANGLE_FAN);
+    //m_Mesh->Draw(m_pShaderProgram);
 
-    int grassloop = 10;
-    for (int i = 1; i < grassloop; i++)
-    {
-        float x = float(i);
-        x /= (float)grassloop - 2;
-        x -= 0.6f;
-        x += 0.5f * ((float)i / (float)grassloop);
-        m_Grass->SetMeshWorldPosition(fw::Vec2(x, 1.0f));
-        m_Grass->SetGLDrawType(GL_TRIANGLE_FAN);
-        m_Grass->Draw(m_pShaderProgram);
-    }
-    for (int i = 1; i < grassloop; i++)
-    {
-        float x = float(i);
-        x /= (float)grassloop - 2;
-        x -= 0.6f;
-        x += 0.5f * ((float)i / (float)grassloop);
-        m_OutlineGrass->SetMeshWorldPosition(fw::Vec2(x, 1.0f));
-        m_OutlineGrass->SetGLDrawType(GL_LINE_LOOP);
-        m_OutlineGrass->Draw(m_pShaderProgram);
-    }
+    //int grassloop = 10;
+    //for (int i = 1; i < grassloop; i++)
+    //{
+    //    float x = float(i);
+    //    x /= (float)grassloop - 2;
+    //    x -= 0.6f;
+    //    x += 0.5f * ((float)i / (float)grassloop);
+    //    m_Grass->SetMeshWorldPosition(fw::Vec2(x, 1.0f));
+    //    m_Grass->SetGLDrawType(GL_TRIANGLE_FAN);
+    //    m_Grass->Draw(m_pShaderProgram);
+    //}
+    //for (int i = 1; i < grassloop; i++)
+    //{
+    //    float x = float(i);
+    //    x /= (float)grassloop - 2;
+    //    x -= 0.6f;
+    //    x += 0.5f * ((float)i / (float)grassloop);
+    //    m_OutlineGrass->SetMeshWorldPosition(fw::Vec2(x, 1.0f));
+    //    m_OutlineGrass->SetGLDrawType(GL_LINE_LOOP);
+    //    m_OutlineGrass->Draw(m_pShaderProgram);
+    //}
 
-    for (int i = 1; i < 6; i++)
-    {
-        float x = float(i);
-        x /= (float)6 - 2;
-        x -= 0.6f;
-        x += 0.5f * ((float)i / (float)6);
-        m_Star->SetMeshWorldPosition(fw::Vec2(x, -.8f));
-        m_Star->SetGLDrawType(GL_TRIANGLE_FAN);
-        m_Star->Draw(m_pShaderProgram);
-    }
+    //for (int i = 1; i < 6; i++)
+    //{
+    //    float x = float(i);
+    //    x /= (float)6 - 2;
+    //    x -= 0.6f;
+    //    x += 0.5f * ((float)i / (float)6);
+    //    m_Star->SetMeshWorldPosition(fw::Vec2(x, -.8f));
+    //    m_Star->SetGLDrawType(GL_TRIANGLE_FAN);
+    //    m_Star->Draw(m_pShaderProgram);
+    //}
 }
 
 void Game::OnEvent(fw::Event* e)

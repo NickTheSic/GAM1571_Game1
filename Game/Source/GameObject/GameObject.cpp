@@ -15,5 +15,5 @@ GameObject::~GameObject()
 
 void GameObject::Draw(fw::ShaderProgram* sp)
 {
-	m_pMesh->Draw(sp);
+	m_pMesh->Draw(sp, m_Position);
 }

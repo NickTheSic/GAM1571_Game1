@@ -36,7 +36,7 @@ Mesh::~Mesh()
     glDeleteBuffers(1, &m_VBO);
 }
 
-void Mesh::Draw(fw::ShaderProgram* sp)
+void Mesh::Draw(fw::ShaderProgram* sp, fw::Vec2 offsetPoition, int aglDrawType)
 {
 
 	glBindBuffer(GL_ARRAY_BUFFER, m_VBO);
@@ -53,21 +53,11 @@ void Mesh::Draw(fw::ShaderProgram* sp)
     }
 
     GLint PosOffsetLoc = glGetUniformLocation(sp->GetProgram(), "u_Position");
-    glUniform2f(PosOffsetLoc, m_OffsetPosition.x, m_OffsetPosition.y);
+    glUniform2f(PosOffsetLoc, offsetPoition.x, offsetPoition.y);
 
 	glUseProgram(sp->GetProgram());
 
-	glDrawArrays(m_GL_DRAW_TYPE, 0, m_DrawNum);
+	glDrawArrays(aglDrawType, 0, m_DrawNum);
 
 	glBindBuffer(GL_ARRAY_BUFFER, 0);
-}
-
-void Mesh::SetMeshWorldPosition(fw::Vec2 pos)
-{
-    m_OffsetPosition = pos;
-}
-
-void Mesh::SetGLDrawType(int glType)
-{
-    m_GL_DRAW_TYPE = glType;
 }

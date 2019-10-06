@@ -43,18 +43,10 @@ public:
     Mesh(fw::Vec2* vec,fw::Colour col, uint num_vertexs);
 	virtual ~Mesh();
 
-	void Draw(fw::ShaderProgram* sp = nullptr);
-
-    void SetMeshWorldPosition(fw::Vec2 pos);
-
-    //I set this up so I can draw different objects in a different way
-    //Pass in a GL draw type and hopefully it works
-    void SetGLDrawType(int glType);
+	void Draw(fw::ShaderProgram* sp, fw::Vec2 offsetPosition, int aglDrawType = GL_TRIANGLES);
 
 private:
 	GLuint m_VBO;
     int m_DrawNum;
-    fw::Vec2 m_OffsetPosition;
-    int m_GL_DRAW_TYPE; //
 
 };
