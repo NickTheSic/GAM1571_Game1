@@ -15,8 +15,8 @@ void main()
 {
 	vec2 pos = a_Position;
 
-	pos.x = a_Position.x - u_Position.x;
-	pos.y = a_Position.y - u_Position.y;
+	pos.x = a_Position.x + u_Position.x;
+	pos.y = a_Position.y + u_Position.y;
 
 
     gl_Position = vec4( pos, 0, 1 );

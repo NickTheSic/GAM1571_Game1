@@ -17,9 +17,11 @@ public:
         };
 
         m_pMesh = new Mesh(grasspos, fw::Colour(0,255,0,255), sizeof(grasspos) / sizeof(grasspos[0]));
+
+        m_Position = fw::Vec2(.0f, -1.f);
     }
 
-    void Update(double delta) override
+    void Update(float delta) override
     {
         return;
     }

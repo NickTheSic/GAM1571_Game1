@@ -24,7 +24,7 @@ public:
         m_pMesh = new Mesh(starpoints, fw::Colour(100, 100, 0, 255), sizeof(starpoints) / sizeof(starpoints[0]));
     }
 
-    void Update(double delta) override
+    void Update(float delta) override
     {
         return;
     }

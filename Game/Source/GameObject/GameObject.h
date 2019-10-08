@@ -11,7 +11,7 @@ class Mesh;
 		virtual ~GameObject();
 
 		virtual void Draw(fw::ShaderProgram* sp);
-		virtual void Update(double delta) = 0;
+		virtual void Update(float delta) = 0;
 
         void SetPosition(const fw::Vec2& pos);
 

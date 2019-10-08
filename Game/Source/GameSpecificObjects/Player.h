@@ -2,6 +2,8 @@
 #include "GameObject/GameObject.h"
 #include "Mesh/Mesh.h"
 
+//TODO: Add playercontroller that moves the player
+
 class Player : public GameObject
 {
 public:
@@ -30,12 +32,11 @@ public:
 
         m_pMesh = new Mesh(playerPoints, fw::Colour(100, 0, 100, 255), sizeof(playerPoints) / sizeof(playerPoints[0]));
 
-        m_Position = fw::Vec2(0.3f, 0.5f);
-
     }
 
-    void Update(double delta) override
+    void Update(float delta) override
     {
+        m_Position.x = 100 * delta;
         return;
     }
 
