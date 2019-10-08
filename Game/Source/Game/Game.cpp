@@ -1,6 +1,7 @@
 #include "GamePCH.h"
 #include "Game.h"
 #include "../Mesh/Mesh.h"
+#include "GameSpecificObjects/GAMEOBJECTTEST.h"
 
 Game::Game(fw::Framework* fw) : GameCore(fw)
 {
@@ -25,70 +26,74 @@ void Game::Init()
 {
 	m_pShaderProgram = new fw::ShaderProgram("Data/Shaders/basic.vert", "Data/Shaders/basic.frag");
 
-	//Set up the player points
-	fw::Vec2 playerPoints[] =
-	{
-		//Body
-		fw::Vec2(-0.3f,0.0f), //First Vertex
-		fw::Vec2(-0.2f,0.0f),
-		fw::Vec2(-0.2f,-0.2f),
-		fw::Vec2(0.2f,-0.2f),
-		fw::Vec2(0.2f, 0.0f),
-		fw::Vec2(0.3f,0.0f),
-		fw::Vec2(0.3f,0.1f),
+    m_pPlayer = new Player();
+    m_pGrass = new Grass();
+    m_pStar = new Star();
 
-		//Head
-		fw::Vec2(0.2f,0.1f),
-		fw::Vec2(0.25f, 0.2f),
-		fw::Vec2(0.0, 0.7f),
-		fw::Vec2(-0.25f,0.2f),
-		fw::Vec2(-0.2f,.1f),
+	////Set up the player points
+	//fw::Vec2 playerPoints[] =
+	//{
+	//	//Body
+	//	fw::Vec2(-0.3f,0.0f), //First Vertex
+	//	fw::Vec2(-0.2f,0.0f),
+	//	fw::Vec2(-0.2f,-0.2f),
+	//	fw::Vec2(0.2f,-0.2f),
+	//	fw::Vec2(0.2f, 0.0f),
+	//	fw::Vec2(0.3f,0.0f),
+	//	fw::Vec2(0.3f,0.1f),
 
-		fw::Vec2(-0.3f, 0.1f), //Last Vertex
-	};
+	//	//Head
+	//	fw::Vec2(0.2f,0.1f),
+	//	fw::Vec2(0.25f, 0.2f),
+	//	fw::Vec2(0.0, 0.7f),
+	//	fw::Vec2(-0.25f,0.2f),
+	//	fw::Vec2(-0.2f,.1f),
 
-	//Set up the colours to be used
-	fw::Colour colors[] =
-	{
-		//Shirt Color
-		fw::Colour(10,150,150,255),
-		//Head Color
-		fw::Colour(150,235,1),
-		//BG Object colour,
-		fw::Colour(0,240,10),
-		//
-		fw::Colour(0,0,0),
-		//
-		fw::Colour(250,200,220),
+	//	fw::Vec2(-0.3f, 0.1f), //Last Vertex
+	//};
 
-		fw::Colour(255,255,0),
-	};
-    fw::Vec2 ZERO = fw::Vec2(0.0f, 0.0f);
-	//Create the vertex data
-	VertexFormat attribs2[] =
-	{
-        VertexFormat(ZERO, colors[0]),
-		VertexFormat(playerPoints[0], colors[0]),
-		VertexFormat(playerPoints[1], colors[0]),
-		VertexFormat(playerPoints[2], colors[4]),
-		VertexFormat(playerPoints[3], colors[4]),
-		VertexFormat(playerPoints[4], colors[0]),
-		VertexFormat(playerPoints[5], colors[0]),
-		VertexFormat(playerPoints[6], colors[0]),
-		VertexFormat(playerPoints[7], colors[0]),
-		VertexFormat(playerPoints[7], colors[1]),
-		VertexFormat(playerPoints[8], colors[1]),
-		VertexFormat(playerPoints[9], colors[1]),
-		VertexFormat(playerPoints[10], colors[1]),
-		VertexFormat(playerPoints[11], colors[1]),
-		VertexFormat(playerPoints[11], colors[0]),
-		VertexFormat(playerPoints[12], colors[0]),
-        VertexFormat(playerPoints[0], colors[0]),
-	};
+	////Set up the colours to be used
+	//fw::Colour colors[] =
+	//{
+	//	//Shirt Color
+	//	fw::Colour(10,150,150,255),
+	//	//Head Color
+	//	fw::Colour(150,235,1),
+	//	//BG Object colour,
+	//	fw::Colour(0,240,10),
+	//	//
+	//	fw::Colour(0,0,0),
+	//	//
+	//	fw::Colour(250,200,220),
+
+	//	fw::Colour(255,255,0),
+	//};
+ //   fw::Vec2 ZERO = fw::Vec2(0.0f, 0.0f);
+	////Create the vertex data
+	//VertexFormat attribs2[] =
+	//{
+ //       VertexFormat(ZERO, colors[0]),
+	//	VertexFormat(playerPoints[0], colors[0]),
+	//	VertexFormat(playerPoints[1], colors[0]),
+	//	VertexFormat(playerPoints[2], colors[4]),
+	//	VertexFormat(playerPoints[3], colors[4]),
+	//	VertexFormat(playerPoints[4], colors[0]),
+	//	VertexFormat(playerPoints[5], colors[0]),
+	//	VertexFormat(playerPoints[6], colors[0]),
+	//	VertexFormat(playerPoints[7], colors[0]),
+	//	VertexFormat(playerPoints[7], colors[1]),
+	//	VertexFormat(playerPoints[8], colors[1]),
+	//	VertexFormat(playerPoints[9], colors[1]),
+	//	VertexFormat(playerPoints[10], colors[1]),
+	//	VertexFormat(playerPoints[11], colors[1]),
+	//	VertexFormat(playerPoints[11], colors[0]),
+	//	VertexFormat(playerPoints[12], colors[0]),
+ //       VertexFormat(playerPoints[0], colors[0]),
+	//};
 	//Creat the mesh with the data above
-	m_Mesh = new Mesh(attribs2, sizeof(attribs2) / sizeof(attribs2[0]));
+	//m_Mesh = new Mesh(attribs2, sizeof(attribs2) / sizeof(attribs2[0]));
 
-	fw::Vec2 grasspos[] =
+	/*fw::Vec2 grasspos[] =
 	{
 		fw::Vec2(-.08f, 0.0f),
 		fw::Vec2(-0.05f, 0.1f),
@@ -115,37 +120,37 @@ void Game::Init()
 		VertexFormat(grasspos[3], colors[3]),
 		VertexFormat(grasspos[4], colors[3]),
 	};
-	m_OutlineGrass = new Mesh(grassoutlinevertex, sizeof(grassoutlinevertex) / sizeof(grassoutlinevertex[0]));
+	m_OutlineGrass = new Mesh(grassoutlinevertex, sizeof(grassoutlinevertex) / sizeof(grassoutlinevertex[0]));*/
     
-    fw::Vec2 starpoints[] =
-	{
-		fw::Vec2(0.0,-0.1f),
-		fw::Vec2(0.2f, -0.2f),
-		fw::Vec2(0.1f, -0.1),
-		fw::Vec2(0.2f, 0.0f),
-		fw::Vec2(0.1f,0.0f),
-		fw::Vec2(0.f, 0.1f),
-		fw::Vec2(-0.1f, 0.0f),
-		fw::Vec2(-0.2f, 0.0f),
-		fw::Vec2(-0.1f, -0.1f),
-		fw::Vec2(-0.2f,-0.2f),
-	};
+ //   fw::Vec2 starpoints[] =
+	//{
+	//	fw::Vec2(0.0,-0.1f),
+	//	fw::Vec2(0.2f, -0.2f),
+	//	fw::Vec2(0.1f, -0.1),
+	//	fw::Vec2(0.2f, 0.0f),
+	//	fw::Vec2(0.1f,0.0f),
+	//	fw::Vec2(0.f, 0.1f),
+	//	fw::Vec2(-0.1f, 0.0f),
+	//	fw::Vec2(-0.2f, 0.0f),
+	//	fw::Vec2(-0.1f, -0.1f),
+	//	fw::Vec2(-0.2f,-0.2f),
+	//};
 
-	VertexFormat starverts[] =
-	{
-		VertexFormat(starpoints[0], colors[5]),
-		VertexFormat(starpoints[1], colors[5]),
-		VertexFormat(starpoints[2], colors[5]),
-		VertexFormat(starpoints[3], colors[5]),
-		VertexFormat(starpoints[4], colors[5]),
-		VertexFormat(starpoints[5], colors[5]),
-		VertexFormat(starpoints[6], colors[5]),
-		VertexFormat(starpoints[7], colors[5]),
-		VertexFormat(starpoints[8], colors[5]),
-		VertexFormat(starpoints[9], colors[5]),
-	};
+	//VertexFormat starverts[] =
+	//{
+	//	VertexFormat(starpoints[0], colors[5]),
+	//	VertexFormat(starpoints[1], colors[5]),
+	//	VertexFormat(starpoints[2], colors[5]),
+	//	VertexFormat(starpoints[3], colors[5]),
+	//	VertexFormat(starpoints[4], colors[5]),
+	//	VertexFormat(starpoints[5], colors[5]),
+	//	VertexFormat(starpoints[6], colors[5]),
+	//	VertexFormat(starpoints[7], colors[5]),
+	//	VertexFormat(starpoints[8], colors[5]),
+	//	VertexFormat(starpoints[9], colors[5]),
+	//};
 
-	m_Star = new Mesh(starverts, sizeof(starverts) / sizeof(starverts[0]));
+	//m_Star = new Mesh(starverts, sizeof(starverts) / sizeof(starverts[0]));
 }
 
 float Clampf(float n, float min, float max)
@@ -157,7 +162,7 @@ float Clampf(float n, float min, float max)
     return n;
 }
 
-void Game::Update(double delta)
+void Game::Update(float delta)
 {
     wglSwapInterval(0);
 
@@ -176,7 +181,7 @@ void Game::Draw()
 {
     glLineWidth(3);
 	
-    glClearColor(0.2, 0.3, 0.5f, 1.0f);
+    glClearColor(0.2f, 0.3f, 0.5f, 1.0f);
     glClear(GL_COLOR_BUFFER_BIT);
 
     uint width = m_pFramework->GetWindowWidth();
@@ -188,6 +193,9 @@ void Game::Draw()
 
 void Game::DrawScene()
 {
+    m_pGrass->Draw(m_pShaderProgram);
+    m_pPlayer->Draw(m_pShaderProgram);
+
     //m_Mesh->SetMeshWorldPosition(fw::Vec2(-0.8f, .8f));
     //m_Mesh->SetGLDrawType(GL_TRIANGLE_STRIP);
     //m_Mesh->Draw(m_pShaderProgram);

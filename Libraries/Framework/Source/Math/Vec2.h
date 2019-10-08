@@ -21,6 +21,12 @@ namespace fw
             y = ay;
         }
 
+        float CalculateDistance(const Vec2& v)
+        {
+            float sqrt = x * v.x + y * v.y;
+            return sqrt;
+        }
+
         Vec2 operator+(const Vec2& v) const
         {
             return Vec2(x + v.x, y + v.y);

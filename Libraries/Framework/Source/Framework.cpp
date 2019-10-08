@@ -48,6 +48,9 @@ Framework::Framework()
     m_FullscreenMode = false;
 
     m_GameCore = nullptr;
+
+    unsigned int b = (unsigned int)GetSystemTime();
+    srand(b);
 }
 
 void Framework::Init(int width, int height)
@@ -101,7 +104,7 @@ int Framework::Run(GameCore* game)
             double dElapsedTime = currentTime - previousTime;
             previousTime = currentTime;
 
-            m_GameCore->Update(dElapsedTime);
+            m_GameCore->Update((float)dElapsedTime);
             m_GameCore->Draw();
 
             SwapBuffers();

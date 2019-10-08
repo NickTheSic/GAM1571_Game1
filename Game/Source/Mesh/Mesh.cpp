@@ -5,9 +5,6 @@ Mesh::Mesh(VertexFormat* vertexFormat, uint num_vertices, uint* indices, uint nu
 {
     m_DrawNum = num_vertices;
 
-    SetMeshWorldPosition(fw::Vec2(0.0f,0.0f));
-    SetGLDrawType(GL_TRIANGLE_FAN);
-
 	glGenBuffers(1, &m_VBO);
 	glBindBuffer(GL_ARRAY_BUFFER, m_VBO);
     glBufferData(GL_ARRAY_BUFFER, sizeof(vertexFormat[0]) * m_DrawNum, vertexFormat, GL_STATIC_DRAW);
@@ -22,9 +19,6 @@ Mesh::Mesh(fw::Vec2* vec, fw::Colour col, uint num_vertexs)
     }
 
     m_DrawNum = num_vertexs;
-
-    SetMeshWorldPosition(fw::Vec2(0.0f, 0.0f));
-    SetGLDrawType(GL_TRIANGLE_FAN);
 
     glGenBuffers(1, &m_VBO);
     glBindBuffer(GL_ARRAY_BUFFER, m_VBO);

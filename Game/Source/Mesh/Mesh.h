@@ -1,9 +1,6 @@
 #pragma once
 #include "GamePCH.h"
 
-typedef unsigned char uchar;
-typedef unsigned int uint;
-
 struct VertexFormat
 {
 	fw::Vec2 pos;
@@ -43,7 +40,7 @@ public:
     Mesh(fw::Vec2* vec,fw::Colour col, uint num_vertexs);
 	virtual ~Mesh();
 
-	void Draw(fw::ShaderProgram* sp, fw::Vec2 offsetPosition, int aglDrawType = GL_TRIANGLES);
+	void Draw(fw::ShaderProgram* sp, fw::Vec2 offsetPosition, int aglDrawType = GL_TRIANGLE_FAN);
 
 private:
 	GLuint m_VBO;

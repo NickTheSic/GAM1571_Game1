@@ -12,7 +12,7 @@ namespace fw
 
         virtual void Init() = 0;
         virtual void OnEvent(Event* e) = 0;
-        virtual void Update(double delta) = 0;
+        virtual void Update(float delta) = 0;
         virtual void Draw() = 0;
 
     protected:

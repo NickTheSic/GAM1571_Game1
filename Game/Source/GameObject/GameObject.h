@@ -10,8 +10,10 @@ class Mesh;
 		GameObject();
 		virtual ~GameObject();
 
-		void Draw(fw::ShaderProgram* sp);
+		virtual void Draw(fw::ShaderProgram* sp);
 		virtual void Update(double delta) = 0;
+
+        void SetPosition(const fw::Vec2& pos);
 
     protected:
         fw::Vec2 m_Position;
@@ -19,5 +21,5 @@ class Mesh;
 		Mesh* m_pMesh;
 
     private:
-        static int NumberOfGameObjects;
+
     };

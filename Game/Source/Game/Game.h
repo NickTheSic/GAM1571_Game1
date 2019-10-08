@@ -13,7 +13,7 @@ public:
     void Init() override;
 
     void OnEvent(fw::Event* e);
-    void Update(double delta) override;
+    void Update(float delta) override;
     void Draw() override;
     void DrawScene();
 
@@ -28,4 +28,9 @@ private:
 	Mesh* m_Grass;
 	Mesh* m_OutlineGrass;
 	Mesh* m_Star;
+
+    class Player* m_pPlayer;
+    class Star* m_pStar;
+    class Grass* m_pGrass;
+
 };//End Class

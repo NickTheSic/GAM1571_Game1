@@ -17,3 +17,8 @@ void GameObject::Draw(fw::ShaderProgram* sp)
 {
 	m_pMesh->Draw(sp, m_Position);
 }
+
+void GameObject::SetPosition(const fw::Vec2& pos)
+{
+    m_Position = pos;
+}
