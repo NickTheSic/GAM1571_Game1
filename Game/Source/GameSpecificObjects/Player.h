@@ -36,7 +36,7 @@ public:
 
     void Update(float delta) override
     {
-        m_Position.x = 100 * delta;
+        //m_Position.x = 100 * delta;
         return;
     }
 

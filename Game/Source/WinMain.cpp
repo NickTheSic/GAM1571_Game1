@@ -17,6 +17,6 @@ int WINAPI WinMain(_In_ HINSTANCE hInstance, _In_opt_ HINSTANCE hPrevInstance, _
     pFramework->Shutdown();
 
 
-    delete pGame;
-    delete pFramework;
+    SafeDelete(pGame);
+    SafeDelete(pFramework);
 }

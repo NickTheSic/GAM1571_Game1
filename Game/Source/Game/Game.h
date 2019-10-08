@@ -23,12 +23,6 @@ private:
     float m_xPos, m_yPos;
     const float SPEED = 1;
 
-	Mesh* m_Mesh;
-
-	Mesh* m_Grass;
-	Mesh* m_OutlineGrass;
-	Mesh* m_Star;
-
     class Player* m_pPlayer;
     class Star* m_pStar;
     class Grass* m_pGrass;

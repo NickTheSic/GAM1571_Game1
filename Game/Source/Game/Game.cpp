@@ -6,10 +6,10 @@
 Game::Game(fw::Framework* fw) : GameCore(fw)
 {
     m_pShaderProgram = nullptr;
-	m_Mesh = nullptr;
-	m_Grass = nullptr;
-    m_OutlineGrass = nullptr;
-    m_Star = nullptr;
+
+    m_pPlayer = nullptr;
+    m_pGrass = nullptr;
+    m_pStar = nullptr;
 
     m_xPos = 0.0f;
     m_yPos = 0.0f;
@@ -18,8 +18,10 @@ Game::Game(fw::Framework* fw) : GameCore(fw)
 
 Game::~Game()
 {
-	delete m_pShaderProgram;
-	delete m_Mesh;
+    SafeDelete(m_pStar);
+    SafeDelete(m_pGrass);
+    SafeDelete(m_pPlayer);
+	SafeDelete(m_pShaderProgram);
 }
 
 void Game::Init()

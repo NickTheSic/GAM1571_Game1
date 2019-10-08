@@ -11,13 +11,12 @@ class Mesh;
 		virtual ~GameObject();
 
 		virtual void Draw(fw::ShaderProgram* sp);
-		virtual void Update(float delta) = 0;
+		virtual void Update(float delta);
 
         void SetPosition(const fw::Vec2& pos);
 
     protected:
         fw::Vec2 m_Position;
-
 		Mesh* m_pMesh;
 
     private:
