@@ -35,23 +35,36 @@ void Mesh::Draw(fw::ShaderProgram* sp, fw::Vec2 offsetPoition, int aglDrawType)
 
 	glBindBuffer(GL_ARRAY_BUFFER, m_VBO);
 
-    GLint loc = glGetAttribLocation(sp->GetProgram(), "a_Position");
+    float systime = fw::GetSystemTime();
+    GLuint program = sp->GetProgram();
+
+    GLint loc = glGetAttribLocation(program, "a_Position");
     glEnableVertexAttribArray(loc);
     glVertexAttribPointer(loc, 2, GL_FLOAT, GL_FALSE, 12, (void*)0);
-
-    GLint locCol = glGetAttribLocation(sp->GetProgram(), "a_Color");
+    
+    GLint locCol = glGetAttribLocation(program, "a_Color");
     if (locCol != -1)
     {
         glEnableVertexAttribArray(locCol);
         glVertexAttribPointer(locCol, 4, GL_UNSIGNED_BYTE, GL_TRUE, 12, (void*)8);
     }
-
-    GLint PosOffsetLoc = glGetUniformLocation(sp->GetProgram(), "u_Position");
+    
+    GLint PosOffsetLoc = glGetUniformLocation(program, "u_Position");
     glUniform2f(PosOffsetLoc, offsetPoition.x, offsetPoition.y);
 
-	glUseProgram(sp->GetProgram());
+    GLint iGlobalOffset = glGetUniformLocation(program, "iGlobalTime");
+    glUniform1f(iGlobalOffset, systime);
+
+    GLint iDateOffset = glGetUniformLocation(program, "iDate");
+    glUniform4f(iDateOffset, 0.0f, 0.0f, 0.0f, systime);
+
+    GLint iResOffset = glGetUniformLocation(program, "iResolution");
+    glUniform3f(iResOffset, 1000.f, 800.f, 0.f);
+
+	glUseProgram(program);
 
 	glDrawArrays(aglDrawType, 0, m_DrawNum);
 
 	glBindBuffer(GL_ARRAY_BUFFER, 0);
 }
+
