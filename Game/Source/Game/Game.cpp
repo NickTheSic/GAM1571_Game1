@@ -26,7 +26,7 @@ Game::~Game()
 
 void Game::Init()
 {
-	m_pShaderProgram = new fw::ShaderProgram("Data/Shaders/basic.vert", "Data/Shaders/FragShaders/BokehBlur.frag");
+	m_pShaderProgram = new fw::ShaderProgram("Data/Shaders/basic.vert", "Data/Shaders/basic.frag");
 
     m_pPlayer = new Player();
     m_pGrass = new Grass();
