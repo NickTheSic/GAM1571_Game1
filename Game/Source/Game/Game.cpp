@@ -31,6 +31,10 @@ void Game::Init()
     m_pPlayer = new Player();
     m_pGrass = new Grass();
     m_pStar = new Star();
+
+    m_Circle = nullptr;
+    //m_Circle = new Mesh();
+    //m_Circle->MakeCircle();
 }
 
 float Clampf(float n, float min, float max)

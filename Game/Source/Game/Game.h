@@ -26,5 +26,7 @@ private:
     class Player* m_pPlayer;
     class Star* m_pStar;
     class Grass* m_pGrass;
+    
+    Mesh* m_Circle;
 
 };//End Class

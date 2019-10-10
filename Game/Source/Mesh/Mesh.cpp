@@ -3,7 +3,9 @@
 
 Mesh::Mesh()
 {
+    m_DrawNum = 0;
     glGenBuffers(1, &m_VBO);
+
 }
 
 Mesh::~Mesh()
@@ -11,7 +13,7 @@ Mesh::~Mesh()
     glDeleteBuffers(1, &m_VBO);
 }
 
-void Mesh::Init(VertexFormat* vertexFormat, uint num_vertices, uint* indices, uint num_indices)
+void Mesh::Init(VertexFormat* vertexFormat, uint num_vertices)
 {
     m_DrawNum = num_vertices;
 
@@ -69,5 +71,26 @@ void Mesh::Draw(fw::ShaderProgram* sp, fw::Vec2 offsetPoition, int aglDrawType)
 	glDrawArrays(aglDrawType, 0, m_DrawNum);
 
 	glBindBuffer(GL_ARRAY_BUFFER, 0);
+}
+
+void Mesh::MakeCircle(float radius, int count)
+{
+    fw::Vec2* vertices = new fw::Vec2[count];
+
+    for (int i = -180; i < 180; i += count)
+    {
+        float x = (float)i / 180;
+        x = sin(x);
+        float y = (float)i / 180;
+        y = cos(y);
+
+        int index = i + 180;
+        index /= count;
+
+        vertices[index] = fw::Vec2(x, y);
+
+    }
+
+    delete[] vertices;
 }
 

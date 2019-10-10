@@ -4,6 +4,7 @@
 
 typedef unsigned char uchar;
 typedef unsigned int uint;
+typedef unsigned char uint8;
 
 
 #define SafeDelete(p); do{if (p != nullptr) {delete p; p = nullptr;}}while(0)
