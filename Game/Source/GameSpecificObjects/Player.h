@@ -12,7 +12,7 @@ public:
         fw::Vec2 playerPoints[] =
         {
             //Body
-            fw::Vec2(0.f,0.0f),
+            fw::Vec2(0.0f,0.0f), //Center
             fw::Vec2(-0.3f,0.0f), //First Vertex
             fw::Vec2(-0.2f,0.0f),
             fw::Vec2(-0.2f,-0.2f),
