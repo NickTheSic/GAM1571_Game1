@@ -1,4 +1,5 @@
 #pragma once
+#include <math.h>
 
 namespace fw
 {
@@ -7,13 +8,15 @@ namespace fw
     public:
 		float x, y;
 
-        Vec2() { x = 0.0f, y = 0.0f; }
+        Vec2() :
+            x(0.0f),
+            y(0.0f)
+        {}
 
-		Vec2(float ax, float ay)
-		{
-			x = ax;
-			y = ay;
-		}
+		Vec2(float ax, float ay) :
+			x (ax),
+            y (ay)
+            {}
 
         void Set(float ax, float ay)
         {
@@ -21,18 +24,18 @@ namespace fw
             y = ay;
         }
 
-        float CalculateDistance(const Vec2& v)
+        float CalculateDistance(const Vec2& v) //Get distance
         {
-            float sqrt = x * v.x + y * v.y;
-            return sqrt;
+            float sqr = x * v.x + y * v.y;
+            return sqrtf(sqr);
         }
 
-        Vec2 operator+(const Vec2& v) const
+        Vec2 operator+(const Vec2& v) const //Add a vector
         {
             return Vec2(x + v.x, y + v.y);
         }
 
-        Vec2 operator *=(float s)
+        Vec2 operator *=(float s) //Multiply by a scalar
         {
             x *= s;
             y *= s;

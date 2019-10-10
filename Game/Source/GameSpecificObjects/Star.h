@@ -21,7 +21,8 @@ public:
             fw::Vec2(-0.2f,-0.2f),
         };
 
-        m_pMesh = new Mesh(starpoints, fw::Colour(100, 100, 0, 255), sizeof(starpoints) / sizeof(starpoints[0]));
+        m_pMesh = new Mesh();
+        m_pMesh->Init(starpoints, fw::Colour(100, 100, 0, 255), sizeof(starpoints) / sizeof(starpoints[0]));
     }
 
     void Update(float delta) override

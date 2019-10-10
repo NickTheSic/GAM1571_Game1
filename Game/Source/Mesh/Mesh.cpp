@@ -1,16 +1,25 @@
 #include "GamePCH.h"
 #include "Mesh.h"
 
-Mesh::Mesh(VertexFormat* vertexFormat, uint num_vertices, uint* indices, uint num_indices)
+Mesh::Mesh()
+{
+    glGenBuffers(1, &m_VBO);
+}
+
+Mesh::~Mesh()
+{
+    glDeleteBuffers(1, &m_VBO);
+}
+
+void Mesh::Init(VertexFormat* vertexFormat, uint num_vertices, uint* indices, uint num_indices)
 {
     m_DrawNum = num_vertices;
 
-	glGenBuffers(1, &m_VBO);
-	glBindBuffer(GL_ARRAY_BUFFER, m_VBO);
+    glBindBuffer(GL_ARRAY_BUFFER, m_VBO);
     glBufferData(GL_ARRAY_BUFFER, sizeof(vertexFormat[0]) * m_DrawNum, vertexFormat, GL_STATIC_DRAW);
 }
 
-Mesh::Mesh(fw::Vec2* vec, fw::Colour col, uint num_vertexs)
+void Mesh::Init(fw::Vec2* vec, fw::Colour col, uint num_vertexs)
 {
     std::vector<VertexFormat> m_VertexFormats;
     for (uint v = 0; v < num_vertexs; v++)
@@ -20,14 +29,8 @@ Mesh::Mesh(fw::Vec2* vec, fw::Colour col, uint num_vertexs)
 
     m_DrawNum = num_vertexs;
 
-    glGenBuffers(1, &m_VBO);
     glBindBuffer(GL_ARRAY_BUFFER, m_VBO);
     glBufferData(GL_ARRAY_BUFFER, sizeof(m_VertexFormats[0]) * m_DrawNum, m_VertexFormats.data(), GL_STATIC_DRAW);
-}
-
-Mesh::~Mesh()
-{
-    glDeleteBuffers(1, &m_VBO);
 }
 
 void Mesh::Draw(fw::ShaderProgram* sp, fw::Vec2 offsetPoition, int aglDrawType)

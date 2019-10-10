@@ -15,7 +15,8 @@ public:
             fw::Vec2(-1.05f, 1.08f),
         };
 
-        m_pMesh = new Mesh(grasspos, fw::Colour(0,255,0,255), sizeof(grasspos) / sizeof(grasspos[0]));
+        m_pMesh = new Mesh();
+        m_pMesh->Init(grasspos, fw::Colour(0, 255, 0, 255), sizeof(grasspos) / sizeof(grasspos[0]));
 
         m_Position = fw::Vec2(.0f, -1.f);
     }

@@ -36,9 +36,11 @@ struct VertexFormat
 class Mesh
 {
 public:
-	Mesh(VertexFormat* vertexFormat, uint num_vertices, uint* indices= nullptr, uint num_indices = 0);
-    Mesh(fw::Vec2* vec,fw::Colour col, uint num_vertexs);
+	Mesh();
 	virtual ~Mesh();
+
+    void Init(VertexFormat* vertexFormat, uint num_vertices, uint* indices = nullptr, uint num_indices = 0);
+    void Init(fw::Vec2* vec, fw::Colour col, uint num_vertexs);
 
 	void Draw(fw::ShaderProgram* sp, fw::Vec2 offsetPosition, int aglDrawType = GL_TRIANGLE_FAN);
 

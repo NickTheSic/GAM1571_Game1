@@ -31,7 +31,8 @@ public:
             fw::Vec2(-0.3f, 0.1f), //Last Vertex
         };
 
-        m_pMesh = new Mesh(playerPoints, fw::Colour(100, 0, 100, 255), sizeof(playerPoints) / sizeof(playerPoints[0]));
+        m_pMesh = new Mesh();
+        m_pMesh->Init(playerPoints, fw::Colour(100, 0, 100, 255), sizeof(playerPoints) / sizeof(playerPoints[0]));
 
     }
 
