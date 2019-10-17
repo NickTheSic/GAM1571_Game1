@@ -5,6 +5,7 @@
 GameObject::GameObject()
 {
 	m_Position = fw::Vec2(0.0f, 0.0f);
+	m_pMesh = new Mesh();
 }
 
 GameObject::~GameObject()

@@ -23,10 +23,7 @@ private:
     float m_xPos, m_yPos;
     const float SPEED = 1;
 
-    class Player* m_pPlayer;
-    class Star* m_pStar;
-    class Grass* m_pGrass;
-    
-    Mesh* m_Circle;
+    class Circle* m_pPlayer;
+	//class Circle* m_pCircle;
 
 };//End Class
