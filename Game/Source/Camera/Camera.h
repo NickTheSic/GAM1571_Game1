@@ -1,7 +1,6 @@
 #pragma once
-#include "GameObject/GameObject.h"
 
-    class Camera : public GameObject
+    class Camera
     {
     public:
         Camera(int x, int y, int width, int height);

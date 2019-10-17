@@ -7,7 +7,7 @@ class Mesh;
     class GameObject
     {
     public:
-		GameObject();
+		GameObject(Mesh* mesh);
 		virtual ~GameObject();
 
 		virtual void Draw(fw::ShaderProgram* sp);

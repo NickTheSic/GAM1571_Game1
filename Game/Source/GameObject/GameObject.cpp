@@ -2,16 +2,15 @@
 #include "GameObject.h"
 #include "Mesh/Mesh.h"
 
-GameObject::GameObject()
+GameObject::GameObject(Mesh* mesh)
 {
 	m_Position = fw::Vec2(0.0f, 0.0f);
-	m_pMesh = new Mesh();
+	m_pMesh = mesh;
 }
 
 GameObject::~GameObject()
 {
-	if (m_pMesh != nullptr)
-		delete m_pMesh;
+
 }
 
 void GameObject::Draw(fw::ShaderProgram* sp)

@@ -1,13 +1,16 @@
 #include "GamePCH.h"
 #include "Game.h"
 #include "../Mesh/Mesh.h"
-#include "GameSpecificObjects/GAMEOBJECTTEST.h"
+#include "GameObject/GameObject.h"
 
 Game::Game(fw::Framework* fw) : GameCore(fw)
 {
     m_pShaderProgram = nullptr;
 
+	m_TriangleMesh = nullptr;
+	m_CircleMesh = nullptr;
     m_pPlayer = nullptr;
+	m_pEnemy = nullptr;
 
     m_xPos = 0.0f;
     m_yPos = 0.0f;
@@ -17,6 +20,9 @@ Game::Game(fw::Framework* fw) : GameCore(fw)
 Game::~Game()
 {
     SafeDelete(m_pPlayer);
+	SafeDelete(m_TriangleMesh);
+	SafeDelete(m_CircleMesh);
+	SafeDelete(m_pEnemy);
 	SafeDelete(m_pShaderProgram);
 }
 
@@ -24,7 +30,12 @@ void Game::Init()
 {
 	m_pShaderProgram = new fw::ShaderProgram("Data/Shaders/basic.vert", "Data/Shaders/basic.frag");
 
-    m_pPlayer = new Circle();
+	m_TriangleMesh = new Mesh();
+	m_TriangleMesh->MakeTriangle();
+
+
+	m_CircleMesh->MakeCircle();
+    m_pPlayer = new GameObject(m_CircleMesh);
 }
 
 float Clampf(float n, float min, float max)

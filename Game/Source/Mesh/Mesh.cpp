@@ -73,9 +73,10 @@ void Mesh::Draw(fw::ShaderProgram* sp, fw::Vec2 offsetPoition, int aglDrawType)
 	glBindBuffer(GL_ARRAY_BUFFER, 0);
 }
 
-void Mesh::MakeCircle(float radius, int count)
+void Mesh::MakeCircle(int count, float radius, fw::Colour col)
 {
     fw::Vec2* vertices = new fw::Vec2[count];
+	unsigned int Count = count;
 
     for (int i = -180; i < 180; i += count)
     {
@@ -88,9 +89,18 @@ void Mesh::MakeCircle(float radius, int count)
         index /= count;
 
         vertices[index] = fw::Vec2(x, y);
-
     }
 
+	Init(vertices, fw::Colour(255, 0, 0), Count);
+
     delete[] vertices;
+}
+
+void Mesh::MakeTriangle(fw::Colour col)
+{
+}
+
+void Mesh::MakeSquare(fw::Colour col, int scale)
+{
 }
 

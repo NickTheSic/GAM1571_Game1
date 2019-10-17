@@ -2,6 +2,7 @@
 #include "..//GamePCH.h"
 
 class Mesh;
+class GameObject;
 struct VertexFormat;
 
 class Game : public fw::GameCore
@@ -23,7 +24,10 @@ private:
     float m_xPos, m_yPos;
     const float SPEED = 1;
 
-    class Circle* m_pPlayer;
-	//class Circle* m_pCircle;
+	Mesh* m_CircleMesh;
+	Mesh* m_TriangleMesh;
+
+	GameObject* m_pPlayer;
+	GameObject* m_pEnemy;
 
 };//End Class
