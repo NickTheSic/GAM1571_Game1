@@ -13,7 +13,8 @@ class Mesh;
 		virtual void Draw(fw::ShaderProgram* sp);
 		virtual void Update(float delta);
 
-        void SetPosition(const fw::Vec2& pos);
+		void SetPosition(const fw::Vec2& pos);
+		fw::Vec2 GetPosition();
 
     protected:
         fw::Vec2 m_Position;

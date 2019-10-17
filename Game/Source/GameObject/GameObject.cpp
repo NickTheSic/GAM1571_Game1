@@ -24,6 +24,11 @@ void GameObject::SetPosition(const fw::Vec2& pos)
     m_Position = pos;
 }
 
+fw::Vec2 GameObject::GetPosition()
+{
+	return	m_Position;
+}
+
 void GameObject::Update(float delta)
 {
 

@@ -2,6 +2,7 @@
 #include "Game.h"
 #include "../Mesh/Mesh.h"
 #include "GameObject/GameObject.h"
+#include "AnInputController.h"
 
 Game::Game(fw::Framework* fw) : GameCore(fw)
 {
@@ -13,6 +14,7 @@ Game::Game(fw::Framework* fw) : GameCore(fw)
 	m_pGoal = nullptr;
     m_pPlayer = nullptr;
 	m_pEnemy = nullptr;
+	PlayerAIC = nullptr;
 
     m_xPos = 0.0f;
     m_yPos = 0.0f;
@@ -26,6 +28,7 @@ Game::~Game()
 	SafeDelete(m_pSquareMesh);
 	SafeDelete(m_pGoal);
 	SafeDelete(m_pCircleMesh);
+	SafeDelete(PlayerAIC);
 	SafeDelete(m_pEnemy);
 	SafeDelete(m_pShaderProgram);
 }
@@ -38,6 +41,8 @@ void Game::Init()
 	m_pTriangleMesh = new Mesh();
 	m_pTriangleMesh->MakeTriangle(0.3f);
 	m_pEnemy = new GameObject(m_pTriangleMesh);
+
+	PlayerAIC = new AnInputController(m_pEnemy, m_pFramework, 2);
 
 	//Setup the player gameobject
 	m_pCircleMesh = new Mesh();
@@ -60,17 +65,17 @@ void Game::Update(float delta)
 {
     wglSwapInterval(0);
 
+	PlayerAIC->Update(delta);
+
     //m_pPlayer->Update(delta);
-
-    if (m_pFramework->IsKeyDown(VK_UP))
-        m_yPos -= SPEED * delta;
-    if (m_pFramework->IsKeyDown(VK_DOWN))
-        m_yPos += SPEED * delta;
-    if (m_pFramework->IsKeyDown(VK_LEFT))
-        m_xPos += SPEED * delta;
-    if (m_pFramework->IsKeyDown(VK_RIGHT))
-        m_xPos -= SPEED * delta;
-
+	/*if (m_pFramework->IsKeyDown(VK_UP))
+		m_yPos -= SPEED * delta;
+	if (m_pFramework->IsKeyDown(VK_DOWN))
+		m_yPos += SPEED * delta;
+	if (m_pFramework->IsKeyDown(VK_LEFT))
+		m_xPos += SPEED * delta;
+	if (m_pFramework->IsKeyDown(VK_RIGHT))
+		m_xPos -= SPEED * delta;*/
 }
 
 void Game::Draw()

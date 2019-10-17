@@ -28,6 +28,8 @@ private:
 	Mesh* m_pTriangleMesh;
 	Mesh* m_pSquareMesh;
 
+	class AnInputController* PlayerAIC;
+
 	GameObject* m_pPlayer;
 	GameObject* m_pEnemy;
 	GameObject* m_pGoal;
