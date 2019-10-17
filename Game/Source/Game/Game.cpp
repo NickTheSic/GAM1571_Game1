@@ -7,8 +7,10 @@ Game::Game(fw::Framework* fw) : GameCore(fw)
 {
     m_pShaderProgram = nullptr;
 
-	m_TriangleMesh = nullptr;
-	m_CircleMesh = nullptr;
+	m_pTriangleMesh = nullptr;
+	m_pCircleMesh = nullptr;
+	m_pSquareMesh = nullptr;
+	m_pGoal = nullptr;
     m_pPlayer = nullptr;
 	m_pEnemy = nullptr;
 
@@ -20,8 +22,10 @@ Game::Game(fw::Framework* fw) : GameCore(fw)
 Game::~Game()
 {
     SafeDelete(m_pPlayer);
-	SafeDelete(m_TriangleMesh);
-	SafeDelete(m_CircleMesh);
+	SafeDelete(m_pTriangleMesh);
+	SafeDelete(m_pSquareMesh);
+	SafeDelete(m_pGoal);
+	SafeDelete(m_pCircleMesh);
 	SafeDelete(m_pEnemy);
 	SafeDelete(m_pShaderProgram);
 }
@@ -30,12 +34,17 @@ void Game::Init()
 {
 	m_pShaderProgram = new fw::ShaderProgram("Data/Shaders/basic.vert", "Data/Shaders/basic.frag");
 
-	m_TriangleMesh = new Mesh();
-	m_TriangleMesh->MakeTriangle();
+	//Set Up the enemy gameobject
+	m_pTriangleMesh = new Mesh();
+	m_pTriangleMesh->MakeTriangle(0.3f);
+	m_pEnemy = new GameObject(m_pTriangleMesh);
+
+	//Setup the player gameobject
+	m_pCircleMesh = new Mesh();
+	m_pCircleMesh->MakeCircle(16, 0.4f, fw::Colour(0,255,0));
+    m_pPlayer = new GameObject(m_pCircleMesh);
 
 
-	m_CircleMesh->MakeCircle();
-    m_pPlayer = new GameObject(m_CircleMesh);
 }
 
 float Clampf(float n, float min, float max)
@@ -51,7 +60,7 @@ void Game::Update(float delta)
 {
     wglSwapInterval(0);
 
-    m_pPlayer->Update(delta);
+    //m_pPlayer->Update(delta);
 
     if (m_pFramework->IsKeyDown(VK_UP))
         m_yPos -= SPEED * delta;
@@ -81,6 +90,8 @@ void Game::Draw()
 void Game::DrawScene()
 {
     m_pPlayer->Draw(m_pShaderProgram);
+
+	m_pEnemy->Draw(m_pShaderProgram);
 }
 
 void Game::OnEvent(fw::Event* e)

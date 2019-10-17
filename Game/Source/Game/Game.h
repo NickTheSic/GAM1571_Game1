@@ -24,10 +24,12 @@ private:
     float m_xPos, m_yPos;
     const float SPEED = 1;
 
-	Mesh* m_CircleMesh;
-	Mesh* m_TriangleMesh;
+	Mesh* m_pCircleMesh;
+	Mesh* m_pTriangleMesh;
+	Mesh* m_pSquareMesh;
 
 	GameObject* m_pPlayer;
 	GameObject* m_pEnemy;
+	GameObject* m_pGoal;
 
 };//End Class

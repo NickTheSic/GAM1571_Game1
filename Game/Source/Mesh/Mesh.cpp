@@ -23,13 +23,13 @@ void Mesh::Init(VertexFormat* vertexFormat, uint num_vertices)
 
 void Mesh::Init(fw::Vec2* vec, fw::Colour col, uint num_vertexs)
 {
+	m_DrawNum = num_vertexs;
+
     std::vector<VertexFormat> m_VertexFormats;
     for (uint v = 0; v < num_vertexs; v++)
     {
         m_VertexFormats.push_back(VertexFormat(vec[v], col));
     }
-
-    m_DrawNum = num_vertexs;
 
     glBindBuffer(GL_ARRAY_BUFFER, m_VBO);
     glBufferData(GL_ARRAY_BUFFER, sizeof(m_VertexFormats[0]) * m_DrawNum, m_VertexFormats.data(), GL_STATIC_DRAW);
@@ -75,32 +75,50 @@ void Mesh::Draw(fw::ShaderProgram* sp, fw::Vec2 offsetPoition, int aglDrawType)
 
 void Mesh::MakeCircle(int count, float radius, fw::Colour col)
 {
-    fw::Vec2* vertices = new fw::Vec2[count];
-	unsigned int Count = count;
+ //   fw::Vec2* vertices = new fw::Vec2[count];
+	//unsigned int Count = count;
 
-    for (int i = -180; i < 180; i += count)
-    {
-        float x = (float)i / 180;
-        x = sin(x);
-        float y = (float)i / 180;
-        y = cos(y);
+ //   for (int i = -180; i < 180; i += count)
+ //   {
+ //       float x = (float)i / 180;
+ //       x = sin(x);
+ //       float y = (float)i / 180;
+ //       y = cos(y);
 
-        int index = i + 180;
-        index /= count;
+ //       int index = i + 180;
+ //       index /= count;
 
-        vertices[index] = fw::Vec2(x, y);
-    }
+ //       vertices[index] = fw::Vec2(x, y);
+ //   }
 
-	Init(vertices, fw::Colour(255, 0, 0), Count);
+	//Init(vertices, fw::Colour(255, 0, 0), Count);
 
-    delete[] vertices;
+ //   delete[] vertices;
 }
 
-void Mesh::MakeTriangle(fw::Colour col)
+void Mesh::MakeTriangle(float scale, fw::Colour col)
 {
+	fw::Vec2 points[3]
+	{
+		fw::Vec2(scale, 0.0f),
+		fw::Vec2(0.0f, scale),
+		fw::Vec2(-scale, 0.0f),
+	};
+
+	Init(points, col, 3);
 }
 
-void Mesh::MakeSquare(fw::Colour col, int scale)
+void Mesh::MakeSquare(float scale, fw::Colour col)
 {
+	fw::Vec2 points[4] =
+	{
+		fw::Vec2(scale, scale),
+		fw::Vec2(scale, -scale),
+		fw::Vec2(-scale, -scale),
+		fw::Vec2(-scale, scale),
+	};
+
+	Init(points, col, 4);
+
 }
 

@@ -45,8 +45,8 @@ public:
 	void Draw(fw::ShaderProgram* sp, fw::Vec2 offsetPosition, int aglDrawType = GL_TRIANGLE_FAN);
 
     void MakeCircle(int count = 16, float radius = 1, fw::Colour col = fw::Colour());
-	void MakeTriangle(fw::Colour col = fw::Colour());
-	void MakeSquare(fw::Colour col = fw::Colour(), int scale = 1);
+	void MakeTriangle(float scale = 1, fw::Colour col = fw::Colour());
+	void MakeSquare( float scale = 1, fw::Colour col = fw::Colour());
 
 private:
 	GLuint m_VBO;

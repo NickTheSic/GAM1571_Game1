@@ -2,10 +2,11 @@
 #include "GameObject.h"
 #include "Mesh/Mesh.h"
 
-GameObject::GameObject(Mesh* mesh)
+GameObject::GameObject(Mesh* mesh, float radius)
 {
 	m_Position = fw::Vec2(0.0f, 0.0f);
 	m_pMesh = mesh;
+	m_Radius = radius;
 }
 
 GameObject::~GameObject()
