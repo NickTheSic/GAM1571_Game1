@@ -7,10 +7,19 @@ TODO:
 
 2. Do collision 
 	Maybe make a radius debug line in the game object
+	Have a loop somewhere, probably game, that tests the collision
+		All the enemies look for the player object? The game resets when they collide
 
-3. Make a circle
+3. Make a circle Mesh
+	Can be hard-coded
 
 4. Randomize the enemy objects
+	Keep them within the range of the background
+	MersenneTwist?
+
+5.  Levels
+	Add an enemy every level update
+	Make make a cut scene between levels
 
 
 	
