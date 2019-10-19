@@ -1,11 +1,13 @@
 #include "GamePCH.h"
 #include "GameObject.h"
 #include "Mesh/Mesh.h"
+#include "AnInputController.h"
 
 GameObject::GameObject(Mesh* mesh, float radius)
 {
 	m_Position = fw::Vec2(0.0f, 0.0f);
 	m_pMesh = mesh;
+	m_AIC = nullptr;
 	m_Radius = radius;
 }
 
@@ -31,6 +33,14 @@ fw::Vec2 GameObject::GetPosition()
 
 void GameObject::Update(float delta)
 {
+	if (m_AIC != nullptr)
+	{
+		m_AIC->Update(delta);
+	}
+}
 
+void GameObject::SetInputController(AnInputController* aic)
+{
+	m_AIC = aic;
 }
 

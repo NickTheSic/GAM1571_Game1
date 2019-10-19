@@ -27,11 +27,15 @@ private:
 	Mesh* m_pCircleMesh;
 	Mesh* m_pTriangleMesh;
 	Mesh* m_pSquareMesh;
+	Mesh* m_pBGMesh;
 
 	class AnInputController* PlayerAIC;
 
 	GameObject* m_pPlayer;
 	GameObject* m_pEnemy;
 	GameObject* m_pGoal;
+	GameObject* m_Bg;
+
+	std::vector<GameObject*> m_GameObjects;
 
 };//End Class

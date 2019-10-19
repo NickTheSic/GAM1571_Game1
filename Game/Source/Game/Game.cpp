@@ -39,16 +39,18 @@ void Game::Init()
 
 	//Set Up the enemy gameobject
 	m_pTriangleMesh = new Mesh();
-	m_pTriangleMesh->MakeTriangle(0.3f);
+	m_pTriangleMesh->MakeTriangle(0.3f, fw::Colour(0,0,255,255));
 	m_pEnemy = new GameObject(m_pTriangleMesh);
 
 	PlayerAIC = new AnInputController(m_pEnemy, m_pFramework, 2);
+	m_pEnemy->SetInputController(PlayerAIC);
+
+	m_GameObjects.push_back(m_pEnemy);
 
 	//Setup the player gameobject
 	m_pCircleMesh = new Mesh();
 	m_pCircleMesh->MakeCircle(16, 0.4f, fw::Colour(0,255,0));
     m_pPlayer = new GameObject(m_pCircleMesh);
-
 
 }
 
@@ -65,7 +67,11 @@ void Game::Update(float delta)
 {
     wglSwapInterval(0);
 
-	PlayerAIC->Update(delta);
+	//for (int i = 0; i < m_GameObjects.size(); i++)
+	for (GameObject* go : m_GameObjects)
+	{
+		go->Update(delta);
+	}
 
     //m_pPlayer->Update(delta);
 	/*if (m_pFramework->IsKeyDown(VK_UP))

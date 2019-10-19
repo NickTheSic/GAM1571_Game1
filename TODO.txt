@@ -1,0 +1,16 @@
+TODO:
+
+1. Finish the camera;
+	Set up draw to take in a camera pointer
+	Find out the variables that I need to pass into the function
+	Change the shader to use the camera size and position
+
+2. Do collision 
+	Maybe make a radius debug line in the game object
+
+3. Make a circle
+
+4. Randomize the enemy objects
+
+
+	

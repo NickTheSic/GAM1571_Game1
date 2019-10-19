@@ -100,9 +100,9 @@ void Mesh::MakeTriangle(float scale, fw::Colour col)
 {
 	fw::Vec2 points[3]
 	{
-		fw::Vec2(scale, 0.0f),
+		fw::Vec2(scale / 2, 0.0f),
 		fw::Vec2(0.0f, scale),
-		fw::Vec2(-scale, 0.0f),
+		fw::Vec2(-scale / 2, 0.0f),
 	};
 
 	Init(points, col, 3);
