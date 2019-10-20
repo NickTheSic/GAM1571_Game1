@@ -14,5 +14,6 @@ namespace fw
 			b = ab;
 			a = aa;
 		}
+
 	};//End struct
 } //End namespace

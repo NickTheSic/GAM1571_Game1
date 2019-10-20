@@ -106,6 +106,7 @@ int Framework::Run(GameCore* game)
 
             m_GameCore->Update((float)dElapsedTime);
             m_GameCore->Draw();
+			m_GameCore->CheckCollision();
 
             SwapBuffers();
         }

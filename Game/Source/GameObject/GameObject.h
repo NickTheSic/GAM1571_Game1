@@ -25,10 +25,13 @@ enum class GOType
 		void SetInputController(AnInputController* aic);
 
 		void SetPosition(const fw::Vec2& pos);
+		void SetPosition(const float& x, const float& y);
 		fw::Vec2 GetPosition();
 
 		void SetType(GOType t);
 		GOType GetGOType();
+
+		float GetRadius();
 
     protected:
         fw::Vec2 m_Position;

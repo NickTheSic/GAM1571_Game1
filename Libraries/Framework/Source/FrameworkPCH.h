@@ -33,5 +33,6 @@
 
 #include "Colour.h"
 #include "Math/Vec2.h"
+#include "Math/Random.h"
 
 #endif //__FrameworkPCH_H__

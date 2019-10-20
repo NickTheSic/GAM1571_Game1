@@ -16,7 +16,7 @@ public:
     void OnEvent(fw::Event* e);
     void Update(float delta) override;
     void Draw() override;
-    void DrawScene();
+	void CheckCollision() override;
 
 	GameObject* AddEnemyObject();
 
@@ -26,6 +26,7 @@ private:
     float m_xPos, m_yPos;
     const float SPEED = 1;
 
+	//Meshes declared here
 	Mesh* m_pCircleMesh;
 	Mesh* m_pTriangleMesh;
 	Mesh* m_pSquareMesh;
@@ -33,11 +34,18 @@ private:
 
 	class AnInputController* PlayerAIC;
 
+	//Game Objects
 	GameObject* m_pPlayer;
-	GameObject* m_pEnemy;
 	GameObject* m_pGoal;
 	GameObject* m_Bg;
 
 	std::vector<GameObject*> m_GameObjects;
+
+
+	//Private Game functions
+	void DrawScene();
+	void NextLevel();
+	void ResetLevel();
+	bool CheckObjectRadius(GameObject* p, GameObject* o);
 
 };//End Class

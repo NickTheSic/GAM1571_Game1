@@ -13,9 +13,9 @@ Game::Game(fw::Framework* fw) : GameCore(fw)
 	m_pSquareMesh = nullptr;
 	m_pGoal = nullptr;
     m_pPlayer = nullptr;
-	m_pEnemy = nullptr;
 	PlayerAIC = nullptr;
 	m_Bg = nullptr;
+	m_pBGMesh = nullptr;
 
     m_xPos = 0.0f;
     m_yPos = 0.0f;
@@ -44,7 +44,7 @@ void Game::Init()
 	m_pShaderProgram = new fw::ShaderProgram("Data/Shaders/basic.vert", "Data/Shaders/basic.frag");
 
 	//Set Up the enemy gameobject
-	float TriangleRadius = 0.4f;
+	float TriangleRadius = 0.2f;
 	m_pTriangleMesh = new Mesh();
 	m_pTriangleMesh->MakeTriangle(TriangleRadius, fw::Colour(0,0,255,255), 3.f);
 
@@ -58,13 +58,21 @@ void Game::Init()
 	m_pCircleMesh = new Mesh();
 	m_pCircleMesh->MakeCircle(CircleRadius, fw::Colour(255,0,0));
     m_pPlayer = new GameObject(m_pCircleMesh, CircleRadius * 0.75f);
-	PlayerAIC = new AnInputController(m_pPlayer, m_pFramework, 2);
+	PlayerAIC = new AnInputController(m_pPlayer, m_pFramework, 1);
 	m_pPlayer->SetInputController(PlayerAIC);
+	m_pPlayer->SetType(GOType::Player);
 
 	m_GameObjects.push_back(m_pPlayer);
 
 	//Set up the goal Object
+	m_pSquareMesh = new Mesh();
+	m_pSquareMesh->MakeSquare(0.1f, fw::Colour(0, 255, 0));
+	m_pGoal = new GameObject(m_pSquareMesh, 0.1f);
+	m_pGoal->SetType(GOType::Goal);
 
+	m_GameObjects.push_back(m_pGoal);
+
+	ResetLevel();
 }
 
 float Clampf(float n, float min, float max)
@@ -80,21 +88,12 @@ void Game::Update(float delta)
 {
     wglSwapInterval(0);
 
-	//for (int i = 0; i < m_GameObjects.size(); i++)
 	for (GameObject* go : m_GameObjects)
 	{
 		go->Update(delta);
 	}
 
-    //m_pPlayer->Update(delta);
-	/*if (m_pFramework->IsKeyDown(VK_UP))
-		m_yPos -= SPEED * delta;
-	if (m_pFramework->IsKeyDown(VK_DOWN))
-		m_yPos += SPEED * delta;
-	if (m_pFramework->IsKeyDown(VK_LEFT))
-		m_xPos += SPEED * delta;
-	if (m_pFramework->IsKeyDown(VK_RIGHT))
-		m_xPos -= SPEED * delta;*/
+	CheckCollision();
 }
 
 void Game::Draw()
@@ -119,14 +118,102 @@ void Game::DrawScene()
 	}
 }
 
+void Game::NextLevel()
+{
+	m_GameObjects.push_back(AddEnemyObject());
+	ResetLevel();
+}
+
+void Game::ResetLevel()
+{
+	fw::Vec2 player = fw::Vec2(-0.8f, 0.8f);
+	fw::Vec2 goal = fw::Vec2(0.8f, -.8f);
+	for (GameObject* go : m_GameObjects)
+	{
+		if (go->GetGOType() == GOType::Player)
+		{
+			go->SetPosition(player);
+			continue;
+		}
+
+		else if (go->GetGOType() == GOType::Goal)
+		{
+			go->SetPosition(goal);
+			continue;
+		}
+
+		else if (go->GetGOType() == GOType::Enemy)
+		{
+			fw::Vec2 RandPos = fw::RandomVec2(-0.9f, 0.9f);
+			go->SetPosition(RandPos);
+		}
+
+		else
+		{
+			//There was a NULL object;
+			assert(false);
+		}
+	}
+}
+
 GameObject* Game::AddEnemyObject()
 {
-	GameObject* m_pEnem = new GameObject(m_pTriangleMesh, 0.4f * 0.25f);
-	float x = rand() % 3;
-	float y = rand() % 3;
-	fw::Vec2 Ranpos = fw::Vec2(x, y);
+	GameObject* m_pEnem = new GameObject(m_pTriangleMesh, 0.2f * 0.25f);
+	fw::Vec2 Ranpos = fw::RandomVec2(-1, 1);
 	m_pEnem->SetPosition(Ranpos);
+	m_pEnem->SetType(GOType::Enemy);
 	return m_pEnem;
+}
+
+void Game::CheckCollision()
+{
+	for (GameObject* go : m_GameObjects)
+	{
+		if (go->GetGOType() == GOType::Player)
+			continue;
+
+		else if (go->GetGOType() == GOType::Goal)
+		{
+			if (CheckObjectRadius(m_pPlayer, go))
+			{
+				NextLevel();
+			}
+		}
+
+		else if (go->GetGOType() == GOType::Enemy)
+		{
+			if (CheckObjectRadius(m_pPlayer, go))
+			{
+				ResetLevel();
+			}
+		}
+
+		else
+		{
+			//NULL OBJECT
+			assert(false);
+		}
+	}
+}
+
+bool Game::CheckObjectRadius(GameObject* p, GameObject* o)
+{
+	//Get player and other radius
+	float pr = p->GetRadius();
+	float or = o->GetRadius();
+
+	//Getplayer and other position
+	fw::Vec2 pp = p->GetPosition();
+	fw::Vec2 op = o->GetPosition();
+
+	float distanceSquared = (op.x - pp.x) * (op.x - pp.x) + (op.y - pp.y) * (op.y - pp.y);
+	float radii = (pr + or) * (pr + or);
+
+	if (distanceSquared <= radii)
+		return true;
+
+	return false;
+
 }
 
 void Game::OnEvent(fw::Event* e)

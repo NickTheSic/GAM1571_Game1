@@ -27,10 +27,7 @@ public:
 			
 		if (m_pFramework->IsKeyDown(VK_RIGHT))
 			MoveRight(delta * m_Speed);
-
 	}
-
-
 
 private:
 
@@ -47,6 +44,7 @@ private:
 		newPos.y += value;
 		ControllableObject->SetPosition(newPos);
 	}
+
 	float m_Speed;
 
 	fw::Framework* m_pFramework;

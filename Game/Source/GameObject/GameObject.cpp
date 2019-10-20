@@ -45,6 +45,11 @@ void GameObject::SetPosition(const fw::Vec2& pos)
     m_Position = pos;
 }
 
+void GameObject::SetPosition(const float& x, const float& y)
+{
+	m_Position = fw::Vec2(x, y);
+}
+
 fw::Vec2 GameObject::GetPosition()
 {
 	return	m_Position;
@@ -73,3 +78,7 @@ void GameObject::SetInputController(AnInputController* aic)
 	m_AIC = aic;
 }
 
+float GameObject::GetRadius()
+{
+	return m_Radius;
+}
