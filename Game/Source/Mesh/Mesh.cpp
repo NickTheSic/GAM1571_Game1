@@ -73,37 +73,44 @@ void Mesh::Draw(fw::ShaderProgram* sp, fw::Vec2 offsetPoition, int aglDrawType)
 	glBindBuffer(GL_ARRAY_BUFFER, 0);
 }
 
-void Mesh::MakeCircle(int count, float radius, fw::Colour col)
+void Mesh::MakeCircle(float radius, fw::Colour col)
 {
- //   fw::Vec2* vertices = new fw::Vec2[count];
-	//unsigned int Count = count;
 
- //   for (int i = -180; i < 180; i += count)
- //   {
- //       float x = (float)i / 180;
- //       x = sin(x);
- //       float y = (float)i / 180;
- //       y = cos(y);
+	float xr = radius - (radius * 0.1f);
+	float yr = radius + (radius * 0.1f);
+	float hr = radius * 0.75f;
+	float z = 0.0f;
 
- //       int index = i + 180;
- //       index /= count;
+	fw::Vec2 vertices[] = 
+	{
+		fw::Vec2(xr, z),
+		fw::Vec2(hr,hr),
+		fw::Vec2(z, yr),
+		fw::Vec2(-hr, hr),
+		fw::Vec2(-xr,z),
+		fw::Vec2(-hr,-hr),
+		fw::Vec2(z, -yr),
+		fw::Vec2( hr, -hr ),
+	};
 
- //       vertices[index] = fw::Vec2(x, y);
- //   }
-
-	//Init(vertices, fw::Colour(255, 0, 0), Count);
-
- //   delete[] vertices;
+	Init(&vertices[0], fw::Colour(255, 0, 0), 8);
 }
 
-void Mesh::MakeTriangle(float scale, fw::Colour col)
+void Mesh::MakeTriangle(float scale, fw::Colour col, float divisable)
 {
 	fw::Vec2 points[3]
 	{
-		fw::Vec2(scale / 2, 0.0f),
+		fw::Vec2(scale / divisable, 0.0f),
 		fw::Vec2(0.0f, scale),
-		fw::Vec2(-scale / 2, 0.0f),
+		fw::Vec2(-scale / divisable, 0.0f),
 	};
+
+	//This will bring the radius closer to the center for proper collision I hope
+	for (int i = 0; i < 3; i++)
+	{
+		float y = points[i].y - (scale / 3.f); 
+		points[i].y = y;
+	}
 
 	Init(points, col, 3);
 }

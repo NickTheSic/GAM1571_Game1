@@ -9,16 +9,28 @@ GameObject::GameObject(Mesh* mesh, float radius)
 	m_pMesh = mesh;
 	m_AIC = nullptr;
 	m_Radius = radius;
+	m_Type = GOType::NullGOType;
+
+	dbg_rad_line = new Mesh();
+	fw::Vec2 line[] =
+	{
+		fw::Vec2(0.f,0.f),
+		fw::Vec2(m_Radius, m_Radius),
+	};
+	dbg_rad_line->Init(line, fw::Colour(0,0,0,255), 2);
 }
 
 GameObject::~GameObject()
 {
-
+	SafeDelete(dbg_rad_line);
 }
 
 void GameObject::Draw(fw::ShaderProgram* sp)
 {
+	glLineWidth(2.0f);
 	m_pMesh->Draw(sp, m_Position);
+
+	dbg_rad_line->Draw(sp, m_Position, GL_LINES);
 }
 
 void GameObject::SetPosition(const fw::Vec2& pos)
@@ -29,6 +41,16 @@ void GameObject::SetPosition(const fw::Vec2& pos)
 fw::Vec2 GameObject::GetPosition()
 {
 	return	m_Position;
+}
+
+void GameObject::SetType(GOType t)
+{
+	m_Type = t;
+}
+
+GOType GameObject::GetGOType()
+{
+	return m_Type;
 }
 
 void GameObject::Update(float delta)

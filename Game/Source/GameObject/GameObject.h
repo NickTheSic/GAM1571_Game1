@@ -5,6 +5,14 @@ class fw::ShaderProgram;
 class Mesh;
 class AnInputController;
 
+enum class GOType
+{
+	Player,
+	Enemy,
+	Goal,
+	NullGOType
+};
+
     class GameObject
     {
     public:
@@ -19,14 +27,21 @@ class AnInputController;
 		void SetPosition(const fw::Vec2& pos);
 		fw::Vec2 GetPosition();
 
+		void SetType(GOType t);
+		GOType GetGOType();
+
     protected:
         fw::Vec2 m_Position;
 		Mesh* m_pMesh;
 
+		Mesh* dbg_rad_line;
+
 		AnInputController* m_AIC;
 
 		float m_Radius; //for Collision detection
+		GOType m_Type;
 
     private:
+
 
     };

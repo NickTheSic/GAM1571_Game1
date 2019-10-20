@@ -15,6 +15,7 @@ Game::Game(fw::Framework* fw) : GameCore(fw)
     m_pPlayer = nullptr;
 	m_pEnemy = nullptr;
 	PlayerAIC = nullptr;
+	m_Bg = nullptr;
 
     m_xPos = 0.0f;
     m_yPos = 0.0f;
@@ -23,14 +24,19 @@ Game::Game(fw::Framework* fw) : GameCore(fw)
 
 Game::~Game()
 {
-    SafeDelete(m_pPlayer);
+    //SafeDelete(m_pPlayer);
 	SafeDelete(m_pTriangleMesh);
 	SafeDelete(m_pSquareMesh);
-	SafeDelete(m_pGoal);
+	//SafeDelete(m_pGoal);
 	SafeDelete(m_pCircleMesh);
 	SafeDelete(PlayerAIC);
-	SafeDelete(m_pEnemy);
+	//SafeDelete(m_pEnemy);
 	SafeDelete(m_pShaderProgram);
+
+	for (GameObject* go : m_GameObjects)
+	{
+		SafeDelete(go);
+	}
 }
 
 void Game::Init()
@@ -38,19 +44,24 @@ void Game::Init()
 	m_pShaderProgram = new fw::ShaderProgram("Data/Shaders/basic.vert", "Data/Shaders/basic.frag");
 
 	//Set Up the enemy gameobject
+	float TriangleRadius = 0.4f;
 	m_pTriangleMesh = new Mesh();
-	m_pTriangleMesh->MakeTriangle(0.3f, fw::Colour(0,0,255,255));
-	m_pEnemy = new GameObject(m_pTriangleMesh);
-
-	PlayerAIC = new AnInputController(m_pEnemy, m_pFramework, 2);
-	m_pEnemy->SetInputController(PlayerAIC);
+	m_pTriangleMesh->MakeTriangle(TriangleRadius, fw::Colour(0,0,255,255), 3.f);
+	m_pEnemy = new GameObject(m_pTriangleMesh, TriangleRadius * 0.25f);
 
 	m_GameObjects.push_back(m_pEnemy);
 
 	//Setup the player gameobject
+	float CircleRadius = 0.1f;
 	m_pCircleMesh = new Mesh();
-	m_pCircleMesh->MakeCircle(16, 0.4f, fw::Colour(0,255,0));
-    m_pPlayer = new GameObject(m_pCircleMesh);
+	m_pCircleMesh->MakeCircle(CircleRadius, fw::Colour(255,0,0));
+    m_pPlayer = new GameObject(m_pCircleMesh, CircleRadius * 0.75f);
+	PlayerAIC = new AnInputController(m_pPlayer, m_pFramework, 2);
+	m_pPlayer->SetInputController(PlayerAIC);
+
+	m_GameObjects.push_back(m_pPlayer);
+
+	//Set up the goal Object
 
 }
 
@@ -100,9 +111,10 @@ void Game::Draw()
 
 void Game::DrawScene()
 {
-    m_pPlayer->Draw(m_pShaderProgram);
-
-	m_pEnemy->Draw(m_pShaderProgram);
+	for (GameObject* GO : m_GameObjects)
+	{
+		GO->Draw(m_pShaderProgram);
+	}
 }
 
 void Game::OnEvent(fw::Event* e)

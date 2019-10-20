@@ -44,8 +44,8 @@ public:
 
 	void Draw(fw::ShaderProgram* sp, fw::Vec2 offsetPosition, int aglDrawType = GL_TRIANGLE_FAN);
 
-    void MakeCircle(int count = 16, float radius = 1, fw::Colour col = fw::Colour());
-	void MakeTriangle(float scale = 1, fw::Colour col = fw::Colour());
+    void MakeCircle(float radius = 1, fw::Colour col = fw::Colour());
+	void MakeTriangle(float scale = 1, fw::Colour col = fw::Colour(), float divisable = 2.0f);
 	void MakeSquare( float scale = 1, fw::Colour col = fw::Colour());
 
 private:
