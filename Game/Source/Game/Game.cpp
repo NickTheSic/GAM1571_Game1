@@ -47,9 +47,11 @@ void Game::Init()
 	float TriangleRadius = 0.4f;
 	m_pTriangleMesh = new Mesh();
 	m_pTriangleMesh->MakeTriangle(TriangleRadius, fw::Colour(0,0,255,255), 3.f);
-	m_pEnemy = new GameObject(m_pTriangleMesh, TriangleRadius * 0.25f);
 
-	m_GameObjects.push_back(m_pEnemy);
+	for (int i = 0; i < 5; i++)
+	{
+		m_GameObjects.push_back(AddEnemyObject());
+	}
 
 	//Setup the player gameobject
 	float CircleRadius = 0.1f;
@@ -115,6 +117,16 @@ void Game::DrawScene()
 	{
 		GO->Draw(m_pShaderProgram);
 	}
+}
+
+GameObject* Game::AddEnemyObject()
+{
+	GameObject* m_pEnem = new GameObject(m_pTriangleMesh, 0.4f * 0.25f);
+	float x = rand() % 3;
+	float y = rand() % 3;
+	fw::Vec2 Ranpos = fw::Vec2(x, y);
+	m_pEnem->SetPosition(Ranpos);
+	return m_pEnem;
 }
 
 void Game::OnEvent(fw::Event* e)

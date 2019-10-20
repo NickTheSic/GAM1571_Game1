@@ -18,6 +18,8 @@ public:
     void Draw() override;
     void DrawScene();
 
+	GameObject* AddEnemyObject();
+
 private:
     fw::ShaderProgram* m_pShaderProgram;
 

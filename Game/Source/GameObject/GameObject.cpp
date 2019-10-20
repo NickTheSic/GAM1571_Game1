@@ -12,12 +12,19 @@ GameObject::GameObject(Mesh* mesh, float radius)
 	m_Type = GOType::NullGOType;
 
 	dbg_rad_line = new Mesh();
+	fw::Vec2 Zero = fw::Vec2(0.f, 0.f);
 	fw::Vec2 line[] =
 	{
-		fw::Vec2(0.f,0.f),
-		fw::Vec2(m_Radius, m_Radius),
+		Zero,
+		fw::Vec2(0.0f, m_Radius),
+		Zero,
+		fw::Vec2(m_Radius, 0.0f),
+		Zero,
+		fw::Vec2(0.0f, -m_Radius),
+		Zero,
+		fw::Vec2(-m_Radius, 0.0f),
 	};
-	dbg_rad_line->Init(line, fw::Colour(0,0,0,255), 2);
+	dbg_rad_line->Init(line, fw::Colour(0,0,0,255), 8);
 }
 
 GameObject::~GameObject()
