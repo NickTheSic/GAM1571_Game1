@@ -33,6 +33,7 @@ private:
 	Mesh* m_pBGMesh;
 
 	class AnInputController* PlayerAIC;
+	class Camera* MainCam;
 
 	//Game Objects
 	GameObject* m_pPlayer;

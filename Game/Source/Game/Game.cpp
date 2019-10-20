@@ -2,6 +2,7 @@
 #include "Game.h"
 #include "../Mesh/Mesh.h"
 #include "GameObject/GameObject.h"
+#include "Camera/Camera.h"
 #include "AnInputController.h"
 
 Game::Game(fw::Framework* fw) : GameCore(fw)
@@ -16,6 +17,7 @@ Game::Game(fw::Framework* fw) : GameCore(fw)
 	PlayerAIC = nullptr;
 	m_Bg = nullptr;
 	m_pBGMesh = nullptr;
+	MainCam = nullptr;
 
     m_xPos = 0.0f;
     m_yPos = 0.0f;
@@ -24,14 +26,12 @@ Game::Game(fw::Framework* fw) : GameCore(fw)
 
 Game::~Game()
 {
-    //SafeDelete(m_pPlayer);
 	SafeDelete(m_pTriangleMesh);
 	SafeDelete(m_pSquareMesh);
-	//SafeDelete(m_pGoal);
 	SafeDelete(m_pCircleMesh);
 	SafeDelete(PlayerAIC);
-	//SafeDelete(m_pEnemy);
 	SafeDelete(m_pShaderProgram);
+	SafeDelete(MainCam);
 
 	for (GameObject* go : m_GameObjects)
 	{
@@ -61,6 +61,9 @@ void Game::Init()
 	PlayerAIC = new AnInputController(m_pPlayer, m_pFramework, 1);
 	m_pPlayer->SetInputController(PlayerAIC);
 	m_pPlayer->SetType(GOType::Player);
+
+	MainCam = new Camera();
+	MainCam->SetReferenceObject(m_pPlayer);
 
 	m_GameObjects.push_back(m_pPlayer);
 
@@ -112,6 +115,7 @@ void Game::Draw()
 
 void Game::DrawScene()
 {
+	MainCam->Draw(m_pShaderProgram);
 	for (GameObject* GO : m_GameObjects)
 	{
 		GO->Draw(m_pShaderProgram);
