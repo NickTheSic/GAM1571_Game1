@@ -35,6 +35,7 @@ GameObject::~GameObject()
 void GameObject::Draw(fw::ShaderProgram* sp)
 {
 	glLineWidth(2.0f);
+
 	m_pMesh->Draw(sp, m_Position);
 
 	dbg_rad_line->Draw(sp, m_Position, GL_LINES);

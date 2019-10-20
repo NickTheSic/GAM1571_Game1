@@ -18,6 +18,8 @@ Game::Game(fw::Framework* fw) : GameCore(fw)
 	m_Bg = nullptr;
 	m_pBGMesh = nullptr;
 	MainCam = nullptr;
+	MiniMap = nullptr;
+	m_pMiniMapOutline = nullptr;
 
     m_xPos = 0.0f;
     m_yPos = 0.0f;
@@ -31,7 +33,11 @@ Game::~Game()
 	SafeDelete(m_pCircleMesh);
 	SafeDelete(PlayerAIC);
 	SafeDelete(m_pShaderProgram);
+	SafeDelete(m_pBGMesh);
 	SafeDelete(MainCam);
+	SafeDelete(MiniMap);
+	SafeDelete(m_pMiniMapOutline);
+	SafeDelete(m_Bg);
 
 	for (GameObject* go : m_GameObjects)
 	{
@@ -62,7 +68,11 @@ void Game::Init()
 	m_pPlayer->SetInputController(PlayerAIC);
 	m_pPlayer->SetType(GOType::Player);
 
-	MainCam = new Camera();
+	int screenWidth = m_pFramework->GetWindowWidth();
+	int screenHeight = m_pFramework->GetWindowHeight();
+
+	//Set up the main camera
+	MainCam = new Camera(0,0, screenWidth, screenHeight);
 	MainCam->SetReferenceObject(m_pPlayer);
 
 	m_GameObjects.push_back(m_pPlayer);
@@ -74,6 +84,16 @@ void Game::Init()
 	m_pGoal->SetType(GOType::Goal);
 
 	m_GameObjects.push_back(m_pGoal);
+
+	m_pBGMesh = new Mesh();
+	m_pBGMesh->MakeSquare(1, fw::Colour(0, 0, 0));
+	m_Bg = new GameObject(m_pBGMesh);
+
+	MiniMap = new Camera(screenWidth - 200, 0, 200, 200);
+	MiniMap->SetReferenceObject(m_Bg);
+
+	m_pMiniMapOutline = new Mesh();
+	m_pMiniMapOutline->MakeSquare();
 
 	ResetLevel();
 }
@@ -109,13 +129,19 @@ void Game::Draw()
     uint width = m_pFramework->GetWindowWidth();
     uint height = m_pFramework->GetWindowHeight();
 
+	MainCam->Draw(m_pShaderProgram);
     DrawScene();
+
+	MiniMap->Draw(m_pShaderProgram);
+	DrawScene();
+
+	m_pMiniMapOutline->Draw(m_pShaderProgram, fw::Vec2(0.f,0.f), GL_LINE_LOOP);
 
 }
 
 void Game::DrawScene()
 {
-	MainCam->Draw(m_pShaderProgram);
+	m_Bg->Draw(m_pShaderProgram); //So it draws behind everything else
 	for (GameObject* GO : m_GameObjects)
 	{
 		GO->Draw(m_pShaderProgram);
@@ -154,8 +180,7 @@ void Game::ResetLevel()
 
 		else
 		{
-			//There was a NULL object;
-			assert(false);
+		
 		}
 	}
 }
@@ -194,8 +219,7 @@ void Game::CheckCollision()
 
 		else
 		{
-			//NULL OBJECT
-			assert(false);
+
 		}
 	}
 }

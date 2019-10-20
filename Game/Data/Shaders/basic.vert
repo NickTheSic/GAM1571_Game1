@@ -18,8 +18,6 @@ void main()
 	pos.x = a_Position.x + u_Position.x + u_ViewTranslation.x;
 	pos.y = a_Position.y + u_Position.y + u_ViewTranslation.y;
 
-
-
     gl_Position = vec4( pos, 0, 1 );
 
 	v_Col = a_Color;

@@ -35,6 +35,7 @@ private:
 	{
 		fw::Vec2 newPos = ControllableObject->GetPosition();
 		newPos.x += value;
+		newPos.x = Clampf(newPos.x, -1, 1);
 		ControllableObject->SetPosition(newPos);
 	}
 
@@ -42,7 +43,19 @@ private:
 	{
 		fw::Vec2 newPos = ControllableObject->GetPosition();
 		newPos.y += value;
+		newPos.y = Clampf(newPos.y, -1, 1);
 		ControllableObject->SetPosition(newPos);
+	}
+
+	float Clampf(float val, float min, float max)
+	{
+		if (val < min)
+			return min;
+
+		if (val > max)
+			return max;
+
+		return val;
 	}
 
 	float m_Speed;

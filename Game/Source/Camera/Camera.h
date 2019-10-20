@@ -6,7 +6,6 @@ class GameObject;
     {
     public:
         Camera(int x, int y, int width, int height);
-		Camera();
 
 		void SetReferenceObject(GameObject* go);
 
@@ -17,6 +16,8 @@ class GameObject;
     protected:
 		fw::Vec2 CameraPosition;
 		GameObject* ReferenceObject;
+
+		int m_x, m_y, m_Width, m_Height;
 
     private:
     };

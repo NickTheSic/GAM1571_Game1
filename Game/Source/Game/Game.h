@@ -31,9 +31,11 @@ private:
 	Mesh* m_pTriangleMesh;
 	Mesh* m_pSquareMesh;
 	Mesh* m_pBGMesh;
+	Mesh* m_pMiniMapOutline;
 
 	class AnInputController* PlayerAIC;
 	class Camera* MainCam;
+	Camera* MiniMap;
 
 	//Game Objects
 	GameObject* m_pPlayer;

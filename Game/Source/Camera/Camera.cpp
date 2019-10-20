@@ -5,14 +5,12 @@
     Camera::Camera(int x, int y, int width, int height)
     {
 		ReferenceObject = nullptr;
-        glViewport(x, y, width, height);
-    }
-
-	Camera::Camera()
-	{
-		ReferenceObject = nullptr;
+		m_x = x;
+		m_y = y;
+		m_Height = height;
+		m_Width = width;
 		CameraPosition = fw::Vec2(0.f, 0.f);
-	}
+    }
 
 	void Camera::SetReferenceObject(GameObject* go)
 	{
@@ -30,6 +28,7 @@
 
 	void Camera::Draw(fw::ShaderProgram* sp)
 	{
+		glViewport(m_x, m_y, m_Width, m_Height);
 		GLuint program = sp->GetProgram();
 
 		GLint ViewOffsetLoc = glGetUniformLocation(program, "u_ViewTranslation");
