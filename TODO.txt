@@ -1,9 +1,0 @@
-TODO:
-
-1. Finish the camera;
-	Set up draw to take in a camera pointer
-	Find out the variables that I need to pass into the function
-	Change the shader to use the camera size and position
-
-
-	
