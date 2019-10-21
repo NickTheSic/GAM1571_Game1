@@ -50,9 +50,9 @@ void Game::Init()
 	m_pShaderProgram = new fw::ShaderProgram("Data/Shaders/basic.vert", "Data/Shaders/basic.frag");
 
 	//Set Up the enemy gameobject
-	float TriangleRadius = 0.2f;
+	float TriangleRadius = 50.f;
 	m_pTriangleMesh = new Mesh();
-	m_pTriangleMesh->MakeTriangle(TriangleRadius, fw::Colour(0,0,255,255), 3.f);
+	m_pTriangleMesh->MakeTriangle(TriangleRadius, fw::Colour(0,0,255,255), 1.f);
 
 	for (int i = 0; i < 5; i++)
 	{
@@ -60,11 +60,11 @@ void Game::Init()
 	}
 
 	//Setup the player gameobject
-	float CircleRadius = 0.1f;
+	float CircleRadius = 50.f;
 	m_pCircleMesh = new Mesh();
 	m_pCircleMesh->MakeCircle(CircleRadius, fw::Colour(255,0,0));
     m_pPlayer = new GameObject(m_pCircleMesh, CircleRadius * 0.75f);
-	PlayerAIC = new AnInputController(m_pPlayer, m_pFramework, 1);
+	PlayerAIC = new AnInputController(m_pPlayer, m_pFramework, 700);
 	m_pPlayer->SetInputController(PlayerAIC);
 	m_pPlayer->SetType(GOType::Player);
 
@@ -79,21 +79,21 @@ void Game::Init()
 
 	//Set up the goal Object
 	m_pSquareMesh = new Mesh();
-	m_pSquareMesh->MakeSquare(0.1f, fw::Colour(0, 255, 0));
-	m_pGoal = new GameObject(m_pSquareMesh, 0.1f);
+	m_pSquareMesh->MakeSquare(50.f, fw::Colour(0, 255, 0));
+	m_pGoal = new GameObject(m_pSquareMesh, 50.f);
 	m_pGoal->SetType(GOType::Goal);
 
 	m_GameObjects.push_back(m_pGoal);
 
 	m_pBGMesh = new Mesh();
-	m_pBGMesh->MakeSquare(1, fw::Colour(0, 0, 0));
+	m_pBGMesh->MakeSquare(1000, fw::Colour(0, 0, 0));
 	m_Bg = new GameObject(m_pBGMesh);
 
 	MiniMap = new Camera(screenWidth - 200, 0, 200, 200);
 	MiniMap->SetReferenceObject(m_Bg);
 
 	m_pMiniMapOutline = new Mesh();
-	m_pMiniMapOutline->MakeSquare();
+	m_pMiniMapOutline->MakeSquare(1000.f);
 
 	ResetLevel();
 }
@@ -156,8 +156,8 @@ void Game::NextLevel()
 
 void Game::ResetLevel()
 {
-	fw::Vec2 player = fw::Vec2(-0.8f, 0.8f);
-	fw::Vec2 goal = fw::Vec2(0.8f, -.8f);
+	fw::Vec2 player = fw::Vec2(-900.f, 900.f);
+	fw::Vec2 goal = fw::Vec2(900.f, -900.f);
 	for (GameObject* go : m_GameObjects)
 	{
 		if (go->GetGOType() == GOType::Player)
@@ -174,7 +174,7 @@ void Game::ResetLevel()
 
 		else if (go->GetGOType() == GOType::Enemy)
 		{
-			fw::Vec2 RandPos = fw::RandomVec2(-0.9f, 0.9f);
+			fw::Vec2 RandPos = fw::RandomVec2(-1000.f, 1000.f);
 			go->SetPosition(RandPos);
 		}
 
@@ -187,7 +187,7 @@ void Game::ResetLevel()
 
 GameObject* Game::AddEnemyObject()
 {
-	GameObject* m_pEnem = new GameObject(m_pTriangleMesh, 0.2f * 0.25f);
+	GameObject* m_pEnem = new GameObject(m_pTriangleMesh, 50.f * 0.5f);
 	fw::Vec2 Ranpos = fw::RandomVec2(-1, 1);
 	m_pEnem->SetPosition(Ranpos);
 	m_pEnem->SetType(GOType::Enemy);

@@ -35,7 +35,7 @@ private:
 	{
 		fw::Vec2 newPos = ControllableObject->GetPosition();
 		newPos.x += value;
-		newPos.x = Clampf(newPos.x, -1, 1);
+		newPos.x = Clampf(newPos.x, -1000, 1000);
 		ControllableObject->SetPosition(newPos);
 	}
 
@@ -43,7 +43,7 @@ private:
 	{
 		fw::Vec2 newPos = ControllableObject->GetPosition();
 		newPos.y += value;
-		newPos.y = Clampf(newPos.y, -1, 1);
+		newPos.y = Clampf(newPos.y, -1000, 1000);
 		ControllableObject->SetPosition(newPos);
 	}
 

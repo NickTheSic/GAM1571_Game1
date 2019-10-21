@@ -34,6 +34,9 @@
 		GLint ViewOffsetLoc = glGetUniformLocation(program, "u_ViewTranslation");
 		glUniform2f(ViewOffsetLoc, GetViewOffsetPosition().x, GetViewOffsetPosition().y);
 
+		GLint ScaleOffset = glGetUniformLocation(program, "u_ProjectionScale");
+		glUniform2f(ScaleOffset, m_Width, m_Height);
+
 		glUseProgram(program);
 
 	}
