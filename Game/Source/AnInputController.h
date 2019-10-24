@@ -4,9 +4,9 @@
 class AnInputController
 {
 public:
-	AnInputController(GameObject* player, fw::Framework* framework, float speed = 1)
+	AnInputController(GameObject* controlObj, fw::Framework* framework, float speed = 1)
 	{
-		ControllableObject = player;
+		ControllableObject = controlObj;
 		m_pFramework = framework;
 		m_Speed = speed;
 	}

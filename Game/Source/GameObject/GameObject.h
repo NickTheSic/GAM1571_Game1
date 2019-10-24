@@ -19,7 +19,7 @@ enum class GOType
 		GameObject(Mesh* mesh, float radius = 0.5f);
 		virtual ~GameObject();
 
-		virtual void Draw(fw::ShaderProgram* sp);
+		virtual void Draw(fw::ShaderProgram* sp, class Camera* cam);
 		virtual void Update(float delta);
 
 		void SetInputController(AnInputController* aic);

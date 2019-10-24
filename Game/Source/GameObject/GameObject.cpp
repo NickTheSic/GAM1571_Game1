@@ -1,6 +1,7 @@
 #include "GamePCH.h"
 #include "GameObject.h"
 #include "Mesh/Mesh.h"
+#include "Camera/Camera.h"
 #include "AnInputController.h"
 
 GameObject::GameObject(Mesh* mesh, float radius)
@@ -32,13 +33,13 @@ GameObject::~GameObject()
 	SafeDelete(dbg_rad_line);
 }
 
-void GameObject::Draw(fw::ShaderProgram* sp)
+void GameObject::Draw(fw::ShaderProgram* sp, Camera* cam)
 {
 	glLineWidth(2.0f);
 
-	m_pMesh->Draw(sp, m_Position);
+	m_pMesh->Draw(sp, m_Position, cam);
 
-	dbg_rad_line->Draw(sp, m_Position, GL_LINES);
+	dbg_rad_line->Draw(sp, m_Position, cam, GL_LINES);
 }
 
 void GameObject::SetPosition(const fw::Vec2& pos)

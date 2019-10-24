@@ -46,7 +46,7 @@ private:
 
 
 	//Private Game functions
-	void DrawScene();
+	void DrawScene(Camera* cam);
 	void NextLevel();
 	void ResetLevel();
 	bool CheckObjectRadius(GameObject* p, GameObject* o);

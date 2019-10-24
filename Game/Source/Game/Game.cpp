@@ -72,7 +72,7 @@ void Game::Init()
 	int screenHeight = m_pFramework->GetWindowHeight();
 
 	//Set up the main camera
-	MainCam = new Camera(0,0, screenWidth, screenHeight);
+	MainCam = new Camera(0,0, screenWidth, screenHeight, m_pFramework);
 	MainCam->SetReferenceObject(m_pPlayer);
 
 	m_GameObjects.push_back(m_pPlayer);
@@ -89,7 +89,12 @@ void Game::Init()
 	m_pBGMesh->MakeSquare(1000, fw::Colour(0, 0, 0));
 	m_Bg = new GameObject(m_pBGMesh);
 
-	MiniMap = new Camera(screenWidth - 200, 0, 200, 200);
+
+	//This is to get the ratio of the minimap based off of the width I want it to be
+	int minimapSizeX = 340;
+	int minimapSizeY = ((float)minimapSizeX / (float)screenWidth) * screenHeight;
+
+	MiniMap = new Camera(0, 0, minimapSizeX, minimapSizeY, m_pFramework);
 	MiniMap->SetReferenceObject(m_Bg);
 
 	m_pMiniMapOutline = new Mesh();
@@ -121,30 +126,26 @@ void Game::Update(float delta)
 
 void Game::Draw()
 {
-    glLineWidth(3);
-	
     glClearColor(0.2f, 0.3f, 0.5f, 1.0f);
     glClear(GL_COLOR_BUFFER_BIT);
 
-    uint width = m_pFramework->GetWindowWidth();
-    uint height = m_pFramework->GetWindowHeight();
 
-	MainCam->Draw(m_pShaderProgram);
-    DrawScene();
+    DrawScene(MainCam);
 
-	MiniMap->Draw(m_pShaderProgram);
-	DrawScene();
+	glLineWidth(0.1);
+	DrawScene(MiniMap);
 
-	m_pMiniMapOutline->Draw(m_pShaderProgram, fw::Vec2(0.f,0.f), GL_LINE_LOOP);
+	m_pMiniMapOutline->Draw(m_pShaderProgram, fw::Vec2(0.f,0.f), MiniMap, GL_LINE_LOOP);
 
 }
 
-void Game::DrawScene()
+void Game::DrawScene(Camera* cam)
 {
-	m_Bg->Draw(m_pShaderProgram); //So it draws behind everything else
+	m_Bg->Draw(m_pShaderProgram, cam); //So it draws behind everything else
+
 	for (GameObject* GO : m_GameObjects)
 	{
-		GO->Draw(m_pShaderProgram);
+		GO->Draw(m_pShaderProgram, cam);
 	}
 }
 

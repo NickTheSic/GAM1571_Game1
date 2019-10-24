@@ -2,13 +2,22 @@
 #include "Camera.h"
 #include "GameObject/GameObject.h"
 
-    Camera::Camera(int x, int y, int width, int height)
+Camera::Camera(const int x, const int y, const int width, const int height, fw::Framework* framework) :
+	m_x{ x },
+	m_y{y},
+	m_Width{width},
+	m_Height{height}
     {
 		ReferenceObject = nullptr;
-		m_x = x;
-		m_y = y;
-		m_Height = height;
-		m_Width = width;
+
+		//Get the size of the viewport
+		//Then use the window size to get a more suitable scale
+		float xSize = (float)framework->GetWindowWidth();
+		float ySize = (float)framework->GetWindowHeight();
+		fw::Vec2 scale = fw::Vec2(xSize, ySize);
+		scale += fw::Vec2(xSize - width, ySize - height);
+		ProjectionScale = scale;
+
 		CameraPosition = fw::Vec2(0.f, 0.f);
     }
 
@@ -28,15 +37,4 @@
 
 	void Camera::Draw(fw::ShaderProgram* sp)
 	{
-		glViewport(m_x, m_y, m_Width, m_Height);
-		GLuint program = sp->GetProgram();
-
-		GLint ViewOffsetLoc = glGetUniformLocation(program, "u_ViewTranslation");
-		glUniform2f(ViewOffsetLoc, GetViewOffsetPosition().x, GetViewOffsetPosition().y);
-
-		GLint ScaleOffset = glGetUniformLocation(program, "u_ProjectionScale");
-		glUniform2f(ScaleOffset, m_Width, m_Height);
-
-		glUseProgram(program);
-
 	}

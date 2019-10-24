@@ -1,5 +1,6 @@
 #include "GamePCH.h"
 #include "Mesh.h"
+#include "Camera/Camera.h"
 
 Mesh::Mesh()
 {
@@ -35,13 +36,25 @@ void Mesh::Init(fw::Vec2* vec, fw::Colour col, uint num_vertexs)
     glBufferData(GL_ARRAY_BUFFER, sizeof(m_VertexFormats[0]) * m_DrawNum, m_VertexFormats.data(), GL_STATIC_DRAW);
 }
 
-void Mesh::Draw(fw::ShaderProgram* sp, fw::Vec2 offsetPoition, int aglDrawType)
+void Mesh::Draw(fw::ShaderProgram* sp, fw::Vec2 offsetPoition, Camera* cam, int aglDrawType)
 {
 
 	glBindBuffer(GL_ARRAY_BUFFER, m_VBO);
 
     float systime = fw::GetSystemTime();
     GLuint program = sp->GetProgram();
+
+	//cam->Draw(sp);
+
+	//This sets up the cameras view, at least what I had in my Camera Draw
+	glViewport(cam->m_x, cam->m_y, cam->m_Width, cam->m_Height);
+
+	GLint ViewOffsetLoc = glGetUniformLocation(program, "u_ViewTranslation");
+	glUniform2f(ViewOffsetLoc, cam->GetViewOffsetPosition().x, cam->GetViewOffsetPosition().y);
+
+	GLint ScaleOffset = glGetUniformLocation(program, "u_ProjectionScale");
+	glUniform2f(ScaleOffset, cam->ProjectionScale.x, cam->ProjectionScale.y);
+
 
     GLint loc = glGetAttribLocation(program, "a_Position");
     glEnableVertexAttribArray(loc);

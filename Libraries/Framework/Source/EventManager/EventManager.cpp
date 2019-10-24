@@ -2,7 +2,7 @@
 
 namespace fw
 {
-
+	/*Start of the Event Manager Definitions*/
     EventManager::EventManager()
     {
 
@@ -17,20 +17,26 @@ namespace fw
     {
 
     }
+	/*End of the Event Manager Definitions*/
 
+
+	/*Start of the Event Definitions*/
     Event::Event()
     {
-      
+		m_eType = EventType::NULLEVENT;
     }
 
     Event::~Event()
     {
 
     }
+	/*End of the Event Definitions*/
 
+	/*Start of the Input Event Definitions*/
     InputEvent::InputEvent()
     {
         m_eType = EventType::INPUT;
+		m_eDevice = DeviceType::NULLDEVICE;
     }
 
     InputEvent::~InputEvent()

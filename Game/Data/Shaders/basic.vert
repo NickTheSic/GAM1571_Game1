@@ -7,7 +7,7 @@ uniform vec2 u_Position;
 
 uniform vec2 u_WorldTranslation;
 uniform vec2 u_ViewTranslation;
-uniform vec2 u_ProjectionScale; //It makes sense for this to be a vec to and I scale the projection by the x and y of the camera
+uniform vec2 u_ProjectionScale; //It makes sense for this to be a vec2 and I scale the projection by the x and y of the camera
 
 varying vec4 v_Col;
 
