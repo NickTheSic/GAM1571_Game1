@@ -92,7 +92,7 @@ void Game::Init()
 
 	//This is to get the ratio of the minimap based off of the width I want it to be
 	int minimapSizeX = 340;
-	int minimapSizeY = ((float)minimapSizeX / (float)screenWidth) * screenHeight;
+	int minimapSizeY = (int)(((float)minimapSizeX / (float)screenWidth) * screenHeight);
 
 	MiniMap = new Camera(0, 0, minimapSizeX, minimapSizeY, m_pFramework);
 	MiniMap->SetReferenceObject(m_Bg);
@@ -132,7 +132,7 @@ void Game::Draw()
 
     DrawScene(MainCam);
 
-	glLineWidth(0.1);
+	glLineWidth(0.1f);
 	DrawScene(MiniMap);
 
 	m_pMiniMapOutline->Draw(m_pShaderProgram, fw::Vec2(0.f,0.f), MiniMap, GL_LINE_LOOP);

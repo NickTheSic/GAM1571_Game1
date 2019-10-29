@@ -48,6 +48,8 @@ project "Framework"
 	{
 		"Libraries/Framework/Source/**.cpp",
 		"Libraries/Framework/Source/**.h",
+		"Libraries/Framework/Libraries/LodePNG/lodepng.cpp",
+        "Libraries/Framework/Libraries/LodePNG/lodepng.h",
 	}
 	includedirs
 	{

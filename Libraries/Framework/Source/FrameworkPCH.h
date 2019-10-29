@@ -31,6 +31,9 @@
 
 #include "EventManager/EventManager.h"
 
+#include "..\Libraries\LodePNG\lodepng.h"
+#include "..//Libraries/LodePNG/lodepng_util.h"
+
 #include "Colour.h"
 #include "Math/Vec2.h"
 #include "Math/Random.h"
