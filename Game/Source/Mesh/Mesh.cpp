@@ -55,7 +55,7 @@ void Mesh::Draw(fw::ShaderProgram* sp, fw::Vec2 offsetPoition, Camera* cam, int 
 	GLint ScaleOffset = glGetUniformLocation(program, "u_ProjectionScale");
 	glUniform2f(ScaleOffset, cam->ProjectionScale.x, cam->ProjectionScale.y);
 
-
+    
 
     //Get Position attribute and set it up
     GLint loc = glGetAttribLocation(program, "a_Position");
@@ -63,7 +63,7 @@ void Mesh::Draw(fw::ShaderProgram* sp, fw::Vec2 offsetPoition, Camera* cam, int 
     glVertexAttribPointer(loc, 2, GL_FLOAT, GL_FALSE, 20, (void*)0);
 
     //UV Coord location set up
-    GLint uvloc = glGetAttribLocation(program, "a_UVCoord");
+    GLint uvloc = glGetAttribLocation(program, "a_UV");
     if (uvloc != -1)
     {
         glEnableVertexAttribArray(uvloc);
@@ -148,7 +148,15 @@ void Mesh::MakeSquare(float scale, fw::Colour col)
 		fw::Vec2(-scale, scale),
 	};
 
-	Init(points, col, 4);
+    fw::VertexFormat formats[] =
+    {
+        fw::VertexFormat(points[0], 1.f, 1.f, col),
+        fw::VertexFormat(points[1], 1.f, 0.f, col),
+        fw::VertexFormat(points[2], 0.f, 0.f, col),
+        fw::VertexFormat(points[3], 0.f, 1.f, col),
+    };
+
+	Init(formats, 4);
 
 }
 

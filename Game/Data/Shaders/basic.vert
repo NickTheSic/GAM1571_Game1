@@ -2,6 +2,7 @@
 
 attribute vec2 a_Position;
 attribute vec4 a_Color;
+attribute vec2 a_UV;
 
 uniform vec2 u_Position;
 
@@ -10,6 +11,7 @@ uniform vec2 u_ViewTranslation;
 uniform vec2 u_ProjectionScale; //It makes sense for this to be a vec2 and I scale the projection by the x and y of the camera
 
 varying vec4 v_Col;
+varying vec2 v_UV;
 
 void main()
 {
@@ -24,4 +26,5 @@ void main()
     gl_Position = vec4( pos, 0, 1 );
 
 	v_Col = a_Color;
+	v_UV = a_UV;
 }

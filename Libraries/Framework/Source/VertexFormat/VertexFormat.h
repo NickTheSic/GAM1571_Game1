@@ -14,8 +14,8 @@ namespace fw
         {
             pos.x = ax;
             pos.y = ay;
-            uv.x = ax;
-            uv.y = ay;
+            uv.x = (ax * 0.5f) + 1.f;
+            uv.y = (ay * 0.5f) + 1.f;
             color.r = ar;
             color.g = ag;
             color.b = ab;
@@ -41,10 +41,22 @@ namespace fw
             color = acol;
         }
 
+        VertexFormat(const Vec2& apos, float au, float av, const Colour& acol)
+        {
+            pos = apos;
+            uv.x = au;
+            uv.y = av;
+            color = acol;
+        }
+
         VertexFormat(const Vec2& apos, const Colour& acol)
         {
             pos = apos;
-            uv = apos;
+            //uv = apos;
+            float width = 1000;
+            float height = 800;
+            uv.x = (apos.x / width) + 0.5;
+            uv.y = (apos.y / height) + 0.5;
             color = acol;
         }
 

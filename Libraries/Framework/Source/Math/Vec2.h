@@ -42,6 +42,20 @@ namespace fw
             return *this;
         }
 
+        Vec2 operator * (float s)
+        {
+            x = x* s;
+            y = y* s;
+            return *this;
+        }
+
+        Vec2 operator * (double s)
+        {
+            x = x * s;
+            y = y * s;
+            return *this;
+        }
+
         Vec2 operator+=(const Vec2& v)
         {
             x += v.x;

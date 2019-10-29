@@ -47,6 +47,11 @@ Game::~Game()
 
 void Game::Init()
 {
+    wglSwapInterval(0);
+
+    //Load Texture
+    m_TextureID = fw::LoadTexture("Data/Textures/fuck.png");
+
 	m_pShaderProgram = new fw::ShaderProgram("Data/Shaders/basic.vert", "Data/Shaders/basic.frag");
 
 	//Set Up the enemy gameobject
@@ -114,7 +119,6 @@ float Clampf(float n, float min, float max)
 
 void Game::Update(float delta)
 {
-    wglSwapInterval(0);
 
 	for (GameObject* go : m_GameObjects)
 	{
@@ -129,6 +133,7 @@ void Game::Draw()
     glClearColor(0.2f, 0.3f, 0.5f, 1.0f);
     glClear(GL_COLOR_BUFFER_BIT);
 
+    //glBindTexture(GL_TEXTURE2D, m_TextureID);
 
     DrawScene(MainCam);
 

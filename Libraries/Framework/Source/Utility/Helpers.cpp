@@ -2,6 +2,7 @@
 
 namespace fw
 {
+    //Start
     void OutputMessage(const char* message, ...)
     {
     #define MAX_MESSAGE 1024
@@ -13,8 +14,9 @@ namespace fw
 
         szBuff[MAX_MESSAGE-1] = 0; // vsnprintf_s might do this, but docs are unclear.
         OutputDebugString( szBuff );
-    }
+    }//End
 
+    //Start
     double GetSystemTime()
     {
         unsigned __int64 freq;
@@ -26,8 +28,9 @@ namespace fw
         double timeseconds = (double)time / freq;
 
         return timeseconds;
-    }
+    }//End
 
+    //Start
     double GetSystemTimeSinceGameStart()
     {
         static double starttime = -1;
@@ -37,6 +40,9 @@ namespace fw
 
         return GetSystemTime() - starttime;
     }//END 
+
+
+
 
     /*START LOADCOMPLETEFILE*/
     char* LoadCompleteFile(const char* filename, long* length)
@@ -66,6 +72,10 @@ namespace fw
     }
     /*END LOAD COMPLETEFILE*/
 
+
+
+
+    /*START LOAD TEXTURE*/
     GLuint LoadTexture(const char* filename)
     {
         unsigned char* pngbuffer;
@@ -88,13 +98,17 @@ namespace fw
         glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
         glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
 
-        glBindTexture(GL_TEXTURE_2D, 0);
+        //glBindTexture(GL_TEXTURE_2D, 0);
 
         free(pngbuffer);
 
         return texhandle;
     }
+    /*END LOAD TEXTURE*/
 
+
+
+    /*START OF FLIP 32 BIT IMAGE*/
     void Flip32BitImageVertically(unsigned char* buffer, unsigned int width, unsigned int height)
     {
         // flip the image in buffer.  Assumes RGBA 32 bit.
@@ -136,5 +150,6 @@ namespace fw
         //    }
         //}
     }
+    /*END OF FLIP 32 BIT IMAGE*/
 
 } // namespace fw
