@@ -14,7 +14,7 @@ Mesh::~Mesh()
     glDeleteBuffers(1, &m_VBO);
 }
 
-void Mesh::Init(VertexFormat* vertexFormat, uint num_vertices)
+void Mesh::Init(fw::VertexFormat* vertexFormat, uint num_vertices)
 {
     m_DrawNum = num_vertices;
 
@@ -26,10 +26,10 @@ void Mesh::Init(fw::Vec2* vec, fw::Colour col, uint num_vertexs)
 {
 	m_DrawNum = num_vertexs;
 
-    std::vector<VertexFormat> m_VertexFormats;
+    std::vector<fw::VertexFormat> m_VertexFormats;
     for (uint v = 0; v < num_vertexs; v++)
     {
-        m_VertexFormats.push_back(VertexFormat(vec[v], col));
+        m_VertexFormats.push_back(fw::VertexFormat(vec[v], col));
     }
 
     glBindBuffer(GL_ARRAY_BUFFER, m_VBO);
@@ -41,7 +41,7 @@ void Mesh::Draw(fw::ShaderProgram* sp, fw::Vec2 offsetPoition, Camera* cam, int 
 
 	glBindBuffer(GL_ARRAY_BUFFER, m_VBO);
 
-    float systime = fw::GetSystemTime();
+    float systime = (float)fw::GetSystemTime();
     GLuint program = sp->GetProgram();
 
 	//cam->Draw(sp);
@@ -56,15 +56,25 @@ void Mesh::Draw(fw::ShaderProgram* sp, fw::Vec2 offsetPoition, Camera* cam, int 
 	glUniform2f(ScaleOffset, cam->ProjectionScale.x, cam->ProjectionScale.y);
 
 
+
+    //Get Position attribute and set it up
     GLint loc = glGetAttribLocation(program, "a_Position");
     glEnableVertexAttribArray(loc);
-    glVertexAttribPointer(loc, 2, GL_FLOAT, GL_FALSE, 12, (void*)0);
+    glVertexAttribPointer(loc, 2, GL_FLOAT, GL_FALSE, 20, (void*)0);
+
+    //UV Coord location set up
+    GLint uvloc = glGetAttribLocation(program, "a_UVCoord");
+    if (uvloc != -1)
+    {
+        glEnableVertexAttribArray(uvloc);
+        glVertexAttribPointer(uvloc, 2, GL_FLOAT, GL_FALSE, 20, (void*)8);
+    }
     
     GLint locCol = glGetAttribLocation(program, "a_Color");
     if (locCol != -1)
     {
         glEnableVertexAttribArray(locCol);
-        glVertexAttribPointer(locCol, 4, GL_UNSIGNED_BYTE, GL_TRUE, 12, (void*)8);
+        glVertexAttribPointer(locCol, 4, GL_UNSIGNED_BYTE, GL_TRUE, 20, (void*)16);
     }
     
     GLint PosOffsetLoc = glGetUniformLocation(program, "u_Position");

@@ -1,4 +1,4 @@
----------------Solutions
+---------------Solutions-----------------------
 workspace "Game"
 	location	"build"
 	startproject "Game"
@@ -7,7 +7,7 @@ workspace "Game"
 		platforms { "x64" }
 		characterset"MBCS"
 	
- ----------------- Game Project
+ ----------------- Game Project ---------------------
 project "Game"
 	location "build"
 	kind "WindowedApp"
@@ -36,7 +36,7 @@ project "Game"
 		"opengl32",
 	}
 
-------------------------- Framework Project=
+------------------------- Framework Project---------------------
 project "Framework"
 	location "build"
 	kind "StaticLib"
@@ -51,7 +51,14 @@ project "Framework"
 		"Libraries/Framework/Libraries/LodePNG/lodepng.cpp",
         "Libraries/Framework/Libraries/LodePNG/lodepng.h",
 	}
+
 	includedirs
 	{
 		"Libraries/Framework/Source",
 	}
+
+	filter {"files:Libraries/Framework/Libraries/**"}
+		flags "NoPCH"
+
+	filter "files:Libraries/Framework/Libraries/LodePNG/**"
+		disablewarnings {"4551", "4334", "4267"}

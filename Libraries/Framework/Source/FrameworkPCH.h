@@ -23,6 +23,9 @@
 #include "GL/GLExtensions.h"
 #include "GL/WGLExtensions.h"
 
+#include "..\Libraries\LodePNG\lodepng.h"
+#include "..//Libraries/LodePNG/lodepng_util.h"
+
 #include "Framework.h"
 #include "GameCore/GameCore.h"
 
@@ -31,11 +34,9 @@
 
 #include "EventManager/EventManager.h"
 
-#include "..\Libraries\LodePNG\lodepng.h"
-#include "..//Libraries/LodePNG/lodepng_util.h"
-
 #include "Colour.h"
 #include "Math/Vec2.h"
 #include "Math/Random.h"
+#include "VertexFormat/VertexFormat.h"
 
 #endif //__FrameworkPCH_H__
