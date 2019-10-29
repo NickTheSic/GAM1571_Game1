@@ -99,8 +99,8 @@ void Mesh::Draw(fw::ShaderProgram* sp, fw::Vec2 offsetPoition, Camera* cam, int 
 void Mesh::MakeCircle(float radius, fw::Colour col)
 {
 
-	float xr = radius - (radius * 0.1f);
-	float yr = radius + (radius * 0.1f);
+	float xr = radius;
+	float yr = radius;
 	float hr = radius * 0.75f;
 	float z = 0.0f;
 

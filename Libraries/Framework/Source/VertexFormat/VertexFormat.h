@@ -14,8 +14,10 @@ namespace fw
         {
             pos.x = ax;
             pos.y = ay;
-            uv.x = (ax * 0.5f) + 1.f;
-            uv.y = (ay * 0.5f) + 1.f;
+			float width = 500;
+			float height = 400;
+            uv.x = (ax / width) + .5f;
+            uv.y = (ay / height) + .5f;
             color.r = ar;
             color.g = ag;
             color.b = ab;
@@ -53,10 +55,10 @@ namespace fw
         {
             pos = apos;
             //uv = apos;
-            float width = 1000;
-            float height = 800;
-            uv.x = (apos.x / width) + 0.5;
-            uv.y = (apos.y / height) + 0.5;
+			float width = 500;
+			float height = 400;
+            uv.x = (apos.x / apos.x) + 0.5f;
+            uv.y = (apos.y / apos.y) + 0.5f;
             color = acol;
         }
 
