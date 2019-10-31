@@ -54,8 +54,8 @@ namespace fw
         VertexFormat(const Vec2& apos, const Colour& acol)
         {
             pos = apos;
-            uv.x = (apos.x / 300) + 0.5f;
-            uv.y = (apos.y / 170) + 0.5f;
+            uv.x = (apos.x / 200) + 0.5f; //Arbitrary Number to in the hopes of making more texture noticable
+            uv.y = (apos.y / 90) + 0.5f;
             color = acol;
         }
 
