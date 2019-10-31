@@ -1,11 +1,11 @@
 #pragma once
 #include "FrameworkPCH.h"
 
-//I want to make this a framework thing
 namespace fw
 {
     struct VertexFormat
     {
+        //Keep these at the top
         Vec2 pos;
         Vec2 uv;
         Colour color;
@@ -54,11 +54,8 @@ namespace fw
         VertexFormat(const Vec2& apos, const Colour& acol)
         {
             pos = apos;
-            //uv = apos;
-			float width = 500;
-			float height = 400;
-            uv.x = (apos.x / apos.x) + 0.5f;
-            uv.y = (apos.y / apos.y) + 0.5f;
+            uv.x = (apos.x / 300) + 0.5f;
+            uv.y = (apos.y / 170) + 0.5f;
             color = acol;
         }
 

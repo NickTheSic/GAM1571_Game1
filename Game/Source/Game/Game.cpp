@@ -50,7 +50,8 @@ void Game::Init()
     wglSwapInterval(0);
 
     //Load Texture
-    m_TextureID = fw::LoadTexture("Data/Textures/fuck.png");
+    m_TextureID1 = fw::LoadTexture("Data/Textures/Angry.png");
+    m_TextureID2 = fw::LoadTexture("Data/Textures/Happy.png");
 
 	m_pShaderProgram = new fw::ShaderProgram("Data/Shaders/basic.vert", "Data/Shaders/basic.frag");
 
@@ -94,7 +95,6 @@ void Game::Init()
 	m_pBGMesh->MakeSquare(1000, fw::Colour(0, 0, 0));
 	m_Bg = new GameObject(m_pBGMesh);
 
-
 	//This is to get the ratio of the minimap based off of the width I want it to be
 	int minimapSizeX = 340;
 	int minimapSizeY = (int)(((float)minimapSizeX / (float)screenWidth) * screenHeight);
@@ -133,7 +133,16 @@ void Game::Draw()
     glClearColor(0.2f, 0.3f, 0.5f, 1.0f);
     glClear(GL_COLOR_BUFFER_BIT);
 
-    //glBindTexture(GL_TEXTURE2D, m_TextureID);
+    //Bind Texture 1
+    glActiveTexture(GL_TEXTURE1);
+    glBindTexture(GL_TEXTURE_2D, m_TextureID1);
+    GLint locSampler1 = glGetUniformLocation(m_pShaderProgram->GetProgram(), "u_Texture1");
+    glUniform1i(locSampler1, m_TextureID1);
+
+    glActiveTexture(GL_TEXTURE2);
+    glBindTexture(GL_TEXTURE_2D, m_TextureID2);
+    GLint locSampler2 = glGetUniformLocation(m_pShaderProgram->GetProgram(), "u_Texture2");
+    glUniform1i(locSampler2, m_TextureID2);
 
     DrawScene(MainCam);
 

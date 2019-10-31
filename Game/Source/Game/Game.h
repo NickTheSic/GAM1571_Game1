@@ -44,7 +44,8 @@ private:
 
 	std::vector<GameObject*> m_GameObjects;
 
-    GLuint m_TextureID;
+    GLuint m_TextureID1;
+    GLuint m_TextureID2;
 
 	//Private Game functions
 	void DrawScene(Camera* cam);
