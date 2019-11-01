@@ -8,7 +8,7 @@ typedef unsigned int uint32;
 typedef unsigned char uint8;
 
 
-#define SafeDelete(p); do{if (p != nullptr) {delete p; p = nullptr;}}while(0)
+#define SafeDelete(p); do{if (p != nullptr) {delete p; p = nullptr;} }while(0)
 
 //Changing Scripts
 #include"Mesh/Mesh.h"

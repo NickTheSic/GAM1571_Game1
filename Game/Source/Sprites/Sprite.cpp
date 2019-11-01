@@ -17,8 +17,25 @@ Sprite::Sprite(const char* filename, int spriteFramesWidth)
 
 Sprite::Sprite(const char* filename, int spriteFramesWidth, int spriteFramesHeight)
 {
+    GLuint textID = fw::LoadTexture(filename);
+    Sprite(TextureID, spriteFramesWidth, spriteFramesHeight);
+}
+
+Sprite::Sprite(GLuint textID)
+{
+    Sprite(textID, 1, 1);
+}
+
+Sprite::Sprite(GLuint textID, int spriteFramesWidth)
+{
+    Sprite(textID, spriteFramesWidth, 1);
+}
+
+Sprite::Sprite(GLuint textID, int spriteFramesWidth, int spriteFramesHeight)
+{
     bDoesAnimate = false;
-    TextureID = fw::LoadTexture(filename);
+
+    TextureID = textID;
 
     nFrameWidth = spriteFramesWidth;
     nFrameHeight = spriteFramesHeight;
@@ -27,7 +44,7 @@ Sprite::Sprite(const char* filename, int spriteFramesWidth, int spriteFramesHeig
 
     TextureTranslation.x = nCurrentFrame * nFrameWidth;
     TextureTranslation.y = nCurrentFrame * nFrameHeight;
-    
+
     TextureScale.x = 1.f / (float)nFrameWidth;
     TextureScale.y = 1.f / (float)nFrameHeight;
 
@@ -35,13 +52,17 @@ Sprite::Sprite(const char* filename, int spriteFramesWidth, int spriteFramesHeig
 
     m_Mesh = new Mesh();
 
-    /*fw::VertexFormat vfs[4] =
+    float SIZE = 100.f;
+
+    fw::VertexFormat vfs[4] =
     {
-        fw::VertexFormat(fw::Vec2(0.f,0.f),0.f,0.f, fw::Colour()),
-        fw::VertexFormat(fw::vec2()),
-        fw::VertexFormat(fw::vec2()),
-        fw::VertexFormat(fw::vec2()),
-    };*/
+        fw::VertexFormat(fw::Vec2(-SIZE,-SIZE),0.f,0.f, fw::Colour()),
+        fw::VertexFormat(fw::Vec2(-SIZE, SIZE), 0.f,1.f,fw::Colour()),
+        fw::VertexFormat(fw::Vec2(SIZE,SIZE), 1.f,1.f,fw::Colour()),
+        fw::VertexFormat(fw::Vec2(SIZE,-SIZE), 1.f,0.f, fw::Colour()),
+    };
+
+    m_Mesh->Init(vfs, 4);
 
 }
 
@@ -52,6 +73,11 @@ Sprite::~Sprite()
 
 void Sprite::Draw(fw::ShaderProgram* sp, Camera* cam)
 {
+    glActiveTexture(GL_TEXTURE1);
+    glBindTexture(GL_TEXTURE_2D, TextureID);
+    GLint locSampler1 = glGetUniformLocation(sp->GetProgram(), "u_Texture1");
+    glUniform1i(locSampler1, TextureID);
+
     m_Mesh->Draw(sp, Position, cam);
 }
 

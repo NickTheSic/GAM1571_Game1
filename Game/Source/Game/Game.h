@@ -3,6 +3,7 @@
 
 class Mesh;
 class GameObject;
+class Sprite;
 struct VertexFormat;
 
 class Game : public fw::GameCore
@@ -46,6 +47,9 @@ private:
 
     GLuint m_TextureID1;
     GLuint m_TextureID2;
+
+    Sprite* m_AngrySprite;
+    Sprite* m_HappySprite;
 
 	//Private Game functions
 	void DrawScene(Camera* cam);

@@ -4,6 +4,7 @@
 #include "GameObject/GameObject.h"
 #include "Camera/Camera.h"
 #include "AnInputController.h"
+#include "Sprites/Sprite.h"
 
 Game::Game(fw::Framework* fw) : GameCore(fw)
 {
@@ -20,6 +21,9 @@ Game::Game(fw::Framework* fw) : GameCore(fw)
 	MainCam = nullptr;
 	MiniMap = nullptr;
 	m_pMiniMapOutline = nullptr;
+    
+    m_AngrySprite = nullptr;
+    m_HappySprite = nullptr;
 
     m_xPos = 0.0f;
     m_yPos = 0.0f;
@@ -38,6 +42,8 @@ Game::~Game()
 	SafeDelete(MiniMap);
 	SafeDelete(m_pMiniMapOutline);
 	SafeDelete(m_Bg);
+    SafeDelete(m_AngrySprite);
+    SafeDelete(m_HappySprite);
 
 	for (GameObject* go : m_GameObjects)
 	{
@@ -52,6 +58,9 @@ void Game::Init()
     //Load Texture
     m_TextureID1 = fw::LoadTexture("Data/Textures/Angry.png");
     m_TextureID2 = fw::LoadTexture("Data/Textures/Happy.png");
+
+    m_AngrySprite = new Sprite(m_TextureID1);
+    m_HappySprite = new Sprite(m_TextureID2);
 
 	m_pShaderProgram = new fw::ShaderProgram("Data/Shaders/basic.vert", "Data/Shaders/basic.frag");
 
@@ -134,15 +143,15 @@ void Game::Draw()
     glClear(GL_COLOR_BUFFER_BIT);
 
     //Bind Texture 1
-    glActiveTexture(GL_TEXTURE1);
-    glBindTexture(GL_TEXTURE_2D, m_TextureID1);
-    GLint locSampler1 = glGetUniformLocation(m_pShaderProgram->GetProgram(), "u_Texture1");
-    glUniform1i(locSampler1, m_TextureID1);
-
-    glActiveTexture(GL_TEXTURE2);
-    glBindTexture(GL_TEXTURE_2D, m_TextureID2);
-    GLint locSampler2 = glGetUniformLocation(m_pShaderProgram->GetProgram(), "u_Texture2");
-    glUniform1i(locSampler2, m_TextureID2);
+    //glActiveTexture(GL_TEXTURE1);
+    //glBindTexture(GL_TEXTURE_2D, m_TextureID1);
+    //GLint locSampler1 = glGetUniformLocation(m_pShaderProgram->GetProgram(), "u_Texture1");
+    //glUniform1i(locSampler1, m_TextureID1);
+    //
+    //glActiveTexture(GL_TEXTURE2);
+    //glBindTexture(GL_TEXTURE_2D, m_TextureID2);
+    //GLint locSampler2 = glGetUniformLocation(m_pShaderProgram->GetProgram(), "u_Texture2");
+    //glUniform1i(locSampler2, m_TextureID2);
 
     DrawScene(MainCam);
 
@@ -150,6 +159,8 @@ void Game::Draw()
 	DrawScene(MiniMap);
 
 	m_pMiniMapOutline->Draw(m_pShaderProgram, fw::Vec2(0.f,0.f), MiniMap, GL_LINE_LOOP);
+
+    //m_AngrySprite->Draw(m_pShaderProgram, MainCam);
 
 }
 

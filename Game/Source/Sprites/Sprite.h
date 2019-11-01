@@ -8,6 +8,10 @@ public:
     Sprite(const char* filename, int spriteFramesWidth);
     Sprite(const char* filename, int spriteFramesWidth, int spriteFramesHeight);
 
+    Sprite(GLuint textID);
+    Sprite(GLuint textID, int spriteFramesWidth);
+    Sprite(GLuint textID, int spriteFramesWidth, int spriteFramesHeight);
+
     //Sprite(std::string filename, fw::SpriteFrame* frame); //This is for when we set up the json and the frames?  Maybe
 
     ~Sprite();
