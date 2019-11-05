@@ -18,7 +18,7 @@ Sprite::Sprite(const char* filename, int spriteFramesWidth)
 Sprite::Sprite(const char* filename, int spriteFramesWidth, int spriteFramesHeight)
 {
     GLuint textID = fw::LoadTexture(filename);
-    Sprite(TextureID, spriteFramesWidth, spriteFramesHeight);
+    Sprite(textID, spriteFramesWidth, spriteFramesHeight);
 }
 
 Sprite::Sprite(GLuint textID)

@@ -36,6 +36,10 @@ project "Game"
 		"opengl32",
 	}
 
+	filter "configurations:Debug"
+      defines { "DEBUG" }
+      symbols "On"
+
 ------------------------- Framework Project---------------------
 project "Framework"
 	location "build"
@@ -56,6 +60,10 @@ project "Framework"
 	{
 		"Libraries/Framework/Source",
 	}
+
+	filter "configurations:Debug"
+      defines { "DEBUG" }
+      symbols "On"
 
 	filter {"files:Libraries/Framework/Libraries/**"}
 		flags "NoPCH"

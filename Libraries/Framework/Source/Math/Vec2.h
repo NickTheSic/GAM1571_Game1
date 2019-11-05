@@ -3,74 +3,75 @@
 
 namespace fw
 {
-	struct Vec2
+    template<class TYPE>
+	class TVec2
 	{
     public:
-		float x, y;
+        TYPE x, y;
 
-        Vec2() :
-            x(0.0f),
-            y(0.0f)
+        TVec2() :
+            x(0),
+            y(0)
         {}
 
-		Vec2(float ax, float ay) :
+        TVec2(TYPE ax, TYPE ay) :
 			x (ax),
             y (ay)
             {}
 
-        void Set(float ax, float ay)
+        void Set(TYPE ax, TYPE ay)
         {
             x = ax;
             y = ay;
         }
 
-        float CalculateDistance(const Vec2& v) //Get distance
+        float CalculateDistance(const TVec2& v) //Get distance
         {
             float sqr = x * v.x + y * v.y;
             return sqrtf(sqr);
         }
 
-        Vec2 operator+(const Vec2& v) const //Add a vector
+        TVec2 operator+(const TVec2& v) const //Add a vector
         {
             return Vec2(x + v.x, y + v.y);
         }
 
-        Vec2 operator *=(float s) //Multiply by a scalar
+        TVec2 operator *=(float s) //Multiply by a scalar
         {
             x *= s;
             y *= s;
             return *this;
         }
 
-        Vec2 operator * (float s)
+        TVec2 operator * (float s)
         {
             x = x* s;
             y = y* s;
             return *this;
         }
 
-        Vec2 operator * (double s)
+        TVec2 operator * (double s)
         {
             x = x * s;
             y = y * s;
             return *this;
         }
 
-        Vec2 operator *= (Vec2 v)
+        TVec2 operator *= (TVec2 v)
         {
             x *= v.x;
             y *= v.y;
             return *this;
         }
 
-        Vec2 operator+=(const Vec2& v)
+        TVec2 operator+=(const TVec2& v)
         {
             x += v.x;
             y += v.y;
             return *this;
         }
 
-		Vec2 operator-=(const Vec2& v)
+        TVec2 operator-=(const TVec2& v)
 		{
 			x -= v.x;
 			y -= v.y;
@@ -78,11 +79,15 @@ namespace fw
 		}
 
 
-        Vec2 operator=(const Vec2& v)
+        TVec2 operator=(const TVec2& v)
         {
             x = v.x;
             y = v.y;
             return *this;
         }
+
+        typedef fw::TVec2<float> Vec2;
+        typedef fw::TVec2<int> iVec2;
+
 	};//End struct
 }//End namespace
