@@ -3,6 +3,8 @@
 
 namespace fw
 {
+	/*********************************************************************************/
+	/*I am not entirely sure what I am doing here, I have used your code as reference*/
 
     enum class EventType
     {
@@ -32,6 +34,10 @@ namespace fw
         DOWN,
         LEFT,
         RIGHT,
+		W,
+		A,
+		S,
+		D,
         NULLID,
     };
 
@@ -42,12 +48,12 @@ namespace fw
     public:
         EventManager();
 
-        void DispatchEvents();
+        void ProcessEvents(GameCore* pGame);
         void QueueEvent(Event* e);
     protected:
     private:
         std::queue<Event*> m_Queue;
-        GameCore* m_GameCore;
+        //GameCore* m_GameCore;
     };//End Event Manager
 
 
@@ -73,11 +79,11 @@ namespace fw
     public:
         InputEvent();
         ~InputEvent();
-
+	
         EventType GetEventType() override;
         DeviceType GetDeviceType();
         ButtonState GetButtonState();
-
+	
     private:
         DeviceType m_eDevice;
         ButtonState m_eState;

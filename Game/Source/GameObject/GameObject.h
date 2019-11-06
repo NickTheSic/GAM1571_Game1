@@ -1,6 +1,5 @@
 #pragma once
 
-struct fw::Vec2;
 class fw::ShaderProgram;
 class Mesh;
 class AnInputController;

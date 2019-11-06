@@ -48,9 +48,6 @@ private:
     GLuint m_TextureID1;
     GLuint m_TextureID2;
 
-   //Sprite* m_AngrySprite;
-   //Sprite* m_HappySprite;
-
 	//Private Game functions
 	void DrawScene(Camera* cam);
 	void NextLevel();
