@@ -85,9 +85,11 @@ namespace fw
             y = v.y;
             return *this;
         }
-
-        typedef fw::TVec2<float> Vec2;
-        typedef fw::TVec2<int> iVec2;
-
 	};//End struct
+
+
+	typedef TVec2<float> Vec2;
+	typedef TVec2<int> iVec2;
+
+
 }//End namespace
