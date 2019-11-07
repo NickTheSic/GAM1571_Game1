@@ -25,6 +25,7 @@
 
 #include "..\Libraries\LodePNG\lodepng.h"
 #include "..//Libraries/LodePNG/lodepng_util.h"
+#include "..//Libraries/cJSON/cJSON.h"
 
 #include "Framework.h"
 #include "GameCore/GameCore.h"

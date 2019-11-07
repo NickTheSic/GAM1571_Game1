@@ -4,27 +4,29 @@
 
 Mesh::Mesh()
 {
-    m_DrawNum = 0;
+    m_Vertices = 0;
+    m_Indices = 0;
     glGenBuffers(1, &m_VBO);
-
+    glGenBuffers(1, &m_IBO);
 }
 
 Mesh::~Mesh()
 {
     glDeleteBuffers(1, &m_VBO);
+    glDeleteBuffers(1, &m_IBO);
 }
 
 void Mesh::Init(fw::VertexFormat* vertexFormat, uint num_vertices)
 {
-    m_DrawNum = num_vertices;
+    m_Vertices = num_vertices;
 
     glBindBuffer(GL_ARRAY_BUFFER, m_VBO);
-    glBufferData(GL_ARRAY_BUFFER, sizeof(vertexFormat[0]) * m_DrawNum, vertexFormat, GL_STATIC_DRAW);
+    glBufferData(GL_ARRAY_BUFFER, sizeof(vertexFormat[0]) * m_Vertices, vertexFormat, GL_STATIC_DRAW);
 }
 
 void Mesh::Init(fw::Vec2* vec, fw::Colour col, uint num_vertexs)
 {
-	m_DrawNum = num_vertexs;
+    m_Vertices = num_vertexs;
 
     std::vector<fw::VertexFormat> m_VertexFormats;
     for (uint v = 0; v < num_vertexs; v++)
@@ -33,7 +35,19 @@ void Mesh::Init(fw::Vec2* vec, fw::Colour col, uint num_vertexs)
     }
 
     glBindBuffer(GL_ARRAY_BUFFER, m_VBO);
-    glBufferData(GL_ARRAY_BUFFER, sizeof(m_VertexFormats[0]) * m_DrawNum, m_VertexFormats.data(), GL_STATIC_DRAW);
+    glBufferData(GL_ARRAY_BUFFER, sizeof(m_VertexFormats[0]) * m_Vertices, m_VertexFormats.data(), GL_STATIC_DRAW);
+}
+
+void Mesh::Init(fw::VertexFormat* vertexFormat, uint num_vertices, uint8* indices, uint8 num_indices)
+{
+    m_Vertices = num_vertices;
+    m_Indices = num_indices;
+
+    glBindBuffer(GL_ARRAY_BUFFER, m_VBO);
+    glBufferData(GL_ARRAY_BUFFER, sizeof(vertexFormat[0]) * m_Vertices, vertexFormat, GL_STATIC_DRAW);
+
+    glBindBuffer(GL_ARRAY_BUFFER, m_IBO);
+    glBufferData(GL_ARRAY_BUFFER, sizeof(indices[0]) * num_indices, indices, GL_STATIC_DRAW);
 }
 
 void Mesh::Draw(fw::ShaderProgram* sp, fw::Vec2 offsetPoition, Camera* cam, int aglDrawType)
@@ -43,8 +57,6 @@ void Mesh::Draw(fw::ShaderProgram* sp, fw::Vec2 offsetPoition, Camera* cam, int 
 
     float systime = (float)fw::GetSystemTime();
     GLuint program = sp->GetProgram();
-
-	//cam->Draw(sp);
 
 	//This sets up the cameras view, at least what I had in my Camera Draw
 	glViewport(cam->m_x, cam->m_y, cam->m_Width, cam->m_Height);
@@ -91,9 +103,17 @@ void Mesh::Draw(fw::ShaderProgram* sp, fw::Vec2 offsetPoition, Camera* cam, int 
 
 	glUseProgram(program);
 
-	glDrawArrays(aglDrawType, 0, m_DrawNum);
 
-	glBindBuffer(GL_ARRAY_BUFFER, 0);
+    if (m_Indices > 0)
+    {
+        glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, m_IBO);
+        glDrawElements(GL_TRIANGLES, m_Indices, GL_UNSIGNED_BYTE, 0);
+    }
+    else 
+    { 
+        glBindBuffer(GL_ARRAY_BUFFER, m_VBO);
+        glDrawArrays(aglDrawType, 0, m_Vertices);
+    }
 }
 
 void Mesh::MakeCircle(float radius, fw::Colour col)
@@ -156,7 +176,13 @@ void Mesh::MakeSquare(float scale, fw::Colour col)
         fw::VertexFormat(points[3], 0.f, 1.f, col),
     };
 
-	Init(formats, 4);
+    uint8 indices[] =
+    {
+        0,1,2,0,3,2,
+    };
+
+	Init(formats, 4, &indices[0], 6);
+    //Init(formats, 4);
 
 }
 

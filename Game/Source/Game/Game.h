@@ -19,29 +19,11 @@ public:
     void Draw() override;
 	void CheckCollision() override;
 
-	GameObject* AddEnemyObject();
 
 private:
     fw::ShaderProgram* m_pShaderProgram;
 
-    float m_xPos, m_yPos;
-    const float SPEED = 1;
-
-	//Meshes declared here
-	Mesh* m_pCircleMesh;
-	Mesh* m_pTriangleMesh;
-	Mesh* m_pSquareMesh;
-	Mesh* m_pBGMesh;
-	Mesh* m_pMiniMapOutline;
-
-	class AnInputController* PlayerAIC;
 	class Camera* MainCam;
-	Camera* MiniMap;
-
-	//Game Objects
-	GameObject* m_pPlayer;
-	GameObject* m_pGoal;
-	GameObject* m_Bg;
 
 	std::vector<GameObject*> m_GameObjects;
 
@@ -50,8 +32,7 @@ private:
 
 	//Private Game functions
 	void DrawScene(Camera* cam);
-	void NextLevel();
-	void ResetLevel();
+
 	bool CheckObjectRadius(GameObject* p, GameObject* o);
 
 };//End Class

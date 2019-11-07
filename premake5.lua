@@ -22,6 +22,7 @@ project "Game"
 		"Game/Source/**.h",
 		"Game/Data/Shaders/**.vert",
 		"Game/Data/Shaders/**.frag",
+        "Game/Data/**.json",
 		"premake5.lua",
 		".gitignore",
 		"GenerateProjectFiles.bat",
@@ -54,6 +55,8 @@ project "Framework"
 		"Libraries/Framework/Source/**.h",
 		"Libraries/Framework/Libraries/LodePNG/lodepng.cpp",
         "Libraries/Framework/Libraries/LodePNG/lodepng.h",
+        "Libraries/Framework/Libraries/cJSON/cjson.c",
+        "Libraries/Framework/Libraries/cJSON/cjson.h",
 	}
 
 	includedirs

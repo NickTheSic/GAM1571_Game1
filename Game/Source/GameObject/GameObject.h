@@ -2,15 +2,6 @@
 
 class fw::ShaderProgram;
 class Mesh;
-class AnInputController;
-
-enum class GOType
-{
-	Player,
-	Enemy,
-	Goal,
-	NullGOType
-};
 
     class GameObject
     {
@@ -19,16 +10,11 @@ enum class GOType
 		virtual ~GameObject();
 
 		virtual void Draw(fw::ShaderProgram* sp, class Camera* cam);
-		virtual void Update(float delta);
-
-		void SetInputController(AnInputController* aic);
+		virtual void Update(float delta) = 0;
 
 		void SetPosition(const fw::Vec2& pos);
 		void SetPosition(const float& x, const float& y);
 		fw::Vec2 GetPosition();
-
-		void SetType(GOType t);
-		GOType GetGOType();
 
 		float GetRadius();
 
@@ -36,12 +22,7 @@ enum class GOType
         fw::Vec2 m_Position;
 		Mesh* m_pMesh;
 
-		Mesh* dbg_rad_line;
-
-		AnInputController* m_AIC;
-
 		float m_Radius; //for Collision detection
-		GOType m_Type;
 
     private:
 

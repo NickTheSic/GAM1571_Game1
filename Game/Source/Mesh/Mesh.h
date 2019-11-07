@@ -9,6 +9,7 @@ public:
 
     void Init(fw::VertexFormat* vertexFormat, uint num_vertices);
     void Init(fw::Vec2* vec, fw::Colour col, uint num_vertexs);
+    void Init(fw::VertexFormat* vertexFormat, uint num_vertices, uint8* indices, uint8 num_indices);
 
 	void Draw(fw::ShaderProgram* sp, fw::Vec2 offsetPosition, class Camera* cam, int aglDrawType = GL_TRIANGLE_FAN);
 
@@ -18,6 +19,8 @@ public:
 
 private:
 	GLuint m_VBO;
-    int m_DrawNum;
+    GLuint m_IBO;
 
+    int m_Vertices;
+    int m_Indices;
 };
