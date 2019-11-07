@@ -68,7 +68,6 @@ void Mesh::Draw(fw::ShaderProgram* sp, fw::Vec2 offsetPoition, Camera* cam, int 
 	glUniform2f(ScaleOffset, cam->ProjectionScale.x, cam->ProjectionScale.y);
 
     
-
     //Get Position attribute and set it up
     GLint loc = glGetAttribLocation(program, "a_Position");
     glEnableVertexAttribArray(loc);
@@ -114,6 +113,9 @@ void Mesh::Draw(fw::ShaderProgram* sp, fw::Vec2 offsetPoition, Camera* cam, int 
         glBindBuffer(GL_ARRAY_BUFFER, m_VBO);
         glDrawArrays(aglDrawType, 0, m_Vertices);
     }
+
+    glBindVertexArray(0);
+
 }
 
 void Mesh::MakeCircle(float radius, fw::Colour col)

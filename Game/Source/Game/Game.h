@@ -3,7 +3,6 @@
 
 class Mesh;
 class GameObject;
-class Sprite;
 struct VertexFormat;
 
 class Game : public fw::GameCore
@@ -21,9 +20,12 @@ public:
 
 
 private:
+    float SINGFORME;
     fw::ShaderProgram* m_pShaderProgram;
 
 	class Camera* MainCam;
+
+    Mesh* m_Mesh;
 
 	std::vector<GameObject*> m_GameObjects;
 

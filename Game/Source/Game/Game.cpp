@@ -8,36 +8,15 @@
 Game::Game(fw::Framework* fw) : GameCore(fw)
 {
     m_pShaderProgram = nullptr;
-
-	m_pTriangleMesh = nullptr;
-	m_pCircleMesh = nullptr;
-	m_pSquareMesh = nullptr;
-	m_pGoal = nullptr;
-    m_pPlayer = nullptr;
-	PlayerAIC = nullptr;
-	m_Bg = nullptr;
-	m_pBGMesh = nullptr;
-	MainCam = nullptr;
-	MiniMap = nullptr;
-	m_pMiniMapOutline = nullptr;
-
-    m_xPos = 0.0f;
-    m_yPos = 0.0f;
-
+    m_Mesh = nullptr;
+    SINGFORME = 0;
 }
 
 Game::~Game()
 {
-	SafeDelete(m_pTriangleMesh);
-	SafeDelete(m_pSquareMesh);
-	SafeDelete(m_pCircleMesh);
-	SafeDelete(PlayerAIC);
 	SafeDelete(m_pShaderProgram);
-	SafeDelete(m_pBGMesh);
 	SafeDelete(MainCam);
-	SafeDelete(MiniMap);
-	SafeDelete(m_pMiniMapOutline);
-	SafeDelete(m_Bg);
+    SafeDelete(m_Mesh);
 
 	for (GameObject* go : m_GameObjects)
 	{
@@ -61,14 +40,31 @@ void Game::Init()
 	//Set up the main camera
 	MainCam = new Camera(0,0, screenWidth, screenHeight, m_pFramework);
 
+    m_Mesh = new Mesh();
+    m_Mesh->MakeSquare();
+
+    GameObject* testSquare = new GameObject(m_Mesh, m_TextureID1);
+    testSquare->SetScale(300, 300);
+    m_GameObjects.push_back(testSquare);
+
+    GameObject* bic = new GameObject(m_Mesh, m_TextureID2);
+    bic->SetScale(200, 200);
+    m_GameObjects.push_back(bic);
+
+    GameObject* bic2 = new GameObject(m_Mesh, m_TextureID1);
+    bic2->SetScale(100, 100);
+    bic2->SetPosition(1, 1);
+    m_GameObjects.push_back(bic2);
 }
 
 void Game::Update(float delta)
 {
-
+    SINGFORME += delta;
 	for (GameObject* go : m_GameObjects)
 	{
 		go->Update(delta);
+        //go->SetScale(sinf(SINGFORME) * 300, 300);
+        go->SetPosition(sinf(SINGFORME)* 5, cosf(SINGFORME)*5);
 	}
 
 	CheckCollision();
