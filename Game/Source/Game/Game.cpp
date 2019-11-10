@@ -4,12 +4,14 @@
 #include "GameObject/GameObject.h"
 #include "Camera/Camera.h"
 #include "AnInputController.h"
+#include "GameObject/Player.h"
+#include "TileMapping/Tile.h"
+#include "TileMapping/Map.h"
 
 Game::Game(fw::Framework* fw) : GameCore(fw)
 {
     m_pShaderProgram = nullptr;
     m_Mesh = nullptr;
-    SINGFORME = 0;
 }
 
 Game::~Game()
@@ -43,31 +45,25 @@ void Game::Init()
     m_Mesh = new Mesh();
     m_Mesh->MakeSquare();
 
-    GameObject* testSquare = new GameObject(m_Mesh, m_TextureID1);
-    testSquare->SetScale(300, 300);
-    m_GameObjects.push_back(testSquare);
+	for (int y = MAP_HEIGHT - 1; y >= 0; y--)
+	{
+		for (int x = 0; x < MAP_WIDTH; x++)
+		{
+			int INDEX = (y * MAP_WIDTH + x);
+			GLuint TEXTURE = LEVEL_1[INDEX] + 1;
+			Tile* tile = new Tile(INDEX, m_Mesh, TEXTURE);
+			tile->SetScale(100, 100);
+			tile->SetPosition(200 * x, 200 * y);
+			m_GameObjects.push_back(tile);
+		}
+	}
 
-    GameObject* bic = new GameObject(m_Mesh, m_TextureID2);
-    bic->SetScale(200, 200);
-    m_GameObjects.push_back(bic);
-
-    GameObject* bic2 = new GameObject(m_Mesh, m_TextureID1);
-    bic2->SetScale(100, 100);
-    bic2->SetPosition(1, 1);
-    m_GameObjects.push_back(bic2);
 }
 
 void Game::Update(float delta)
 {
-    SINGFORME += delta;
-	for (GameObject* go : m_GameObjects)
-	{
-		go->Update(delta);
-        //go->SetScale(sinf(SINGFORME) * 300, 300);
-        go->SetPosition(sinf(SINGFORME)* 5, cosf(SINGFORME)*5);
-	}
 
-	CheckCollision();
+	//CheckCollision();
 }
 
 void Game::Draw()
@@ -85,6 +81,9 @@ void Game::Draw()
     //glBindTexture(GL_TEXTURE_2D, m_TextureID2);
     //GLint locSampler2 = glGetUniformLocation(m_pShaderProgram->GetProgram(), "u_Texture2");
     //glUniform1i(locSampler2, m_TextureID2);
+
+	GLint worldOffsetLoc = glGetUniformLocation(m_pShaderProgram->GetProgram(), "u_WorldTranslation");
+	glUniform2f(worldOffsetLoc, m_pFramework->GetWindowWidth(), m_pFramework->GetWindowHeight());
 
     DrawScene(MainCam);
 }

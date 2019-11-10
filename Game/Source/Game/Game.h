@@ -20,7 +20,6 @@ public:
 
 
 private:
-    float SINGFORME;
     fw::ShaderProgram* m_pShaderProgram;
 
 	class Camera* MainCam;

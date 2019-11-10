@@ -3,8 +3,8 @@
 
 namespace fw
 {
-	/*********************************************************************************/
-	/*I am not entirely sure what I am doing here, I have used your code as reference*/
+	/**********************************************/
+	/*I am not entirely sure what I am doing here */
 
     enum class EventType
     {

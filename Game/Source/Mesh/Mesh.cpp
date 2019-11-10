@@ -162,12 +162,20 @@ void Mesh::MakeTriangle(float scale, fw::Colour col, float divisable)
 
 void Mesh::MakeSquare(float scale, fw::Colour col)
 {
+	//fw::Vec2 points[4] =
+	//{
+	//	fw::Vec2(scale, scale),
+	//	fw::Vec2(scale, -scale),
+	//	fw::Vec2(-scale, -scale),
+	//	fw::Vec2(-scale, scale),
+	//};
+
 	fw::Vec2 points[4] =
 	{
-		fw::Vec2(scale, scale),
-		fw::Vec2(scale, -scale),
-		fw::Vec2(-scale, -scale),
-		fw::Vec2(-scale, scale),
+		fw::Vec2(scale + scale, scale + scale),
+		fw::Vec2(scale + scale, 0),
+		fw::Vec2(-0, -0),
+		fw::Vec2(-0, scale + scale),
 	};
 
     fw::VertexFormat formats[] =

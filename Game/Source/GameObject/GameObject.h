@@ -10,7 +10,8 @@ class Mesh;
 		virtual ~GameObject();
 
 		virtual void Draw(fw::ShaderProgram* sp, class Camera* cam);
-		virtual void Update(float delta);
+
+		virtual void Update(float delta); //I think this will be virtual by the end but for now I am testing and lazy
 
 		void SetPosition(const fw::Vec2& pos);
 		void SetPosition(const float& x, const float& y);

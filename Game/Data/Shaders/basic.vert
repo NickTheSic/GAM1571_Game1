@@ -20,8 +20,10 @@ void main()
 	//pos.y = (a_Position.y + u_Position.y + u_ViewTranslation.y);
 	//pos.x = (a_Position.x + u_Position.x + u_ViewTranslation.x);
 
-	pos += u_Position;
 	pos *= u_ObjectScale;
+	pos += u_Position;
+
+	pos -= u_WorldTranslation;
 
 	pos += u_ViewTranslation;
 
