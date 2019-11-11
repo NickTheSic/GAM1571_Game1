@@ -39,6 +39,8 @@ public:
 	Tile(TileData* data);
 	~Tile();
 
+	void Draw(fw::ShaderProgram* sp, class Camera* cam) override;
+
 private:
 	TileData* m_TileData; 
 
