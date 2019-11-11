@@ -21,6 +21,7 @@ void main()
 	//pos.x = (a_Position.x + u_Position.x + u_ViewTranslation.x);
 
 	pos *= u_ObjectScale;
+
 	pos += u_Position;
 
 	pos -= u_WorldTranslation;

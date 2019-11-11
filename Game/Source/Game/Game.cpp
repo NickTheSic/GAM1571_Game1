@@ -21,8 +21,10 @@ Game::~Game()
 	SafeDelete(MainCam);
     SafeDelete(m_Mesh);
 
-	SafeDelete(m_TileData[0]);
-	SafeDelete(m_TileData[1]);
+	for (int i = 0; i < TileType::NUMTYPES; i++)
+	{
+		SafeDelete(m_TileData[i]);
+	}
 
 	for (GameObject* go : m_GameObjects)
 	{
@@ -52,6 +54,7 @@ void Game::Init()
 	m_TileData[0] = new TileData(m_Mesh, m_TextureID1, TileType::Angry);
 	m_TileData[1] = new TileData(m_Mesh, m_TextureID2, TileType::Happy);
 
+	float TILE_SIZE = 250;
 	//for (int y = MAP_HEIGHT - 1; y >= 0; y--)
 	for (int y = 0; y < MAP_HEIGHT; y++)
 	{
@@ -60,8 +63,8 @@ void Game::Init()
 			int INDEX = ((MAP_HEIGHT- 1 - y) * MAP_WIDTH + x); //I Feel like this is a little bit of a hack
 			GLuint TEXTURE = LEVEL_1[INDEX] + 1;
 			Tile* tile = new Tile(m_TileData[LEVEL_1[INDEX]]);
-			tile->SetScale(100, 100);
-			tile->SetPosition(200 * x, 200 * y);
+			tile->SetScale(TILE_SIZE, TILE_SIZE);
+			tile->SetPosition(TILE_SIZE * x, TILE_SIZE * y);
 			m_GameObjects.push_back(tile);
 		}
 	}

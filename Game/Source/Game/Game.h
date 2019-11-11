@@ -33,7 +33,7 @@ private:
     GLuint m_TextureID2;
 
 
-	class TileData* m_TileData[2]; //Not sure how to do this yet by passing in the number of types
+	class TileData* m_TileData[TileType::NUMTYPES]; //Not sure how to do this yet by passing in the number of types
 								// I could have done it but it didn't seem like the most effective way
 
 	//Private Game functions

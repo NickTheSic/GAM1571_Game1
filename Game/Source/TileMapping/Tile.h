@@ -1,9 +1,9 @@
 #pragma once
 #include "GamePCH.h"
 
-enum class TileType //THESE ARE just the textures I have now
+enum TileType //THESE ARE just the textures I have now.  Unable to use a enum class as the type
 {
-	Happy,
+	Happy = 0,
 	Angry,
 
 	NUMTYPES,
@@ -43,5 +43,5 @@ public:
 
 private:
 	TileData* m_TileData; 
-
+	Mesh* dbg_Point;
 };
