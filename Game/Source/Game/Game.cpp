@@ -5,13 +5,14 @@
 #include "Camera/Camera.h"
 #include "AnInputController.h"
 #include "GameObject/Player.h"
-#include "TileMapping/Tile.h"
 #include "TileMapping/Map.h"
 
 Game::Game(fw::Framework* fw) : GameCore(fw)
 {
     m_pShaderProgram = nullptr;
     m_Mesh = nullptr;
+	m_TileData[0] = nullptr;
+	m_TileData[1] = nullptr;
 }
 
 Game::~Game()
@@ -19,6 +20,9 @@ Game::~Game()
 	SafeDelete(m_pShaderProgram);
 	SafeDelete(MainCam);
     SafeDelete(m_Mesh);
+
+	SafeDelete(m_TileData[0]);
+	SafeDelete(m_TileData[1]);
 
 	for (GameObject* go : m_GameObjects)
 	{
@@ -30,7 +34,7 @@ void Game::Init()
 {
     wglSwapInterval(0);
 
-    //Load Textures
+    //Load Textures		//These are just the 2 types I had already for now
     m_TextureID1 = fw::LoadTexture("Data/Textures/Angry.png");
     m_TextureID2 = fw::LoadTexture("Data/Textures/Happy.png");
 
@@ -40,30 +44,32 @@ void Game::Init()
 	int screenHeight = m_pFramework->GetWindowHeight();
 
 	//Set up the main camera
-	MainCam = new Camera(0,0, screenWidth, screenHeight, m_pFramework);
+	MainCam = new Camera(0, 0, screenWidth, screenHeight, m_pFramework);
 
     m_Mesh = new Mesh();
     m_Mesh->MakeSquare();
 
-	for (int y = MAP_HEIGHT - 1; y >= 0; y--)
+	m_TileData[0] = new TileData(m_Mesh, m_TextureID1, TileType::Angry);
+	m_TileData[1] = new TileData(m_Mesh, m_TextureID2, TileType::Happy);
+
+	//for (int y = MAP_HEIGHT - 1; y >= 0; y--)
+	for (int y = 0; y < MAP_HEIGHT; y++)
 	{
 		for (int x = 0; x < MAP_WIDTH; x++)
 		{
-			int INDEX = (y * MAP_WIDTH + x);
+			int INDEX = ((MAP_HEIGHT- 1 - y) * MAP_WIDTH + x); //I Feel like this is a little bit of a hack
 			GLuint TEXTURE = LEVEL_1[INDEX] + 1;
-			Tile* tile = new Tile(INDEX, m_Mesh, TEXTURE);
+			Tile* tile = new Tile(m_TileData[LEVEL_1[INDEX]]);
 			tile->SetScale(100, 100);
 			tile->SetPosition(200 * x, 200 * y);
 			m_GameObjects.push_back(tile);
 		}
 	}
-
 }
 
 void Game::Update(float delta)
 {
 
-	//CheckCollision();
 }
 
 void Game::Draw()
