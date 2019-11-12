@@ -36,6 +36,7 @@ Player::~Player()
 
 void Player::Update(float delta)
 {
+
 	if (m_InputController != nullptr)
 	{
 		m_InputController->Update(delta);
@@ -49,8 +50,8 @@ void Player::SetColliderPointsPositions()
 	fw::Vec2 pos = GetPosition();
 	CollisionPoints[0]->SetPosition(pos);
 	CollisionPoints[1]->SetPosition(pos.x + GetScale().x, pos.y);
-	CollisionPoints[2]->SetPosition(pos.x, pos.y + GetScale().y / 1.2);
-	CollisionPoints[3]->SetPosition(pos.x + GetScale().x, pos.y + GetScale().y / 1.2);
+	CollisionPoints[2]->SetPosition(pos.x, pos.y + GetScale().y / 1.6);
+	CollisionPoints[3]->SetPosition(pos.x + GetScale().x, pos.y + GetScale().y / 1.6);
 }
 
 void Player::SetPlayerInputController(AnInputController* aic)
@@ -88,28 +89,28 @@ bool Player::CheckTilemap(Tile** objects, int numobjects)
 
 			if (goindex == tileindex)
 			{
-				Tile* tile = objects[obj];
-
-				float xmove = 0;
-
-				if (gopos.x < tile->GetPosition().x + tile->GetScale().x / 2)
-					xmove = tile->GetPosition().x - gopos.x;
-
-				if (gopos.x > tile->GetPosition().x + tile->GetScale().x / 2)
-					xmove = (tile->GetPosition().x + tile->GetScale().x) - gopos.x;
-
-				float ymove = 0;
-
-				if (gopos.y < tile->GetPosition().y + tile->GetScale().y / 2)
-					ymove = tile->GetPosition().y - gopos.y;
-
-				if (gopos.y > tile->GetPosition().y + tile->GetScale().y / 2)
-					ymove = (tile->GetPosition().y + tile->GetScale().y) - gopos.y;
-
-				SetPosition(GetPosition().x + xmove, GetPosition().y + ymove);
-				fw::Vec2 apos = GetPosition();
-				SetColliderPointsPositions();
-				int b = 0;
+				//Tile* tile = objects[obj];
+                //
+				//float xmove = 0;
+                //
+				//if (gopos.x < tile->GetPosition().x + tile->GetScale().x / 2)
+				//	xmove = tile->GetPosition().x - gopos.x;
+                //
+				//if (gopos.x > tile->GetPosition().x + tile->GetScale().x / 2)
+				//	xmove = (tile->GetPosition().x + tile->GetScale().x) - gopos.x;
+                //
+				//float ymove = 0;
+                //
+				//if (gopos.y < tile->GetPosition().y + tile->GetScale().y / 2)
+				//	ymove = tile->GetPosition().y - gopos.y;
+                //
+				//if (gopos.y > tile->GetPosition().y + tile->GetScale().y / 2)
+				//	ymove = (tile->GetPosition().y + tile->GetScale().y) - gopos.y;
+                //
+				//SetPosition(GetPosition().x + xmove, GetPosition().y + ymove);
+				//fw::Vec2 apos = GetPosition();
+				//SetColliderPointsPositions();
+				//int b = 0;
 
 				return true;
 			}

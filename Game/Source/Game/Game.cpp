@@ -98,9 +98,13 @@ void Game::Update(float delta)
 	}
 
 	Player* p = (Player*)m_GameObjects[playerLocationIndex];
-
-	if (!p->CheckTilemap(m_Tiles.data(), m_Tiles.size()))
-		p->Update(delta);
+    fw::Vec2 playerCurPos = p->GetPosition();
+    p->Update(delta);
+    if (p->CheckTilemap(m_Tiles.data(), m_Tiles.size()))
+    {
+        p->SetPosition(playerCurPos);
+        p->SetColliderPointsPositions();
+    }
 
 }
 
