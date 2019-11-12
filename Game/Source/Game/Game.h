@@ -28,13 +28,13 @@ private:
     Mesh* m_Mesh;
 
 	std::vector<GameObject*> m_GameObjects;
+	std::vector<Tile*> m_Tiles;
+	int playerLocationIndex;
 
-    GLuint m_TextureID1;
-    GLuint m_TextureID2;
+	GLuint TextureData[TileType::NUMTYPES];
+	GLuint PlayerTexture; //Maybe I could add this to thhe tiles? there will only be the one
 
-
-	class TileData* m_TileData[TileType::NUMTYPES]; //Not sure how to do this yet by passing in the number of types
-								// I could have done it but it didn't seem like the most effective way
+	class TileData* m_TileData[TileType::NUMTYPES]; 
 
 	//Private Game functions
 	void DrawScene(Camera* cam);

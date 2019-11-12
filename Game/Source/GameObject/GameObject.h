@@ -3,6 +3,13 @@
 class fw::ShaderProgram;
 class Mesh;
 
+enum class GameObjectTypes
+{
+	nulltype,
+	tile,
+	player,
+};
+
     class GameObject
     {
     public:
@@ -11,7 +18,7 @@ class Mesh;
 
 		virtual void Draw(fw::ShaderProgram* sp, class Camera* cam);
 
-		virtual void Update(float delta); //I think this will be virtual by the end but for now I am testing and lazy
+		virtual void Update(float delta);
 
 		void SetPosition(const fw::Vec2& pos);
 		void SetPosition(const float& x, const float& y);
@@ -23,12 +30,16 @@ class Mesh;
 
 		float GetRadius();
 
+		GameObjectTypes GetType();
+
     protected:
         fw::Vec2 m_Position;
         fw::Vec2 m_Scale;
 		Mesh* m_pMesh;
 
         GLuint m_TextureID;
+
+		GameObjectTypes Type;
 
 		float m_Radius; //for Collision detection
 

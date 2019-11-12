@@ -12,7 +12,11 @@ public:
 
 	void SetPlayerInputController(class AnInputController* aic);
 
+	void CheckTilemap(class Tile* objects, int numobjects);
+
 private:
 	class AnInputController* m_InputController;
+
+	std::vector<GameObject*> CollisionPoints;
 
 };

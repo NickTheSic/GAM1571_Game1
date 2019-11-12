@@ -3,8 +3,11 @@
 
 enum TileType //THESE ARE just the textures I have now.  Unable to use a enum class as the type
 {
-	Happy = 0,
-	Angry,
+	Empty = 0,
+	Rock,
+	Tree,
+	Water,
+	Bridge,
 
 	NUMTYPES,
 };
@@ -12,13 +15,13 @@ enum TileType //THESE ARE just the textures I have now.  Unable to use a enum cl
 struct TileData //Currently  being set up fully but I think I have the basis of it working
 {
 public:
-	TileData(Mesh* sprite, GLuint textid, TileType type);
+	TileData(Mesh* sprite, GLuint textid, TileType type, bool Walkable = false);
 	~TileData();
 
 	Mesh* Sprite;
 	GLuint Texture;
 	TileType m_Type;
-	//uint8 Flags; Save this for later
+	uint8 Flags;
 
 
 	/*****Used for setting up frames maybe *****/
@@ -38,6 +41,8 @@ class Tile : public GameObject
 public:
 	Tile(TileData* data);
 	~Tile();
+
+	TileData* GetData();
 
 	void Draw(fw::ShaderProgram* sp, class Camera* cam) override;
 

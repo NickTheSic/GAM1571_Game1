@@ -11,6 +11,7 @@ GameObject::GameObject(Mesh* mesh, GLuint texture, float radius)
     m_TextureID = texture;
 	m_pMesh = mesh;
 	m_Radius = radius;
+	Type = GameObjectTypes::nulltype;
 }
 
 GameObject::~GameObject()
@@ -20,22 +21,30 @@ GameObject::~GameObject()
 
 void GameObject::Draw(fw::ShaderProgram* sp, Camera* cam)
 {
-    //Bind Texture 1
-    glActiveTexture(GL_TEXTURE0 + m_TextureID);
-    glBindTexture(GL_TEXTURE_2D, m_TextureID);
-    GLint locSampler1 = glGetUniformLocation(sp->GetProgram(), "u_Texture1");
-    glUniform1i(locSampler1, m_TextureID);
+	if (m_pMesh != nullptr)
+	{
+		//Bind Texture 1
+		glActiveTexture(GL_TEXTURE0 + m_TextureID);
+		glBindTexture(GL_TEXTURE_2D, m_TextureID);
+		GLint locSampler1 = glGetUniformLocation(sp->GetProgram(), "u_Texture1");
+		glUniform1i(locSampler1, m_TextureID);
 
-    //Bind the Game Object scale
-    GLint objScaleOffset = glGetUniformLocation(sp->GetProgram(), "u_ObjectScale");
-    glUniform2f(objScaleOffset, m_Scale.x, m_Scale.y);
+		//Bind the Game Object scale
+		GLint objScaleOffset = glGetUniformLocation(sp->GetProgram(), "u_ObjectScale");
+		glUniform2f(objScaleOffset, m_Scale.x, m_Scale.y);
 
-	m_pMesh->Draw(sp, m_Position, cam);
+		m_pMesh->Draw(sp, m_Position, cam);
+	}
 }
 
 void GameObject::Update(float delta)
 {
 
+}
+
+GameObjectTypes GameObject::GetType()
+{
+	return Type;
 }
 
 void GameObject::SetPosition(const fw::Vec2& pos)

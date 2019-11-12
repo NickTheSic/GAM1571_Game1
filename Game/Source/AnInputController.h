@@ -16,17 +16,20 @@ public:
 		if (ControllableObject == nullptr)
 			return;
 
-		if (m_pFramework->IsKeyDown(VK_UP))
+		if (m_pFramework->IsKeyDown(VK_UP) || m_pFramework->IsKeyDown('W'))
 			MoveUp(delta * m_Speed);
 			
-		if (m_pFramework->IsKeyDown(VK_DOWN))
+		if (m_pFramework->IsKeyDown(VK_DOWN) || m_pFramework->IsKeyDown('S'))
 			MoveUp(delta * -m_Speed);
 			
-		if (m_pFramework->IsKeyDown(VK_LEFT))			
+		if (m_pFramework->IsKeyDown(VK_LEFT) || m_pFramework->IsKeyDown('A'))
 			MoveRight(delta * -m_Speed);
 			
-		if (m_pFramework->IsKeyDown(VK_RIGHT))
+		if (m_pFramework->IsKeyDown(VK_RIGHT) || m_pFramework->IsKeyDown('D'))
 			MoveRight(delta * m_Speed);
+
+
+
 	}
 
 private:
@@ -35,7 +38,7 @@ private:
 	{
 		fw::Vec2 newPos = ControllableObject->GetPosition();
 		newPos.x += value;
-		newPos.x = fw::Clamp<float>(newPos.x, -1000, 1000);
+		//newPos.x = fw::Clamp<float>(newPos.x, -0, 1000);
 		ControllableObject->SetPosition(newPos);
 	}
 
@@ -43,7 +46,7 @@ private:
 	{
 		fw::Vec2 newPos = ControllableObject->GetPosition();
 		newPos.y += value;
-		newPos.y = fw::Clamp<float>(newPos.y, -1000, 1000);
+		//newPos.y = fw::Clamp<float>(newPos.y, -0, 1000);
 		ControllableObject->SetPosition(newPos);
 	}
 

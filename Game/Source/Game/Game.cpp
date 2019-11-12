@@ -11,8 +11,10 @@ Game::Game(fw::Framework* fw) : GameCore(fw)
 {
     m_pShaderProgram = nullptr;
     m_Mesh = nullptr;
-	m_TileData[0] = nullptr;
-	m_TileData[1] = nullptr;
+	for (int i = 0; i < TileType::NUMTYPES; i++)
+	{
+		m_TileData[i] = nullptr;
+	}
 }
 
 Game::~Game()
@@ -37,8 +39,11 @@ void Game::Init()
     wglSwapInterval(0);
 
     //Load Textures		//These are just the 2 types I had already for now
-    m_TextureID1 = fw::LoadTexture("Data/Textures/Angry.png");
-    m_TextureID2 = fw::LoadTexture("Data/Textures/Happy.png");
+    TextureData[0] = fw::LoadTexture("Data/Textures/Empty.png");
+	TextureData[1] = fw::LoadTexture("Data/Textures/Rock.png");
+	TextureData[2] = fw::LoadTexture("Data/Textures/Tree.png");
+	TextureData[3] = fw::LoadTexture("Data/Textures/Water.png");
+	TextureData[4] = fw::LoadTexture("Data/Textures/Bridge.png");
 
 	m_pShaderProgram = new fw::ShaderProgram("Data/Shaders/basic.vert", "Data/Shaders/basic.frag");
 
@@ -51,10 +56,13 @@ void Game::Init()
     m_Mesh = new Mesh();
     m_Mesh->MakeSquare();
 
-	m_TileData[0] = new TileData(m_Mesh, m_TextureID1, TileType::Angry);
-	m_TileData[1] = new TileData(m_Mesh, m_TextureID2, TileType::Happy);
+	m_TileData[0] = new TileData(m_Mesh, TextureData[0], TileType::Empty, true);
+	m_TileData[1] = new TileData(m_Mesh, TextureData[1], TileType::Rock, true);
+	m_TileData[2] = new TileData(m_Mesh, TextureData[2], TileType::Tree, true);
+	m_TileData[3] = new TileData(m_Mesh, TextureData[3], TileType::Water, true);
+	m_TileData[4] = new TileData(m_Mesh, TextureData[4], TileType::Bridge, true);
 
-	float TILE_SIZE = 250;
+	float TILE_SIZE = 170;
 	//for (int y = MAP_HEIGHT - 1; y >= 0; y--)
 	for (int y = 0; y < MAP_HEIGHT; y++)
 	{
@@ -66,13 +74,27 @@ void Game::Init()
 			tile->SetScale(TILE_SIZE, TILE_SIZE);
 			tile->SetPosition(TILE_SIZE * x, TILE_SIZE * y);
 			m_GameObjects.push_back(tile);
+			m_Tiles.push_back(tile);
 		}
 	}
+
+	PlayerTexture = fw::LoadTexture("Data/Textures/Link.png");
+	Player* player = new Player(m_Mesh, PlayerTexture);
+	AnInputController* controller = new AnInputController(player, m_pFramework, 300.f);
+	player->SetPlayerInputController(controller);
+	player->SetScale(140, 140);
+	player->SetPosition(1.2 * TILE_SIZE, 2 * TILE_SIZE);
+	playerLocationIndex = m_GameObjects.size();
+	m_GameObjects.push_back(player);
+
 }
 
 void Game::Update(float delta)
 {
-
+	for (GameObject* go : m_GameObjects)
+	{
+		go->Update(delta);
+	}
 }
 
 void Game::Draw()
@@ -109,7 +131,11 @@ void Game::CheckCollision()
 {
 	for (GameObject* go : m_GameObjects)
 	{
-       
+		if (go->GetType() == GameObjectTypes::player)
+		{
+			Player* p = (Player*)go;
+			//p->CheckTilemap(m_Tiles[0],m_Tiles.size());
+	   }
 	}
 }
 

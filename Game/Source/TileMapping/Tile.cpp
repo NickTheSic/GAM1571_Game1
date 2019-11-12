@@ -2,11 +2,12 @@
 #include "Tile.h"
 
 /*TileData files*/
-TileData::TileData(Mesh* sprite, GLuint textid, TileType type)
+TileData::TileData(Mesh* sprite, GLuint textid, TileType type, bool walkable)
 {
 	Sprite = sprite;
 	Texture = textid;
 	m_Type = type;
+	Flags = Flags | walkable;
 }
 
 TileData::~TileData()
@@ -24,11 +25,18 @@ Tile::Tile(TileData* data) : GameObject(data->Sprite, data->Texture)
 	m_TileData = data; 
 	dbg_Point = new Mesh();
 	dbg_Point->MakeCircle(0.05f);
+
+	Type = GameObjectTypes::tile;
 }
 
 Tile::~Tile()
 {
 	SafeDelete(dbg_Point);
+}
+
+TileData* Tile::GetData()
+{
+	return m_TileData;
 }
 
 void Tile::Draw(fw::ShaderProgram* sp, Camera* cam)
