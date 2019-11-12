@@ -62,14 +62,23 @@ void Game::Init()
 	m_TileData[3] = new TileData(m_Mesh, TextureData[3], TileType::Water, false);
 	m_TileData[4] = new TileData(m_Mesh, TextureData[4], TileType::Bridge, true);
 
-	float TILE_SIZE = 170;
+    fw::Vec2 PlayerStart;
+
+	float TILE_SIZE = 168;
 	//for (int y = MAP_HEIGHT - 1; y >= 0; y--)
 	for (int y = 0; y < MAP_HEIGHT; y++)
 	{
 		for (int x = 0; x < MAP_WIDTH; x++)
 		{
 			int INDEX = ((MAP_HEIGHT- 1 - y) * MAP_WIDTH + x); //I Feel like this is a little bit of a hack
-			GLuint TEXTURE = LEVEL_1[INDEX] + 1;
+			//GLuint TEXTURE = LEVEL_1[INDEX] + 1;
+
+           if (LEVEL_1[INDEX] == 9) //NOTICE:  Assuming I leave the player as 9
+           {
+               LEVEL_1[INDEX] = 0;
+               PlayerStart = fw::Vec2(x + 0.2, y + 0.2);
+           }
+
 			Tile* tile = new Tile(m_TileData[LEVEL_1[INDEX]]);
 			tile->SetScale(TILE_SIZE, TILE_SIZE);
 			tile->SetPosition(TILE_SIZE * x, TILE_SIZE * y);
@@ -83,7 +92,7 @@ void Game::Init()
 	AnInputController* controller = new AnInputController(player, m_pFramework, 300.f);
 	player->SetPlayerInputController(controller);
 	player->SetScale(140, 140);
-	player->SetPosition(1.3 * TILE_SIZE, 1.9 * TILE_SIZE);
+	player->SetPosition(PlayerStart.x * TILE_SIZE, PlayerStart.y * TILE_SIZE);
 	player->SetColliderPointsPositions();
 	playerLocationIndex = m_GameObjects.size();
 	m_GameObjects.push_back(player);
@@ -112,6 +121,7 @@ void Game::Draw()
 {
     glClearColor(0.2f, 0.3f, 0.5f, 1.0f);
     glClear(GL_COLOR_BUFFER_BIT);
+    glEnable(GL_BLEND);
 
     ////Bind Texture 1
     //glActiveTexture(GL_TEXTURE1);
