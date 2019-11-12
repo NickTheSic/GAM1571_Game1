@@ -12,7 +12,9 @@ public:
 
 	void SetPlayerInputController(class AnInputController* aic);
 
-	void CheckTilemap(class Tile* objects, int numobjects);
+	bool CheckTilemap(class Tile** objects, int numobjects); //Pass in a ** since vector.data() makes a pointer
+
+	void SetColliderPointsPositions();
 
 private:
 	class AnInputController* m_InputController;

@@ -16,7 +16,6 @@ GameObject::GameObject(Mesh* mesh, GLuint texture, float radius)
 
 GameObject::~GameObject()
 {
-
 }
 
 void GameObject::Draw(fw::ShaderProgram* sp, Camera* cam)

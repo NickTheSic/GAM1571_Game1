@@ -57,9 +57,9 @@ void Game::Init()
     m_Mesh->MakeSquare();
 
 	m_TileData[0] = new TileData(m_Mesh, TextureData[0], TileType::Empty, true);
-	m_TileData[1] = new TileData(m_Mesh, TextureData[1], TileType::Rock, true);
-	m_TileData[2] = new TileData(m_Mesh, TextureData[2], TileType::Tree, true);
-	m_TileData[3] = new TileData(m_Mesh, TextureData[3], TileType::Water, true);
+	m_TileData[1] = new TileData(m_Mesh, TextureData[1], TileType::Rock, false);
+	m_TileData[2] = new TileData(m_Mesh, TextureData[2], TileType::Tree, false);
+	m_TileData[3] = new TileData(m_Mesh, TextureData[3], TileType::Water, false);
 	m_TileData[4] = new TileData(m_Mesh, TextureData[4], TileType::Bridge, true);
 
 	float TILE_SIZE = 170;
@@ -83,7 +83,8 @@ void Game::Init()
 	AnInputController* controller = new AnInputController(player, m_pFramework, 300.f);
 	player->SetPlayerInputController(controller);
 	player->SetScale(140, 140);
-	player->SetPosition(1.2 * TILE_SIZE, 2 * TILE_SIZE);
+	player->SetPosition(1.3 * TILE_SIZE, 1.9 * TILE_SIZE);
+	player->SetColliderPointsPositions();
 	playerLocationIndex = m_GameObjects.size();
 	m_GameObjects.push_back(player);
 
@@ -91,10 +92,16 @@ void Game::Init()
 
 void Game::Update(float delta)
 {
-	for (GameObject* go : m_GameObjects)
+	for (GameObject* go : m_Tiles)
 	{
 		go->Update(delta);
 	}
+
+	Player* p = (Player*)m_GameObjects[playerLocationIndex];
+
+	if (!p->CheckTilemap(m_Tiles.data(), m_Tiles.size()))
+		p->Update(delta);
+
 }
 
 void Game::Draw()
@@ -125,18 +132,27 @@ void Game::DrawScene(Camera* cam)
 	{
 		GO->Draw(m_pShaderProgram, cam);
 	}
+	//for (GameObject* GO : m_Tiles)
+	//{
+	//	//GO->Draw(m_pShaderProgram, cam);
+	//}
+	//m_GameObjects[playerLocationIndex]->Draw(m_pShaderProgram, cam);
 }
 
 void Game::CheckCollision()
 {
-	for (GameObject* go : m_GameObjects)
-	{
-		if (go->GetType() == GameObjectTypes::player)
-		{
-			Player* p = (Player*)go;
-			//p->CheckTilemap(m_Tiles[0],m_Tiles.size());
-	   }
-	}
+	//for (GameObject* go : m_GameObjects)
+	//{
+	//	if (go->GetType() == GameObjectTypes::player)
+	//	{
+	//		//Player* p = (Player*)go;
+	//		//p->CheckTilemap(m_Tiles[0],m_Tiles.size());
+	//    }
+	//}
+
+	//Player* p = (Player*)m_GameObjects[playerLocationIndex];// ->CheckTilemap(m_Tiles[0], m_Tiles.size());
+	//p->CheckTilemap(m_Tiles.data(), m_Tiles.size());
+
 }
 
 bool Game::CheckObjectRadius(GameObject* p, GameObject* o)

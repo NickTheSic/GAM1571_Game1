@@ -47,6 +47,5 @@ public:
 	void Draw(fw::ShaderProgram* sp, class Camera* cam) override;
 
 private:
-	TileData* m_TileData; 
-	Mesh* dbg_Point;
+	TileData* m_TileData;
 };
