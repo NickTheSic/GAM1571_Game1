@@ -60,7 +60,7 @@ void Player::SetPlayerInputController(AnInputController* aic)
 
 bool Player::CheckTilemap(Tile** objects, int numobjects)
 {
-	return false; //This doesn't work properly yet.  It moves it to the wrong positions
+	//return false; //This doesn't work properly yet.  It moves it to the wrong positions
 	//This gets stuck a top colision
 
 	for (int obj = 0; obj < numobjects; obj++)
