@@ -30,6 +30,7 @@ private:
 	std::vector<GameObject*> m_GameObjects;
 	std::vector<Tile*> m_Tiles;
 	int playerLocationIndex;
+    class Player* p;
 
 	GLuint TextureData[TileType::NUMTYPES];
 	GLuint PlayerTexture; //Maybe I could add this to thhe tiles? there will only be the one

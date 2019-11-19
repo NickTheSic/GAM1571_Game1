@@ -94,9 +94,9 @@ void Game::Init()
 	player->SetScale(140, 140);
 	player->SetPosition(PlayerStart.x * TILE_SIZE, PlayerStart.y * TILE_SIZE);
 	player->SetColliderPointsPositions();
-	playerLocationIndex = m_GameObjects.size();
+	playerLocationIndex = m_GameObjects.size(); //Gets the amount of objects in the vector to get the proper index when I add it in the next line
 	m_GameObjects.push_back(player);
-
+    p = (Player*)m_GameObjects[playerLocationIndex];
 }
 
 void Game::Update(float delta)
@@ -105,10 +105,9 @@ void Game::Update(float delta)
 	{
 		go->Update(delta);
 	}
-
-	Player* p = (Player*)m_GameObjects[playerLocationIndex];
     fw::Vec2 playerCurPos = p->GetPosition();
     p->Update(delta);
+
     if (p->CheckTilemap(m_Tiles.data(), m_Tiles.size()))
     {
         p->SetPosition(playerCurPos);
