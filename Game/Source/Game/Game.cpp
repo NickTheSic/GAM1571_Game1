@@ -22,6 +22,7 @@ Game::~Game()
 	SafeDelete(m_pShaderProgram);
 	SafeDelete(MainCam);
     SafeDelete(m_Mesh);
+    SafeDelete(m_Map);
 
 	for (int i = 0; i < TileType::NUMTYPES; i++)
 	{
@@ -46,6 +47,8 @@ void Game::Init()
 	TextureData[4] = fw::LoadTexture("Data/Textures/Bridge.png");
 
 	m_pShaderProgram = new fw::ShaderProgram("Data/Shaders/basic.vert", "Data/Shaders/basic.frag");
+
+    m_Map = new Map("Data/JSON/map.json");
 
 	int screenWidth = m_pFramework->GetWindowWidth();
 	int screenHeight = m_pFramework->GetWindowHeight();
@@ -76,7 +79,7 @@ void Game::Init()
            if (LEVEL_1[INDEX] == 9) //NOTICE:  Assuming I leave the player as 9
            {
                LEVEL_1[INDEX] = 0;
-               PlayerStart = fw::Vec2(x + 0.2, y + 0.2);
+               PlayerStart = fw::Vec2(x + 0.2f, y + 0.2f);
            }
 
 			Tile* tile = new Tile(m_TileData[LEVEL_1[INDEX]]);

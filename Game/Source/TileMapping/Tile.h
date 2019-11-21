@@ -12,7 +12,7 @@ enum TileType //THESE ARE just the textures I have now.  Unable to use a enum cl
 	NUMTYPES,
 };
 
-struct TileData //Currently  being set up fully but I think I have the basis of it working
+class TileData //Currently  being set up fully but I think I have the basis of it working
 {
 public:
 	TileData(Mesh* sprite, GLuint textid, TileType type, bool Walkable = false);

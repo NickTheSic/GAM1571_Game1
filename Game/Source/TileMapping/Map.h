@@ -1,12 +1,22 @@
 #pragma once
 #include "GamePCH.h"
+#include "Tile.h"
 
 class Map
 {
+protected:
+    TileType* m_Layout;
+    TileData* m_Properties;
+
+    fw::iVec2 m_MapSize;
+    fw::Vec2 m_TileSize;
+
+    fw::Vec2 m_PlayerStart;
+
 public:
+    Map(char* file);
 
-private:
-
+    void Draw(class Camera* cam);
 };
 
 
@@ -14,7 +24,7 @@ private:
 //I can change these values and it changes the map accordingly
 static int MAP_WIDTH = 12;
 static int MAP_HEIGHT = 8;
-
+//
 static GLuint LEVEL_1[] = 
 { 
 	1,1,1,1,1,1,1,1,1,1,1,1,

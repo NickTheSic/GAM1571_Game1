@@ -29,6 +29,7 @@ private:
 
 	std::vector<GameObject*> m_GameObjects;
 	std::vector<Tile*> m_Tiles;
+    class Map* m_Map;
 	int playerLocationIndex;
     class Player* p;
 
