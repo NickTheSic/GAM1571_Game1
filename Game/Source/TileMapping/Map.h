@@ -15,8 +15,11 @@ protected:
 
 public:
     Map(char* file);
+    virtual ~Map() {};
 
-    void Draw(class Camera* cam);
+   void Draw(class Camera* cam);
+
+   bool IsTileWalkable(fw::Vec2 worldpos);
 };
 
 

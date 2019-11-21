@@ -24,20 +24,20 @@ Map::Map(char* filename)
     {
         for (int x = 0; x < m_MapSize.x; x++)
         {
-            int INDEX = ((MAP_HEIGHT - 1 - y) * MAP_WIDTH + x); //I Feel like this is a little bit of a hack
-            //GLuint TEXTURE = LEVEL_1[INDEX] + 1;
-
-            if (LEVEL_1[INDEX] == 9) //NOTICE:  Assuming I leave the player as 9
-            {
-                LEVEL_1[INDEX] = 0;
-                m_PlayerStart = fw::Vec2(x + 0.2f, y + 0.2f);
-            }
-
-            Tile* tile = new Tile(m_TileData[LEVEL_1[INDEX]]);
-            tile->SetScale(TILE_SIZE, TILE_SIZE);
-            tile->SetPosition(TILE_SIZE * x, TILE_SIZE * y);
-            m_GameObjects.push_back(tile);
-            m_Tiles.push_back(tile);
+           // int INDEX = ((MAP_HEIGHT - 1 - y) * MAP_WIDTH + x); //I Feel like this is a little bit of a hack
+           // //GLuint TEXTURE = LEVEL_1[INDEX] + 1;
+           //
+           // if (LEVEL_1[INDEX] == 9) //NOTICE:  Assuming I leave the player as 9
+           // {
+           //     LEVEL_1[INDEX] = 0;
+           //     m_PlayerStart = fw::Vec2(x + 0.2f, y + 0.2f);
+           // }
+           //
+           // Tile* tile = new Tile(m_TileData[LEVEL_1[INDEX]]);
+           // tile->SetScale(TILE_SIZE, TILE_SIZE);
+           // tile->SetPosition(TILE_SIZE * x, TILE_SIZE * y);
+           // m_GameObjects.push_back(tile);
+           // m_Tiles.push_back(tile);
         }
     }
 
@@ -62,4 +62,33 @@ void Map::Draw(Camera* cam)
 
         }
     }
+}
+
+bool Map::IsTileWalkable(fw::Vec2 worldpos)
+{
+    int tx = worldpos.x / m_TileSize.x;
+    int ty = worldpos.y / m_TileSize.y;
+
+    int tileIndex = ty * m_MapSize.x + tx;
+
+    /*
+    TileTypes tileTypes  = m_Layout[tileIndex];
+    
+    return Properties[tileTypes].isWalkable
+    
+    bool Tilemap::IsTileWalkable(vec2 worldPos)
+{
+    int tx = worldPos.x / m_TileSize.x;
+    int ty = worldPos.y / m_TileSize.y;
+
+    int tileIndex = ty * m_MapSize.x + tx;
+
+    TileTypes tileType = m_Layout[tileIndex];
+    return m_Props[(int)tileType].m_IsWalkable;
+}
+
+
+    */
+
+    return false;
 }
