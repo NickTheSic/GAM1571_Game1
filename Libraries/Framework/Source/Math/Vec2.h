@@ -78,6 +78,10 @@ namespace fw
 			return *this;
 		}
 
+        //TVec2 operator[](int i)
+        //{
+        //    return *this[i];
+        //}
 
         TVec2 operator=(const TVec2& v)
         {
